@@ -15,6 +15,9 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Invulnerable Save (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -289,6 +292,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Jump Packs"
+    ],
     "fixedWeapons": [
       {
         "id": "ab3a-28fd-b22e-ef78",
@@ -471,6 +477,14 @@
       "morale": "2+",
       "wounds": 1
     },
+    "specialRules": [
+      "Commander",
+      "Cortex Controller",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician",
+      "Medicae"
+    ],
     "fixedWeapons": [
       {
         "id": "5d0f-f7f2-2f6f-2e59",
@@ -523,6 +537,10 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Armoured",
+      "Invulnerable Save (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "5c9e-3b87-d24d-29af",
@@ -616,6 +634,10 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Drop Pod",
+      "Orbital Assault"
+    ],
     "fixedWeapons": [
       {
         "id": "c75e-4ace-adc0-59a2",
@@ -653,6 +675,11 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Armoured",
+      "Invulnerable Save (X)",
+      "Tracking Array"
+    ],
     "fixedWeapons": [
       {
         "id": "1f37-68b4-9460-ebe7",
@@ -760,6 +787,10 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Drop Pod",
+      "Transport (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "7710-4856-9738-918f",
@@ -1214,6 +1245,11 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Flyer",
+      "Hover",
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "d012-bc61-8607-6a74",
@@ -1484,6 +1520,11 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Jink (X)",
+      "Outflank",
+      "Skimmer"
+    ],
     "fixedWeapons": [
       {
         "id": "e993-db5e-2d0a-f87c",
@@ -1578,6 +1619,12 @@
       "morale": "2+",
       "wounds": 2
     },
+    "specialRules": [
+      "Commander",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician"
+    ],
     "fixedWeapons": [
       {
         "id": "6779-6871-593f-9ac2",
@@ -2138,6 +2185,10 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Assault Transport (X)",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "2c2e-977d-efe3-4aff",
@@ -2230,6 +2281,11 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Jink (X)",
+      "Outflank",
+      "Skimmer"
+    ],
     "fixedWeapons": [
       {
         "id": "9ea1-8bed-361b-79ac",
@@ -2282,6 +2338,10 @@
       "morale": "3+",
       "wounds": 3
     },
+    "specialRules": [
+      "Large Assault Transport (X)",
+      "Void Shields (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "67e8-34ed-509b-8195",
@@ -2486,6 +2546,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "7e4b-27d6-f017-93ac",
@@ -2575,6 +2638,12 @@
       "morale": "2+",
       "wounds": 1
     },
+    "specialRules": [
+      "Commander",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -2899,6 +2968,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Bulky"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -2997,6 +3069,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Transport (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "3aae-a529-3ea1-4d5c",
@@ -3121,6 +3196,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Nimble"
+    ],
     "fixedWeapons": [
       {
         "id": "b364-3341-1550-f5c3",
@@ -3270,6 +3348,15 @@
       "morale": "2+",
       "wounds": 2
     },
+    "specialRules": [
+      "Armoured",
+      "Commander",
+      "Implacable",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician",
+      "Very Bulky"
+    ],
     "fixedWeapons": [
       {
         "id": "9561-b85d-7ea8-24e1",
@@ -3321,6 +3408,10 @@
       "morale": "3+",
       "wounds": 2
     },
+    "specialRules": [
+      "Armoured",
+      "Invulnerable Save (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -3458,6 +3549,14 @@
       "morale": "3+",
       "wounds": 2
     },
+    "specialRules": [
+      "Armoured",
+      "Deep Strike",
+      "Implacable",
+      "Invulnerable Save (X)",
+      "Steadfast",
+      "Very Bulky"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -3647,6 +3746,11 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Jink (X)",
+      "Outflank",
+      "Skimmer"
+    ],
     "fixedWeapons": [
       {
         "id": "b44c-6d44-61d8-b547",
@@ -3886,6 +3990,12 @@
       "morale": "2+",
       "wounds": 1
     },
+    "specialRules": [
+      "Commander",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician"
+    ],
     "fixedWeapons": [
       {
         "id": "7a01-31ef-c453-8ebf",
@@ -4512,6 +4622,9 @@
       "morale": "3+",
       "wounds": 2
     },
+    "specialRules": [
+      "Assault Transport (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -4699,6 +4812,12 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Assault Transport (X)",
+      "Flyer",
+      "Hover",
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "3e50-492e-3042-452",
@@ -4770,6 +4889,9 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Cortex Controller"
+    ],
     "fixedWeapons": [
       {
         "id": "d130-29fa-a187-1e64",
@@ -4806,6 +4928,9 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Automated Sentry"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -4881,6 +5006,14 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Armoured",
+      "Bulky",
+      "Deep Strike",
+      "Implacable",
+      "Invulnerable Save (X)",
+      "Steadfast"
+    ],
     "fixedWeapons": [
       {
         "id": "b752-dfe4-cdd4-9f77",
@@ -4918,6 +5051,10 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Deep Strike",
+      "Transport (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "004b-0c9e-9617-3b37",
@@ -4956,6 +5093,12 @@
       "morale": "-",
       "wounds": 2
     },
+    "specialRules": [
+      "Flyer",
+      "Hover",
+      "Jink (X)",
+      "Large Assault Transport (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "a11b-6317-4ac3-7ac2",
@@ -5299,6 +5442,11 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Flyer",
+      "Interceptor",
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "cbf7-7e39-609c-de03",
@@ -5354,6 +5502,10 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Armoured",
+      "Invulnerable Save (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "6be4-e58f-2af7-da5b",
@@ -5463,6 +5615,9 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "ad12-6e16-b9c8-175f",
@@ -5553,6 +5708,12 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Flyer",
+      "Forward Deployment",
+      "Interceptor",
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "7ac5-ebc2-c62b-c493",
@@ -5747,6 +5908,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "0370-4d35-76c7-6d07",
@@ -5957,6 +6122,10 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "21a9-a5b9-1d99-9333",
@@ -5994,6 +6163,10 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Explorator Adaptation",
+      "Large Transport (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -6103,6 +6276,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "bbe3-c5ef-2296-33aa",
@@ -6316,6 +6493,12 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Forward Deployment",
+      "Infiltrate",
+      "Line"
+    ],
     "fixedWeapons": [
       {
         "id": "ebae-81e7-f60f-a23f",
@@ -6352,6 +6535,12 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Flyer",
+      "Forward Deployment",
+      "Interceptor",
+      "Jink (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -6593,6 +6782,10 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "598d-f34-1cc-1157",
@@ -6716,6 +6909,11 @@
       "morale": "-",
       "wounds": 2
     },
+    "specialRules": [
+      "Flyer",
+      "Forward Deployment",
+      "Jink (X)"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -7143,6 +7341,10 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "b45d-b718-fc3a-b99e",
@@ -7179,6 +7381,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Bulky",
+      "Chain of Command",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -7299,6 +7506,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "b7dc-8d1d-8ab5-f1ba",
@@ -7416,6 +7627,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "f210-9b31-fa98-31d2",
@@ -7532,6 +7747,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "f403-aa5d-f7c7-31b4",
@@ -7701,6 +7920,10 @@
       "morale": "4+",
       "wounds": 3
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "adc4-8ba6-75e6-724f",
@@ -7819,6 +8042,13 @@
       "morale": "3+",
       "wounds": 1
     },
+    "specialRules": [
+      "Commander",
+      "Cortex Controller",
+      "Infiltrate",
+      "Inspire (X)",
+      "Solar Auxilia HQ (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "7d12-7105-fe81-6d95",
@@ -7855,6 +8085,10 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Automated Sentry",
+      "Infiltrate"
+    ],
     "fixedWeapons": [],
     "weaponSlots": [
       {
@@ -7930,6 +8164,12 @@
       "morale": "-",
       "wounds": 1
     },
+    "specialRules": [
+      "Flyer",
+      "Forward Deployment",
+      "Interceptor",
+      "Jink (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "3f72-35d5-b81a-3220",
@@ -8106,6 +8346,10 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation"
+    ],
     "fixedWeapons": [
       {
         "id": "cd99-adf8-1f5e-346",
@@ -8228,6 +8472,10 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Infiltrate",
+      "Steadfast"
+    ],
     "fixedWeapons": [
       {
         "id": "0eb4-5ac9-36d9-eed5",
@@ -8278,6 +8526,15 @@
       "morale": "2+",
       "wounds": 1
     },
+    "specialRules": [
+      "Commander",
+      "Cortex Controller",
+      "Infiltrate",
+      "Inspire (X)",
+      "Invulnerable Save (X)",
+      "Master Tactician",
+      "Solar Auxilia HQ (X)"
+    ],
     "fixedWeapons": [
       {
         "id": "f412-d76e-1d59-8e60",
@@ -8330,6 +8587,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "5c34-c30c-2425-4ba4",
@@ -8455,6 +8717,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "b436-fbc9-9fb8-b7f7",
@@ -8580,6 +8847,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "121f-0ba6-bbc5-6a4a",
@@ -8704,6 +8976,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "f3fc-277f-883e-e3ea",
@@ -8828,6 +9105,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "3c12-6505-88f0-aff5",
@@ -8950,6 +9232,11 @@
       "morale": "4+",
       "wounds": 1
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "e787-29e7-295e-e2dd",
@@ -9075,6 +9362,11 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "f630-d4f2-b0da-88fe",
@@ -9323,6 +9615,11 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "f514-9a1e-7f17-dd77",
@@ -9570,6 +9867,11 @@
       "morale": "4+",
       "wounds": 2
     },
+    "specialRules": [
+      "Chain of Command",
+      "Explorator Adaptation",
+      "Forward Deployment"
+    ],
     "fixedWeapons": [
       {
         "id": "92ce-57c6-8d4e-7391",

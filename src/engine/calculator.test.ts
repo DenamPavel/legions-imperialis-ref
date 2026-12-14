@@ -288,6 +288,9 @@ describe('evaluateWeapon', () => {
     };
     // Skyfire hits on 5+ (1/3), Tracking re-rolls failed => 1/3 + (2/3)*(1/3) = 5/9 => 2 * 5/9 = 10/9
     expect(evaluateWeapon(skyspear, 1, aircraft, 12, 'advance').expectedHits).toBeCloseTo(10 / 9, 5);
+
+    // Tracking Array grants Skyfire on First Fire (e.g. Deredeo Hellfire plasma / Anvilus autocannon)
+    expect(evaluateWeapon(lascannon, 1, aircraft, 12, 'first_fire', undefined, ['Tracking Array']).expectedHits).toBeCloseTo(0.5, 5);
   });
 
   it('applies Power Capacitor (First Fire 2x dice), Heavy Barrage Overwatch block, Burrowing (+1 AP), and minRange', () => {

@@ -87,6 +87,7 @@ export function evaluateWeapon(
   range: number | 'optimal',
   order: EvalOrder,
   assumptions: EvalAssumptions = DEFAULT_ASSUMPTIONS,
+  detachmentRules?: string[],
 ): WeaponOutput {
   const zero: WeaponOutput = {
     weapon,
@@ -167,13 +168,18 @@ export function evaluateWeapon(
     isFirestorm;
   const coverPenalty = ignoresCover ? 0 : target.hitPenalty;
 
+  const hasTrackingArraySkyfire =
+    order === 'first_fire' &&
+    Boolean(detachmentRules?.some((r) => r.toLowerCase() === 'tracking array'));
+  const isSkyfire = hasTrait(weapon, 'skyfire') || hasTrackingArraySkyfire;
+
   let overwatchPenalty = 0;
   if (order === 'overwatch' && !isPointDefence) {
-    overwatchPenalty = hasTrait(weapon, 'skyfire') ? -1 : -2;
+    overwatchPenalty = isSkyfire ? -1 : -2;
   }
 
   let effectiveToHit: number;
-  if (target.isFlyer && !hasTrait(weapon, 'skyfire')) {
+  if (target.isFlyer && !isSkyfire) {
     // Non-Skyfire weapons only hit Flyers on natural 6s
     effectiveToHit = 6;
   } else {
@@ -326,7 +332,15 @@ export function evaluateDetachment(
 ): DetachmentOutput {
   const { weapons, totalPoints } = resolveDetachmentLoadout(detachment, loadout);
   const weaponBreakdown = weapons.map((w) =>
-    evaluateWeapon(w, detachment.baseModels, target, range, order, assumptions),
+    evaluateWeapon(
+      w,
+      detachment.baseModels,
+      target,
+      range,
+      order,
+      assumptions,
+      detachment.specialRules,
+    ),
   );
 
   const expectedWounds = weaponBreakdown.reduce((sum, w) => sum + w.expectedWounds, 0);

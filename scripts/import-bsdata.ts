@@ -872,6 +872,15 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       weaponSlots.some((s) => s.options.some((o) => o.weapons.some(isUsableWeapon)));
     if (!hasAnyRangedWeapon) continue;
 
+    const ruleNames = new Set<string>();
+    for (const node of [se, primaryModel]) {
+      for (const il of asArray(node?.infoLinks?.infoLink)) {
+        if (il['@_type'] === 'rule' && il['@_name']) {
+          ruleNames.add(String(il['@_name']).trim());
+        }
+      }
+    }
+
     seenNames.add(name);
     detachments.push({
       id: String(se['@_id']),
@@ -883,6 +892,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       basePoints,
       baseModels,
       stats,
+      ...(ruleNames.size > 0 ? { specialRules: Array.from(ruleNames).sort() } : {}),
       fixedWeapons,
       weaponSlots,
     });

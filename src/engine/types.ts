@@ -66,6 +66,7 @@ export interface Detachment {
   basePoints: number;
   baseModels: number;
   stats: DetachmentStats;
+  specialRules?: string[];
   fixedWeapons: WeaponProfile[];
   weaponSlots: WeaponSlot[];
 }
