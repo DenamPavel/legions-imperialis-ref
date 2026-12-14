@@ -7,6 +7,7 @@ import {
   evaluateDetachment,
   RANGE_BANDS,
   resolveDetachmentLoadout,
+  resolveDetachmentSize,
 } from '../engine/calculator';
 import {
   computePresetLoadout,
@@ -18,6 +19,7 @@ import type {
   EvalOrder,
   LoadoutSelection,
   MetricMode,
+  SizeMode,
 } from '../engine/types';
 import {
   ComparisonMatrix,
@@ -35,6 +37,7 @@ export function App() {
   const [role, setRole] = useState('All');
   const [range, setRange] = useState<number | 'optimal'>('optimal');
   const [order, setOrder] = useState<EvalOrder>('advance');
+  const [sizeMode, setSizeMode] = useState<SizeMode>('base');
   const [metric, setMetric] = useState<MetricMode>('wounds_per_100');
   const [preset, setPreset] = useState<LoadoutPreset>('default');
   const [optimizeGoal, setOptimizeGoal] = useState<OptimizeGoal>('value');
@@ -52,6 +55,7 @@ export function App() {
   const [manualLoadouts, setManualLoadouts] = useState<Record<string, LoadoutSelection>>(
     {},
   );
+  const [manualSizes, setManualSizes] = useState<Record<string, number>>({});
 
   const roles = useMemo(() => {
     const scoped =
@@ -85,6 +89,7 @@ export function App() {
       if (manualLoadouts[u.id]) {
         map[u.id] = manualLoadouts[u.id];
       } else {
+        const unitSize = manualSizes[u.id] ?? sizeMode;
         map[u.id] = computePresetLoadout(
           u,
           preset,
@@ -93,16 +98,18 @@ export function App() {
           order,
           STANDARD_TARGETS,
           lastSortedTargetId,
+          unitSize,
         );
       }
     }
     return map;
-  }, [manualLoadouts, preset, optimizeGoal, range, order, lastSortedTargetId]);
+  }, [manualLoadouts, manualSizes, sizeMode, preset, optimizeGoal, range, order, lastSortedTargetId]);
 
   const rows: MatrixRow[] = useMemo(() => {
     return filteredUnits.map((detachment) => {
       const loadout = effectiveLoadouts[detachment.id];
-      const { totalPoints } = resolveDetachmentLoadout(detachment, loadout);
+      const unitSize = manualSizes[detachment.id] ?? sizeMode;
+      const { totalPoints, modelCount } = resolveDetachmentLoadout(detachment, loadout, unitSize);
       const outputs: MatrixRow['outputs'] = {};
       for (const target of STANDARD_TARGETS) {
         outputs[target.id] = evaluateDetachment(
@@ -111,16 +118,19 @@ export function App() {
           range,
           order,
           loadout,
+          undefined,
+          unitSize,
         );
       }
       return {
         detachment,
         totalPoints,
-        isCustomized: Boolean(manualLoadouts[detachment.id]),
+        modelCount,
+        isCustomized: Boolean(manualLoadouts[detachment.id] || manualSizes[detachment.id] !== undefined),
         outputs,
       };
     });
-  }, [filteredUnits, effectiveLoadouts, manualLoadouts, range, order]);
+  }, [filteredUnits, effectiveLoadouts, manualLoadouts, manualSizes, sizeMode, range, order]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 768px)');
@@ -183,6 +193,11 @@ export function App() {
     () => ALL_UNITS.find((u) => u.id === selectedId) ?? null,
     [selectedId],
   );
+
+  const customUnitCount = new Set([
+    ...Object.keys(manualLoadouts),
+    ...Object.keys(manualSizes),
+  ]).size;
 
   const hasActiveFilters = search !== '' || faction !== 'All' || role !== 'All';
   const activeMobileControlCount =
@@ -344,12 +359,15 @@ export function App() {
 
             <div className="toolbar-spacer" />
 
-            {Object.keys(manualLoadouts).length > 0 && (
+            {customUnitCount > 0 && (
               <button
                 className="btn-ghost"
-                onClick={() => setManualLoadouts({})}
+                onClick={() => {
+                  setManualLoadouts({});
+                  setManualSizes({});
+                }}
               >
-                Reset custom ({Object.keys(manualLoadouts).length})
+                Reset custom ({customUnitCount})
               </button>
             )}
             {hasActiveFilters && (
@@ -415,6 +433,33 @@ export function App() {
                 ))}
               </div>
             </div>
+            <div className="control-group">
+              <span className="control-label">Size</span>
+              <div className="segmented" role="group" aria-label="Detachment size">
+                <button
+                  type="button"
+                  className={sizeMode === 'base' ? 'active' : ''}
+                  aria-pressed={sizeMode === 'base'}
+                  onClick={() => {
+                    setSizeMode('base');
+                    setManualSizes({});
+                  }}
+                >
+                  Base
+                </button>
+                <button
+                  type="button"
+                  className={sizeMode === 'max' ? 'active' : ''}
+                  aria-pressed={sizeMode === 'max'}
+                  onClick={() => {
+                    setSizeMode('max');
+                    setManualSizes({});
+                  }}
+                >
+                  Max
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -427,7 +472,7 @@ export function App() {
         <label>Second target <select className="select-input" aria-label="Second target" value={secondaryTargetId === (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) ? '' : secondaryTargetId ?? ''} onChange={(event) => setSecondaryTargetId(event.target.value || null)}><option value="">None</option>{STANDARD_TARGETS.filter((target) => target.id !== (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId)).map((target) => <option key={target.id} value={target.id}>{target.name}</option>)}</select></label>
         <label>Sort <select className="select-input" aria-label="Sort results" value={sortKey === 'name' ? 'name' : sortKey === 'points' ? 'points' : 'target'} onChange={(event) => event.target.value === 'target' ? handleSort(typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) : handleSort(event.target.value)}><option value="target">Target ranking</option><option value="name">Name</option><option value="points">Points</option></select></label>
       </div>
-      <RankedResults rows={rows} targets={STANDARD_TARGETS} metric={metric} primaryTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} secondaryTargetId={secondaryTargetId} sortKey={sortKey} sortDir={sortDir} rangeLabel={range === 'optimal' ? 'Optimal' : `${range}"`} orderLabel={order.replace('_', ' ')} presetLabel={preset === 'default' ? 'Default loadout' : preset === 'sorted_target' ? 'Best for sorted target' : preset.replace('_', ' ')} onSelect={setSelectedId} onResetFilters={() => { setSearch(''); setFaction('All'); setRole('All'); }} />
+      <RankedResults rows={rows} targets={STANDARD_TARGETS} metric={metric} primaryTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} secondaryTargetId={secondaryTargetId} sortKey={sortKey} sortDir={sortDir} rangeLabel={range === 'optimal' ? 'Optimal' : `${range}"`} orderLabel={order.replace('_', ' ')} sizeLabel={sizeMode === 'max' ? 'Max size' : 'Base size'} presetLabel={preset === 'default' ? 'Default loadout' : preset === 'sorted_target' ? 'Best for sorted target' : preset.replace('_', ' ')} onSelect={setSelectedId} onResetFilters={() => { setSearch(''); setFaction('All'); setRole('All'); }} />
       <ComparisonMatrix
         rows={rows}
         targets={STANDARD_TARGETS}
@@ -447,18 +492,35 @@ export function App() {
           range={range}
           order={order}
           metric={metric}
+          size={manualSizes[selectedUnit.id] ?? sizeMode}
           loadout={effectiveLoadouts[selectedUnit.id]}
-          isCustomized={Boolean(manualLoadouts[selectedUnit.id])}
+          isCustomized={Boolean(manualLoadouts[selectedUnit.id] || manualSizes[selectedUnit.id] !== undefined)}
+          onChangeSize={(models) => {
+            const globalModels = resolveDetachmentSize(selectedUnit, sizeMode).models;
+            setManualSizes((prev) => {
+              if (models === globalModels) {
+                const copy = { ...prev };
+                delete copy[selectedUnit.id];
+                return copy;
+              }
+              return { ...prev, [selectedUnit.id]: models };
+            });
+          }}
           onChangeLoadout={(next) =>
             setManualLoadouts((prev) => ({ ...prev, [selectedUnit.id]: next }))
           }
-          onResetLoadout={() =>
+          onResetLoadout={() => {
             setManualLoadouts((prev) => {
               const copy = { ...prev };
               delete copy[selectedUnit.id];
               return copy;
-            })
-          }
+            });
+            setManualSizes((prev) => {
+              const copy = { ...prev };
+              delete copy[selectedUnit.id];
+              return copy;
+            });
+          }}
           onChangeRange={setRange}
           onClose={() => setSelectedId(null)}
         />

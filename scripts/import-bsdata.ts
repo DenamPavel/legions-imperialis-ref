@@ -5,6 +5,7 @@ import type {
   Detachment,
   DetachmentStats,
   Scale,
+  SizeTier,
   UnitType,
   WeaponOption,
   WeaponProfile,
@@ -573,7 +574,8 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
   }
 
   /**
-   * Resolve the primary model node, base model count, total base points, and any sibling model variants for a unit.
+   * Resolve the primary model node, base model count, total base points, size scaling metadata,
+   * and any sibling model variants for a unit.
    */
   function resolveUnitCore(unitNode: XmlNode): {
     primaryModel: XmlNode;
@@ -581,6 +583,10 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
     siblingGroupName?: string;
     baseModels: number;
     basePoints: number;
+    maxModels: number;
+    stepModels: number;
+    perStepCost: number;
+    sizeTargetIds: Set<string>;
     stats: DetachmentStats | null;
   } | null {
     const unitCost = getPointsCost(unitNode);
@@ -592,9 +598,22 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
     if (childModels.length > 0) {
       const m = childModels[0];
       const count = Math.max(1, getConstraint(m, 'min') ?? 1);
-      const pts = unitCost + count * getPointsCost(m);
+      const maxCount = Math.max(count, getConstraint(m, 'max') ?? count);
+      const perModelCost = getPointsCost(m);
+      const pts = unitCost + count * perModelCost;
       const stats = findDetachmentProfile(m) ?? findDetachmentProfile(unitNode);
-      return { primaryModel: m, siblingModels: [], baseModels: count, basePoints: pts, stats };
+      const sizeTargetIds = new Set<string>(['model', String(m['@_id'] ?? '')]);
+      return {
+        primaryModel: m,
+        siblingModels: [],
+        baseModels: count,
+        basePoints: pts,
+        maxModels: maxCount,
+        stepModels: 1,
+        perStepCost: perModelCost,
+        sizeTargetIds,
+        stats,
+      };
     }
 
     // Case 1b: Direct child upgrade bundle (e.g. "2 Support Legionaries" min=2 -> entryLink or nested model)
@@ -604,7 +623,9 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
     for (const bundle of childUpgrades) {
       const bundleMin = getConstraint(bundle, 'min') ?? 0;
       if (bundleMin < 1) continue;
+      const bundleMax = Math.max(bundleMin, getConstraint(bundle, 'max') ?? bundleMin);
       const bundleCost = getPointsCost(bundle);
+      const sizeTargetIds = new Set<string>(['model', String(bundle['@_id'] ?? '')]);
 
       const nestedModel = asArray(bundle?.selectionEntries?.selectionEntry).find(
         (c) => c['@_type'] === 'model',
@@ -613,11 +634,16 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         const stats = findDetachmentProfile(nestedModel) ?? findDetachmentProfile(unitNode);
         if (stats) {
           const perBundle = Math.max(1, getConstraint(nestedModel, 'min') ?? 1);
+          sizeTargetIds.add(String(nestedModel['@_id'] ?? ''));
           return {
             primaryModel: nestedModel,
             siblingModels: [],
             baseModels: bundleMin * perBundle,
             basePoints: unitCost + bundleMin * bundleCost,
+            maxModels: bundleMax * perBundle,
+            stepModels: perBundle,
+            perStepCost: bundleCost,
+            sizeTargetIds,
             stats,
           };
         }
@@ -629,11 +655,16 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
         if (stats) {
           const perBundle = Math.max(1, getConstraint(el, 'min') ?? 1);
+          sizeTargetIds.add(String(target['@_id'] ?? ''));
           return {
             primaryModel: target,
             siblingModels: [],
             baseModels: bundleMin * perBundle,
             basePoints: unitCost + bundleMin * bundleCost,
+            maxModels: bundleMax * perBundle,
+            stepModels: perBundle,
+            perStepCost: bundleCost,
+            sizeTargetIds,
             stats,
           };
         }
@@ -647,10 +678,26 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       if (target && target['@_type'] === 'model') {
         const min = getConstraint(el, 'min') ?? getConstraint(target, 'min') ?? 0;
         if (min < 1) continue;
+        const max = Math.max(min, getConstraint(el, 'max') ?? getConstraint(target, 'max') ?? min);
         const perModelCost = getPointsCost(el) || getPointsCost(target);
         const pts = unitCost + min * perModelCost;
         const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
-        return { primaryModel: target, siblingModels: [], baseModels: min, basePoints: pts, stats };
+        const sizeTargetIds = new Set<string>([
+          'model',
+          String(el['@_id'] ?? ''),
+          String(target['@_id'] ?? ''),
+        ]);
+        return {
+          primaryModel: target,
+          siblingModels: [],
+          baseModels: min,
+          basePoints: pts,
+          maxModels: max,
+          stepModels: 1,
+          perStepCost: perModelCost,
+          sizeTargetIds,
+          stats,
+        };
       }
     }
 
@@ -667,15 +714,19 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         .filter(Boolean),
     ].filter((g) => !isTransportGroup(g));
 
-    const groups: XmlNode[] = [];
+    const groups: Array<{ group: XmlNode; parentMax: number | null; parentId: string | null }> = [];
     for (const g of rawGroups) {
-      groups.push(g);
+      const gMax = getConstraint(g, 'max');
+      const gId = String(g['@_id'] ?? '');
+      groups.push({ group: g, parentMax: null, parentId: null });
       for (const nested of asArray(g?.selectionEntryGroups?.selectionEntryGroup)) {
-        if (!isTransportGroup(nested)) groups.push(nested);
+        if (!isTransportGroup(nested)) {
+          groups.push({ group: nested, parentMax: gMax, parentId: gId || null });
+        }
       }
     }
 
-    for (const g of groups) {
+    for (const { group: g, parentMax, parentId } of groups) {
       const entries = asArray(g?.selectionEntries?.selectionEntry).filter(
         (e) => e['@_hidden'] !== 'true',
       );
@@ -717,13 +768,25 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         if (stats) {
           const groupMin = getConstraint(g, 'min') ?? 1;
           const baseModels = Math.max(1, groupMin);
-          const basePoints = unitCost + baseModels * (primaryObj.linkCost ?? 0);
+          const groupMax = Math.max(baseModels, getConstraint(g, 'max') ?? parentMax ?? baseModels);
+          const perModelCost = primaryObj.linkCost ?? 0;
+          const basePoints = unitCost + baseModels * perModelCost;
+          const sizeTargetIds = new Set<string>([
+            'model',
+            String(g['@_id'] ?? ''),
+            ...(parentId ? [parentId] : []),
+            ...allVariants.flatMap((v) => [String(v.model['@_id'] ?? ''), String(v.linkId ?? '')]),
+          ]);
           return {
             primaryModel: primaryObj.model,
             siblingModels: allVariants,
             siblingGroupName: String(g['@_name'] ?? 'Model loadout'),
             baseModels,
             basePoints,
+            maxModels: groupMax,
+            stepModels: 1,
+            perStepCost: perModelCost,
+            sizeTargetIds,
             stats,
           };
         }
@@ -748,7 +811,22 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       const groupMin = getConstraint(g, 'min') ?? 1;
       const bundleMin = getConstraint(bundle, 'min') ?? 0;
       const bundleCount = Math.max(1, groupMin, bundleMin);
+      const groupMax = getConstraint(g, 'max') ?? parentMax;
+      const bundleMax = getConstraint(bundle, 'max');
+      const maxBundles = Math.max(
+        bundleCount,
+        groupMax !== null && bundleMax !== null
+          ? Math.min(groupMax, bundleMax)
+          : (groupMax ?? bundleMax ?? bundleCount),
+      );
       const bundleCost = getPointsCost(bundleLink) || getPointsCost(bundle);
+      const sizeTargetIds = new Set<string>([
+        'model',
+        String(g['@_id'] ?? ''),
+        ...(parentId ? [parentId] : []),
+        String(bundle['@_id'] ?? ''),
+        String(bundleLink?.['@_id'] ?? ''),
+      ]);
 
       const nestedModel = asArray(bundle?.selectionEntries?.selectionEntry).find(
         (c) => c['@_type'] === 'model',
@@ -757,11 +835,16 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         const perBundle = Math.max(1, getConstraint(nestedModel, 'min') ?? 1);
         const stats = findDetachmentProfile(nestedModel) ?? findDetachmentProfile(unitNode);
         if (stats) {
+          sizeTargetIds.add(String(nestedModel['@_id'] ?? ''));
           return {
             primaryModel: nestedModel,
             siblingModels: [],
             baseModels: bundleCount * perBundle,
             basePoints: unitCost + bundleCount * bundleCost,
+            maxModels: maxBundles * perBundle,
+            stepModels: perBundle,
+            perStepCost: bundleCost,
+            sizeTargetIds,
             stats,
           };
         }
@@ -773,11 +856,16 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
         if (stats) {
           const perBundle = Math.max(1, getConstraint(el, 'min') ?? 1);
+          sizeTargetIds.add(String(target['@_id'] ?? ''));
           return {
             primaryModel: target,
             siblingModels: [],
             baseModels: bundleCount * perBundle,
             basePoints: unitCost + bundleCount * bundleCost,
+            maxModels: maxBundles * perBundle,
+            stepModels: perBundle,
+            perStepCost: bundleCost,
+            sizeTargetIds,
             stats,
           };
         }
@@ -790,6 +878,10 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
           siblingModels: [],
           baseModels: bundleCount,
           basePoints: unitCost + bundleCount * bundleCost,
+          maxModels: maxBundles,
+          stepModels: 1,
+          perStepCost: bundleCost,
+          sizeTargetIds,
           stats: bundleStats,
         };
       }
@@ -803,11 +895,83 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         siblingModels: [],
         baseModels: 1,
         basePoints: unitCost,
+        maxModels: 1,
+        stepModels: 1,
+        perStepCost: 0,
+        sizeTargetIds: new Set<string>(['model']),
         stats: directStats,
       };
     }
 
     return null;
+  }
+
+  function computeSizeTiers(
+    unitNode: XmlNode,
+    resolved: NonNullable<ReturnType<typeof resolveUnitCore>>,
+  ): SizeTier[] | undefined {
+    const { baseModels, basePoints, maxModels, stepModels, perStepCost, sizeTargetIds } = resolved;
+    if (maxModels <= baseModels) return undefined;
+
+    const pointsModifiers = asArray(unitNode?.modifiers?.modifier).filter(
+      (m) =>
+        m['@_field'] === POINTS_TYPE_ID &&
+        (m['@_type'] === 'set' || m['@_type'] === 'increment'),
+    );
+
+    const evalPoints = (models: number): number => {
+      const extraSteps = (models - baseModels) / stepModels;
+      let pts = basePoints + extraSteps * perStepCost;
+
+      const unitId = String(unitNode['@_id'] ?? '');
+      for (const m of pointsModifiers) {
+        const conds = asArray(m?.conditions?.condition);
+        if (conds.length !== 1 || m?.conditionGroups) continue;
+        const c = conds[0];
+        const scope = String(c['@_scope'] ?? '');
+        if (c['@_field'] !== 'selections' || (scope !== 'self' && scope !== unitId)) continue;
+        const childId = String(c['@_childId'] ?? '');
+        if (!sizeTargetIds.has(childId)) continue;
+
+        const targetVal = Number(c['@_value']);
+        const type = c['@_type'];
+        const matched =
+          (type === 'equalTo' && models === targetVal) ||
+          (type === 'atLeast' && models >= targetVal) ||
+          (type === 'greaterThan' && models > targetVal) ||
+          (type === 'atMost' && models <= targetVal) ||
+          (type === 'lessThan' && models < targetVal);
+        if (!matched) continue;
+
+        const modVal = Number(m['@_value']);
+        if (m['@_type'] === 'set') {
+          pts = modVal;
+        } else if (m['@_type'] === 'increment') {
+          pts += modVal;
+        }
+      }
+      return pts;
+    };
+
+    const rawTiers: SizeTier[] = [{ models: baseModels, basePoints }];
+    for (let m = baseModels + stepModels; m <= maxModels; m += stepModels) {
+      const pts = evalPoints(m);
+      if (pts > basePoints) {
+        rawTiers.push({ models: m, basePoints: pts });
+      }
+    }
+
+    // Collapse dominated tiers (same points -> keep higher model count, e.g. Contemptor 5 vs 6)
+    const byPoints = new Map<number, SizeTier>();
+    for (const tier of rawTiers) {
+      const existing = byPoints.get(tier.basePoints);
+      if (!existing || tier.models > existing.models) {
+        byPoints.set(tier.basePoints, tier);
+      }
+    }
+
+    const tiers = Array.from(byPoints.values()).sort((a, b) => a.models - b.models);
+    return tiers.length >= 2 ? tiers : undefined;
   }
 
   const detachments: Detachment[] = [];
@@ -956,6 +1120,7 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       }
     }
 
+    const sizeTiers = computeSizeTiers(se, resolved);
     const factionSlug = faction.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     seenNames.add(name);
     detachments.push({
@@ -967,6 +1132,7 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       unitType,
       basePoints,
       baseModels,
+      ...(sizeTiers ? { sizeTiers } : {}),
       stats,
       ...(ruleNames.size > 0 ? { specialRules: Array.from(ruleNames).sort() } : {}),
       fixedWeapons,

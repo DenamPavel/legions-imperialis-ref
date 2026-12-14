@@ -419,4 +419,27 @@ describe('evaluateDetachment & imported dataset', () => {
     // Output at 4" should be >= output at 30"
     expect(bands[0].expectedWounds).toBeGreaterThanOrEqual(bands[6].expectedWounds);
   });
+
+  it('scales detachment size tiers (base, intermediate, max) and reflects bulk efficiency', () => {
+    const units = unitsData as Detachment[];
+    const kratos = units.find((u) => u.name === 'Legion Kratos Squadron');
+    expect(kratos).toBeDefined();
+    expect(kratos!.sizeTiers).toBeDefined();
+    expect(kratos!.sizeTiers!.length).toBeGreaterThanOrEqual(3);
+
+    const baseOut = evaluateDetachment(kratos!, lightVehicle, 'optimal', 'advance', undefined, undefined, 'base');
+    const midOut = evaluateDetachment(kratos!, lightVehicle, 'optimal', 'advance', undefined, undefined, 4);
+    const maxOut = evaluateDetachment(kratos!, lightVehicle, 'optimal', 'advance', undefined, undefined, 'max');
+
+    expect(baseOut.modelCount).toBe(2);
+    expect(baseOut.totalPoints).toBe(140);
+    expect(midOut.modelCount).toBe(4);
+    expect(midOut.totalPoints).toBe(270);
+    expect(maxOut.modelCount).toBe(6);
+    expect(maxOut.totalPoints).toBe(390);
+    // Raw output scales 3x from 2 -> 6 models
+    expect(maxOut.expectedWounds).toBeCloseTo(baseOut.expectedWounds * 3, 5);
+    // Bulk discount (70 -> 65 pts/model) increases efficiency per 100 pts
+    expect(maxOut.woundsPer100Pts).toBeGreaterThan(baseOut.woundsPer100Pts);
+  });
 });

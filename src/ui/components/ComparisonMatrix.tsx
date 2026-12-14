@@ -10,6 +10,7 @@ import type {
 export interface MatrixRow {
   detachment: Detachment;
   totalPoints: number;
+  modelCount: number;
   isCustomized: boolean;
   outputs: Record<string, DetachmentOutput>;
 }
@@ -197,7 +198,7 @@ export function ComparisonMatrix({
                   </div>
                 </td>
                 <td className="num">{row.totalPoints}</td>
-                <td className="num">{detachment.baseModels}</td>
+                <td className="num">{row.modelCount}</td>
                 {targets.map((t) => {
                   const val = getMetricValue(row.outputs[t.id], metric);
                   const { bg, cls } = getStepStyle(val, columnSortedVals[t.id]);

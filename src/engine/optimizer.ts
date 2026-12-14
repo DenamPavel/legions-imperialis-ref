@@ -1,8 +1,9 @@
-import { evaluateDetachment, getDefaultLoadout } from './calculator';
+import { DEFAULT_ASSUMPTIONS, evaluateDetachment, getDefaultLoadout } from './calculator';
 import type {
   Detachment,
   EvalOrder,
   LoadoutSelection,
+  SizeMode,
   TargetProfile,
 } from './types';
 
@@ -22,6 +23,7 @@ export function computePresetLoadout(
   order: EvalOrder,
   targets: TargetProfile[],
   sortedTargetId?: string,
+  size?: SizeMode | number,
 ): LoadoutSelection {
   const base = getDefaultLoadout(detachment);
   if (preset === 'default' || detachment.weaponSlots.length === 0) {
@@ -68,7 +70,7 @@ export function computePresetLoadout(
   const totalCombos = slotCandidates.reduce((acc, s) => acc * s.candidates.length, 1);
 
   let bestLoadout: LoadoutSelection = { ...base };
-  const baseRes = evaluateDetachment(detachment, target, range, order, base);
+  const baseRes = evaluateDetachment(detachment, target, range, order, base, DEFAULT_ASSUMPTIONS, size);
   let bestScore = goal === 'value' ? baseRes.woundsPer100Pts : baseRes.expectedWounds;
   let bestPoints = baseRes.totalPoints;
 
@@ -83,7 +85,7 @@ export function computePresetLoadout(
     const current: LoadoutSelection = { ...base };
     const dfs = (idx: number) => {
       if (idx === slotCandidates.length) {
-        const res = evaluateDetachment(detachment, target!, range, order, current);
+        const res = evaluateDetachment(detachment, target!, range, order, current, DEFAULT_ASSUMPTIONS, size);
         const score = goal === 'value' ? res.woundsPer100Pts : res.expectedWounds;
         if (isBetter(score, res.totalPoints)) {
           bestScore = score;
@@ -108,7 +110,7 @@ export function computePresetLoadout(
     for (const { slotId, candidates } of slotCandidates) {
       for (const c of candidates) {
         const trial: LoadoutSelection = { ...bestLoadout, [slotId]: c };
-        const res = evaluateDetachment(detachment, target, range, order, trial);
+        const res = evaluateDetachment(detachment, target, range, order, trial, DEFAULT_ASSUMPTIONS, size);
         const score = goal === 'value' ? res.woundsPer100Pts : res.expectedWounds;
         if (isBetter(score, res.totalPoints)) {
           bestScore = score;

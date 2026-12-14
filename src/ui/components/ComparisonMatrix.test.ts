@@ -11,6 +11,7 @@ function row(name: string, points: number, value: number): MatrixRow {
   return {
     detachment: { name } as MatrixRow['detachment'],
     totalPoints: points,
+    modelCount: 1,
     isCustomized: false,
     outputs: { target: output },
   };

@@ -4,6 +4,8 @@ import type {
   EvalAssumptions,
   EvalOrder,
   LoadoutSelection,
+  SizeMode,
+  SizeTier,
   TargetProfile,
   WeaponOutput,
   WeaponProfile,
@@ -57,10 +59,30 @@ export function getDefaultLoadout(detachment: Detachment): LoadoutSelection {
   return selection;
 }
 
+export function resolveDetachmentSize(
+  detachment: Detachment,
+  size?: SizeMode | number,
+): SizeTier {
+  const base: SizeTier = {
+    models: detachment.baseModels,
+    basePoints: detachment.basePoints,
+  };
+  const tiers = detachment.sizeTiers;
+  if (!tiers || tiers.length === 0 || size === undefined || size === 'base') {
+    return base;
+  }
+  if (size === 'max') {
+    return tiers[tiers.length - 1];
+  }
+  return tiers.find((t) => t.models === size) ?? base;
+}
+
 export function resolveDetachmentLoadout(
   detachment: Detachment,
   loadout?: LoadoutSelection,
-): { weapons: WeaponProfile[]; totalPoints: number } {
+  size?: SizeMode | number,
+): { weapons: WeaponProfile[]; totalPoints: number; modelCount: number } {
+  const tier = resolveDetachmentSize(detachment, size);
   const weapons: WeaponProfile[] = [...detachment.fixedWeapons];
   let extraPointsPerModel = 0;
 
@@ -76,7 +98,8 @@ export function resolveDetachmentLoadout(
 
   return {
     weapons,
-    totalPoints: detachment.basePoints + extraPointsPerModel * detachment.baseModels,
+    modelCount: tier.models,
+    totalPoints: tier.basePoints + extraPointsPerModel * tier.models,
   };
 }
 
@@ -353,12 +376,17 @@ export function evaluateDetachment(
   order: EvalOrder,
   loadout?: LoadoutSelection,
   assumptions: EvalAssumptions = DEFAULT_ASSUMPTIONS,
+  size?: SizeMode | number,
 ): DetachmentOutput {
-  const { weapons, totalPoints } = resolveDetachmentLoadout(detachment, loadout);
+  const { weapons, totalPoints, modelCount } = resolveDetachmentLoadout(
+    detachment,
+    loadout,
+    size,
+  );
   const weaponBreakdown = weapons.map((w) =>
     evaluateWeapon(
       w,
-      detachment.baseModels,
+      modelCount,
       target,
       range,
       order,
@@ -375,7 +403,7 @@ export function evaluateDetachment(
 
   return {
     totalPoints,
-    modelCount: detachment.baseModels,
+    modelCount,
     expectedWounds,
     woundsPer100Pts,
     expectedModelsKilled,
@@ -397,9 +425,10 @@ export function evaluateRangeBands(
   order: EvalOrder,
   loadout?: LoadoutSelection,
   assumptions: EvalAssumptions = DEFAULT_ASSUMPTIONS,
+  size?: SizeMode | number,
 ): RangeBandPoint[] {
   return RANGE_BANDS.map((r) => {
-    const res = evaluateDetachment(detachment, target, r, order, loadout, assumptions);
+    const res = evaluateDetachment(detachment, target, r, order, loadout, assumptions, size);
     return {
       range: r,
       expectedWounds: res.expectedWounds,

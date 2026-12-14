@@ -113,6 +113,17 @@ body {
   padding: 5px 8px;
 }
 
+.size-tier-picker {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.size-tier-picker button {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
 /* Toolbar Rows */
 .toolbar {
   display: flex;

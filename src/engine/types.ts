@@ -56,6 +56,11 @@ export interface DetachmentStats {
   wounds: number;
 }
 
+export interface SizeTier {
+  models: number;
+  basePoints: number;
+}
+
 export interface Detachment {
   id: string;
   name: string;
@@ -65,6 +70,8 @@ export interface Detachment {
   unitType: UnitType;
   basePoints: number;
   baseModels: number;
+  /** Optional legal detachment size tiers (including base); omitted if fixed-size */
+  sizeTiers?: SizeTier[];
   stats: DetachmentStats;
   specialRules?: string[];
   fixedWeapons: WeaponProfile[];
@@ -101,6 +108,8 @@ export interface TargetProfile {
 export type EvalOrder = 'first_fire' | 'advance' | 'march' | 'overwatch';
 
 export type MetricMode = 'wounds' | 'wounds_per_100' | 'pts_per_pt';
+
+export type SizeMode = 'base' | 'max';
 
 export interface EvalAssumptions {
   /** Expected models under a 3" Blast template */

@@ -8,6 +8,24 @@
     "unitType": "vehicle",
     "basePoints": 30,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 30
+      },
+      {
+        "models": 2,
+        "basePoints": 60
+      },
+      {
+        "models": 3,
+        "basePoints": 85
+      },
+      {
+        "models": 4,
+        "basePoints": 110
+      }
+    ],
     "stats": {
       "move": "-",
       "save": "4+",
@@ -249,6 +267,24 @@
     "unitType": "vehicle",
     "basePoints": 110,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 110
+      },
+      {
+        "models": 2,
+        "basePoints": 210
+      },
+      {
+        "models": 3,
+        "basePoints": 310
+      },
+      {
+        "models": 4,
+        "basePoints": 400
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -422,6 +458,20 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 30
+      },
+      {
+        "models": 6,
+        "basePoints": 42
+      },
+      {
+        "models": 8,
+        "basePoints": 54
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "5+",
@@ -460,6 +510,24 @@
     "unitType": "super_heavy",
     "basePoints": 85,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 85
+      },
+      {
+        "models": 2,
+        "basePoints": 165
+      },
+      {
+        "models": 3,
+        "basePoints": 235
+      },
+      {
+        "models": 4,
+        "basePoints": 295
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -667,6 +735,24 @@
     "unitType": "walker",
     "basePoints": 70,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 70
+      },
+      {
+        "models": 6,
+        "basePoints": 100
+      },
+      {
+        "models": 8,
+        "basePoints": 130
+      },
+      {
+        "models": 10,
+        "basePoints": 160
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -764,6 +850,20 @@
     "unitType": "vehicle",
     "basePoints": 40,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 40
+      },
+      {
+        "models": 4,
+        "basePoints": 75
+      },
+      {
+        "models": 6,
+        "basePoints": 110
+      }
+    ],
     "stats": {
       "move": "-",
       "save": "4+",
@@ -805,6 +905,20 @@
     "unitType": "walker",
     "basePoints": 85,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 85
+      },
+      {
+        "models": 6,
+        "basePoints": 125
+      },
+      {
+        "models": 8,
+        "basePoints": 165
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -917,6 +1031,40 @@
     "unitType": "vehicle",
     "basePoints": 10,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 10
+      },
+      {
+        "models": 2,
+        "basePoints": 20
+      },
+      {
+        "models": 3,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 40
+      },
+      {
+        "models": 5,
+        "basePoints": 50
+      },
+      {
+        "models": 6,
+        "basePoints": 60
+      },
+      {
+        "models": 7,
+        "basePoints": 70
+      },
+      {
+        "models": 8,
+        "basePoints": 80
+      }
+    ],
     "stats": {
       "move": "-",
       "save": "4+",
@@ -958,6 +1106,24 @@
     "unitType": "vehicle",
     "basePoints": 130,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 130
+      },
+      {
+        "models": 2,
+        "basePoints": 250
+      },
+      {
+        "models": 3,
+        "basePoints": 370
+      },
+      {
+        "models": 4,
+        "basePoints": 480
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -1131,6 +1297,24 @@
     "unitType": "vehicle",
     "basePoints": 120,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 120
+      },
+      {
+        "models": 2,
+        "basePoints": 230
+      },
+      {
+        "models": 3,
+        "basePoints": 340
+      },
+      {
+        "models": 4,
+        "basePoints": 440
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -1375,6 +1559,20 @@
     "unitType": "vehicle",
     "basePoints": 100,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 100
+      },
+      {
+        "models": 2,
+        "basePoints": 190
+      },
+      {
+        "models": 3,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "25\"",
       "save": "3+",
@@ -1514,6 +1712,24 @@
     "unitType": "vehicle",
     "basePoints": 110,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 110
+      },
+      {
+        "models": 2,
+        "basePoints": 210
+      },
+      {
+        "models": 3,
+        "basePoints": 310
+      },
+      {
+        "models": 4,
+        "basePoints": 400
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -1650,6 +1866,20 @@
     "unitType": "cavalry",
     "basePoints": 35,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 35
+      },
+      {
+        "models": 4,
+        "basePoints": 65
+      },
+      {
+        "models": 6,
+        "basePoints": 95
+      }
+    ],
     "stats": {
       "move": "11\"",
       "save": "4+",
@@ -2035,6 +2265,28 @@
     "unitType": "vehicle",
     "basePoints": 140,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 140
+      },
+      {
+        "models": 3,
+        "basePoints": 205
+      },
+      {
+        "models": 4,
+        "basePoints": 270
+      },
+      {
+        "models": 5,
+        "basePoints": 335
+      },
+      {
+        "models": 6,
+        "basePoints": 390
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -2315,6 +2567,40 @@
     "unitType": "vehicle",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 70
+      },
+      {
+        "models": 3,
+        "basePoints": 105
+      },
+      {
+        "models": 4,
+        "basePoints": 140
+      },
+      {
+        "models": 5,
+        "basePoints": 175
+      },
+      {
+        "models": 6,
+        "basePoints": 210
+      },
+      {
+        "models": 7,
+        "basePoints": 245
+      },
+      {
+        "models": 8,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -2411,6 +2697,20 @@
     "unitType": "cavalry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      }
+    ],
     "stats": {
       "move": "11\"",
       "save": "4+",
@@ -2468,6 +2768,24 @@
     "unitType": "super_heavy",
     "basePoints": 130,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 130
+      },
+      {
+        "models": 2,
+        "basePoints": 250
+      },
+      {
+        "models": 3,
+        "basePoints": 370
+      },
+      {
+        "models": 4,
+        "basePoints": 480
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -2602,6 +2920,20 @@
     "unitType": "infantry",
     "basePoints": 50,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 50
+      },
+      {
+        "models": 6,
+        "basePoints": 70
+      },
+      {
+        "models": 8,
+        "basePoints": 90
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "5+",
@@ -2676,6 +3008,20 @@
     "unitType": "cavalry",
     "basePoints": 25,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 25
+      },
+      {
+        "models": 4,
+        "basePoints": 45
+      },
+      {
+        "models": 6,
+        "basePoints": 65
+      }
+    ],
     "stats": {
       "move": "10\"",
       "save": "5+",
@@ -2732,6 +3078,20 @@
     "unitType": "infantry",
     "basePoints": 35,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 35
+      },
+      {
+        "models": 6,
+        "basePoints": 50
+      },
+      {
+        "models": 8,
+        "basePoints": 65
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "5+",
@@ -2936,6 +3296,36 @@
     "unitType": "vehicle",
     "basePoints": 115,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 115
+      },
+      {
+        "models": 4,
+        "basePoints": 150
+      },
+      {
+        "models": 5,
+        "basePoints": 185
+      },
+      {
+        "models": 6,
+        "basePoints": 210
+      },
+      {
+        "models": 7,
+        "basePoints": 245
+      },
+      {
+        "models": 8,
+        "basePoints": 280
+      },
+      {
+        "models": 9,
+        "basePoints": 300
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "3+",
@@ -3098,6 +3488,36 @@
     "unitType": "infantry",
     "basePoints": 40,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 40
+      },
+      {
+        "models": 3,
+        "basePoints": 55
+      },
+      {
+        "models": 4,
+        "basePoints": 70
+      },
+      {
+        "models": 5,
+        "basePoints": 85
+      },
+      {
+        "models": 6,
+        "basePoints": 100
+      },
+      {
+        "models": 7,
+        "basePoints": 115
+      },
+      {
+        "models": 8,
+        "basePoints": 130
+      }
+    ],
     "stats": {
       "move": "4\"",
       "save": "5+",
@@ -3199,6 +3619,40 @@
     "unitType": "vehicle",
     "basePoints": 10,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 10
+      },
+      {
+        "models": 2,
+        "basePoints": 20
+      },
+      {
+        "models": 3,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 40
+      },
+      {
+        "models": 5,
+        "basePoints": 50
+      },
+      {
+        "models": 6,
+        "basePoints": 60
+      },
+      {
+        "models": 7,
+        "basePoints": 70
+      },
+      {
+        "models": 8,
+        "basePoints": 80
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "4+",
@@ -3326,6 +3780,20 @@
     "unitType": "vehicle",
     "basePoints": 120,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 120
+      },
+      {
+        "models": 6,
+        "basePoints": 175
+      },
+      {
+        "models": 8,
+        "basePoints": 230
+      }
+    ],
     "stats": {
       "move": "11\"",
       "save": "4+",
@@ -3538,6 +4006,20 @@
     "unitType": "walker",
     "basePoints": 70,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 70
+      },
+      {
+        "models": 4,
+        "basePoints": 135
+      },
+      {
+        "models": 6,
+        "basePoints": 190
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -3679,6 +4161,20 @@
     "unitType": "infantry",
     "basePoints": 85,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 85
+      },
+      {
+        "models": 6,
+        "basePoints": 165
+      },
+      {
+        "models": 9,
+        "basePoints": 235
+      }
+    ],
     "stats": {
       "move": "4\"",
       "save": "4+",
@@ -3876,6 +4372,20 @@
     "unitType": "cavalry",
     "basePoints": 35,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 35
+      },
+      {
+        "models": 6,
+        "basePoints": 65
+      },
+      {
+        "models": 9,
+        "basePoints": 95
+      }
+    ],
     "stats": {
       "move": "12\"",
       "save": "5+",
@@ -3917,6 +4427,24 @@
     "unitType": "vehicle",
     "basePoints": 100,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 100
+      },
+      {
+        "models": 4,
+        "basePoints": 190
+      },
+      {
+        "models": 6,
+        "basePoints": 280
+      },
+      {
+        "models": 8,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -3970,6 +4498,28 @@
     "unitType": "vehicle",
     "basePoints": 95,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 95
+      },
+      {
+        "models": 3,
+        "basePoints": 140
+      },
+      {
+        "models": 4,
+        "basePoints": 185
+      },
+      {
+        "models": 5,
+        "basePoints": 230
+      },
+      {
+        "models": 6,
+        "basePoints": 265
+      }
+    ],
     "stats": {
       "move": "10\"",
       "save": "3+",
@@ -4328,6 +4878,28 @@
     "unitType": "vehicle",
     "basePoints": 90,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 90
+      },
+      {
+        "models": 3,
+        "basePoints": 130
+      },
+      {
+        "models": 4,
+        "basePoints": 170
+      },
+      {
+        "models": 5,
+        "basePoints": 210
+      },
+      {
+        "models": 6,
+        "basePoints": 240
+      }
+    ],
     "stats": {
       "move": "10\"",
       "save": "3+",
@@ -4469,6 +5041,28 @@
     "unitType": "vehicle",
     "basePoints": 90,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 90
+      },
+      {
+        "models": 3,
+        "basePoints": 130
+      },
+      {
+        "models": 4,
+        "basePoints": 170
+      },
+      {
+        "models": 5,
+        "basePoints": 210
+      },
+      {
+        "models": 6,
+        "basePoints": 240
+      }
+    ],
     "stats": {
       "move": "10\"",
       "save": "3+",
@@ -4611,6 +5205,28 @@
     "unitType": "vehicle",
     "basePoints": 90,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 90
+      },
+      {
+        "models": 3,
+        "basePoints": 130
+      },
+      {
+        "models": 4,
+        "basePoints": 170
+      },
+      {
+        "models": 5,
+        "basePoints": 210
+      },
+      {
+        "models": 6,
+        "basePoints": 240
+      }
+    ],
     "stats": {
       "move": "10\"",
       "save": "3+",
@@ -4752,6 +5368,40 @@
     "unitType": "vehicle",
     "basePoints": 70,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 70
+      },
+      {
+        "models": 2,
+        "basePoints": 140
+      },
+      {
+        "models": 3,
+        "basePoints": 210
+      },
+      {
+        "models": 4,
+        "basePoints": 280
+      },
+      {
+        "models": 5,
+        "basePoints": 350
+      },
+      {
+        "models": 6,
+        "basePoints": 420
+      },
+      {
+        "models": 7,
+        "basePoints": 490
+      },
+      {
+        "models": 8,
+        "basePoints": 560
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -4942,6 +5592,20 @@
     "unitType": "vehicle",
     "basePoints": 85,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 85
+      },
+      {
+        "models": 2,
+        "basePoints": 160
+      },
+      {
+        "models": 3,
+        "basePoints": 235
+      }
+    ],
     "stats": {
       "move": "25\"",
       "save": "3+",
@@ -5019,6 +5683,28 @@
     "unitType": "infantry",
     "basePoints": 35,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 35
+      },
+      {
+        "models": 6,
+        "basePoints": 47
+      },
+      {
+        "models": 8,
+        "basePoints": 59
+      },
+      {
+        "models": 10,
+        "basePoints": 71
+      },
+      {
+        "models": 12,
+        "basePoints": 83
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "5+",
@@ -5058,6 +5744,20 @@
     "unitType": "infantry",
     "basePoints": 36,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 36
+      },
+      {
+        "models": 6,
+        "basePoints": 51
+      },
+      {
+        "models": 8,
+        "basePoints": 66
+      }
+    ],
     "stats": {
       "move": "-",
       "save": "5+",
@@ -5136,6 +5836,20 @@
     "unitType": "infantry",
     "basePoints": 50,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 50
+      },
+      {
+        "models": 6,
+        "basePoints": 70
+      },
+      {
+        "models": 8,
+        "basePoints": 90
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -5181,6 +5895,40 @@
     "unitType": "vehicle",
     "basePoints": 14,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 14
+      },
+      {
+        "models": 2,
+        "basePoints": 28
+      },
+      {
+        "models": 3,
+        "basePoints": 42
+      },
+      {
+        "models": 4,
+        "basePoints": 56
+      },
+      {
+        "models": 5,
+        "basePoints": 70
+      },
+      {
+        "models": 6,
+        "basePoints": 84
+      },
+      {
+        "models": 7,
+        "basePoints": 98
+      },
+      {
+        "models": 8,
+        "basePoints": 112
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -5223,6 +5971,20 @@
     "unitType": "vehicle",
     "basePoints": 150,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 150
+      },
+      {
+        "models": 2,
+        "basePoints": 290
+      },
+      {
+        "models": 3,
+        "basePoints": 430
+      }
+    ],
     "stats": {
       "move": "20\"",
       "save": "2+",
@@ -5316,6 +6078,24 @@
     "unitType": "super_heavy",
     "basePoints": 80,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 80
+      },
+      {
+        "models": 2,
+        "basePoints": 155
+      },
+      {
+        "models": 3,
+        "basePoints": 220
+      },
+      {
+        "models": 4,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -5464,6 +6244,24 @@
     "unitType": "vehicle",
     "basePoints": 140,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 140
+      },
+      {
+        "models": 6,
+        "basePoints": 205
+      },
+      {
+        "models": 8,
+        "basePoints": 270
+      },
+      {
+        "models": 10,
+        "basePoints": 320
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -5518,6 +6316,24 @@
     "unitType": "vehicle",
     "basePoints": 90,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 90
+      },
+      {
+        "models": 4,
+        "basePoints": 170
+      },
+      {
+        "models": 6,
+        "basePoints": 250
+      },
+      {
+        "models": 8,
+        "basePoints": 330
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -5572,6 +6388,24 @@
     "unitType": "vehicle",
     "basePoints": 95,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 95
+      },
+      {
+        "models": 2,
+        "basePoints": 180
+      },
+      {
+        "models": 3,
+        "basePoints": 255
+      },
+      {
+        "models": 4,
+        "basePoints": 310
+      }
+    ],
     "stats": {
       "move": "30\"",
       "save": "3+",
@@ -5632,6 +6466,20 @@
     "unitType": "walker",
     "basePoints": 75,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 75
+      },
+      {
+        "models": 6,
+        "basePoints": 110
+      },
+      {
+        "models": 8,
+        "basePoints": 145
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -6104,6 +6952,24 @@
     "unitType": "walker",
     "basePoints": 35,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 35
+      },
+      {
+        "models": 4,
+        "basePoints": 60
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 100
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "4+",
@@ -6197,6 +7063,24 @@
     "unitType": "vehicle",
     "basePoints": 85,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 85
+      },
+      {
+        "models": 2,
+        "basePoints": 170
+      },
+      {
+        "models": 3,
+        "basePoints": 245
+      },
+      {
+        "models": 4,
+        "basePoints": 305
+      }
+    ],
     "stats": {
       "move": "28\"",
       "save": "4+",
@@ -6397,6 +7281,20 @@
     "unitType": "super_heavy",
     "basePoints": 100,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 100
+      },
+      {
+        "models": 2,
+        "basePoints": 190
+      },
+      {
+        "models": 3,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "2+",
@@ -6611,6 +7509,20 @@
     "unitType": "vehicle",
     "basePoints": 130,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 130
+      },
+      {
+        "models": 8,
+        "basePoints": 250
+      },
+      {
+        "models": 12,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "3+",
@@ -6652,6 +7564,40 @@
     "unitType": "vehicle",
     "basePoints": 42,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 42
+      },
+      {
+        "models": 2,
+        "basePoints": 84
+      },
+      {
+        "models": 3,
+        "basePoints": 126
+      },
+      {
+        "models": 4,
+        "basePoints": 168
+      },
+      {
+        "models": 5,
+        "basePoints": 210
+      },
+      {
+        "models": 6,
+        "basePoints": 252
+      },
+      {
+        "models": 7,
+        "basePoints": 294
+      },
+      {
+        "models": 8,
+        "basePoints": 336
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -6765,6 +7711,20 @@
     "unitType": "super_heavy",
     "basePoints": 100,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 100
+      },
+      {
+        "models": 2,
+        "basePoints": 190
+      },
+      {
+        "models": 3,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "2+",
@@ -6982,6 +7942,36 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 30
+      },
+      {
+        "models": 6,
+        "basePoints": 42
+      },
+      {
+        "models": 8,
+        "basePoints": 54
+      },
+      {
+        "models": 10,
+        "basePoints": 66
+      },
+      {
+        "models": 12,
+        "basePoints": 78
+      },
+      {
+        "models": 14,
+        "basePoints": 90
+      },
+      {
+        "models": 16,
+        "basePoints": 102
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "6+",
@@ -7024,6 +8014,24 @@
     "unitType": "vehicle",
     "basePoints": 85,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 85
+      },
+      {
+        "models": 2,
+        "basePoints": 170
+      },
+      {
+        "models": 3,
+        "basePoints": 245
+      },
+      {
+        "models": 4,
+        "basePoints": 305
+      }
+    ],
     "stats": {
       "move": "30\"",
       "save": "4+",
@@ -7271,6 +8279,20 @@
     "unitType": "vehicle",
     "basePoints": 60,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 60
+      },
+      {
+        "models": 2,
+        "basePoints": 115
+      },
+      {
+        "models": 3,
+        "basePoints": 170
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -7398,6 +8420,24 @@
     "unitType": "vehicle",
     "basePoints": 85,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 85
+      },
+      {
+        "models": 2,
+        "basePoints": 170
+      },
+      {
+        "models": 3,
+        "basePoints": 245
+      },
+      {
+        "models": 4,
+        "basePoints": 305
+      }
+    ],
     "stats": {
       "move": "24\"",
       "save": "3+",
@@ -7830,6 +8870,20 @@
     "unitType": "vehicle",
     "basePoints": 120,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 120
+      },
+      {
+        "models": 8,
+        "basePoints": 230
+      },
+      {
+        "models": 12,
+        "basePoints": 340
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "3+",
@@ -7870,6 +8924,20 @@
     "unitType": "infantry",
     "basePoints": 60,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 60
+      },
+      {
+        "models": 8,
+        "basePoints": 110
+      },
+      {
+        "models": 12,
+        "basePoints": 160
+      }
+    ],
     "stats": {
       "move": "4\"",
       "save": "6+",
@@ -7995,6 +9063,20 @@
     "unitType": "super_heavy",
     "basePoints": 120,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 120
+      },
+      {
+        "models": 2,
+        "basePoints": 230
+      },
+      {
+        "models": 3,
+        "basePoints": 340
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -8116,6 +9198,20 @@
     "unitType": "super_heavy",
     "basePoints": 110,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 110
+      },
+      {
+        "models": 2,
+        "basePoints": 210
+      },
+      {
+        "models": 3,
+        "basePoints": 310
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -8236,6 +9332,20 @@
     "unitType": "super_heavy",
     "basePoints": 100,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 100
+      },
+      {
+        "models": 2,
+        "basePoints": 190
+      },
+      {
+        "models": 3,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -8409,6 +9519,20 @@
     "unitType": "super_heavy",
     "basePoints": 100,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 100
+      },
+      {
+        "models": 2,
+        "basePoints": 190
+      },
+      {
+        "models": 3,
+        "basePoints": 280
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -8574,6 +9698,20 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 30
+      },
+      {
+        "models": 6,
+        "basePoints": 55
+      },
+      {
+        "models": 9,
+        "basePoints": 80
+      }
+    ],
     "stats": {
       "move": "-",
       "save": "5+",
@@ -8653,6 +9791,24 @@
     "unitType": "vehicle",
     "basePoints": 80,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 80
+      },
+      {
+        "models": 2,
+        "basePoints": 160
+      },
+      {
+        "models": 3,
+        "basePoints": 230
+      },
+      {
+        "models": 4,
+        "basePoints": 290
+      }
+    ],
     "stats": {
       "move": "25\"",
       "save": "4+",
@@ -8835,6 +9991,20 @@
     "unitType": "vehicle",
     "basePoints": 60,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 60
+      },
+      {
+        "models": 2,
+        "basePoints": 115
+      },
+      {
+        "models": 3,
+        "basePoints": 170
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -8961,6 +10131,20 @@
     "unitType": "infantry",
     "basePoints": 40,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 40
+      },
+      {
+        "models": 6,
+        "basePoints": 55
+      },
+      {
+        "models": 8,
+        "basePoints": 70
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "6+",
@@ -9224,6 +10408,24 @@
     "unitType": "vehicle",
     "basePoints": 170,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 170
+      },
+      {
+        "models": 6,
+        "basePoints": 245
+      },
+      {
+        "models": 8,
+        "basePoints": 320
+      },
+      {
+        "models": 10,
+        "basePoints": 395
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9354,6 +10556,24 @@
     "unitType": "vehicle",
     "basePoints": 165,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 165
+      },
+      {
+        "models": 6,
+        "basePoints": 240
+      },
+      {
+        "models": 8,
+        "basePoints": 315
+      },
+      {
+        "models": 10,
+        "basePoints": 390
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9484,6 +10704,24 @@
     "unitType": "vehicle",
     "basePoints": 160,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 160
+      },
+      {
+        "models": 6,
+        "basePoints": 230
+      },
+      {
+        "models": 8,
+        "basePoints": 300
+      },
+      {
+        "models": 10,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9613,6 +10851,24 @@
     "unitType": "vehicle",
     "basePoints": 160,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 160
+      },
+      {
+        "models": 6,
+        "basePoints": 230
+      },
+      {
+        "models": 8,
+        "basePoints": 300
+      },
+      {
+        "models": 10,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9742,6 +10998,24 @@
     "unitType": "vehicle",
     "basePoints": 160,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 160
+      },
+      {
+        "models": 6,
+        "basePoints": 230
+      },
+      {
+        "models": 8,
+        "basePoints": 300
+      },
+      {
+        "models": 10,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9869,6 +11143,24 @@
     "unitType": "vehicle",
     "basePoints": 175,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 175
+      },
+      {
+        "models": 6,
+        "basePoints": 260
+      },
+      {
+        "models": 8,
+        "basePoints": 345
+      },
+      {
+        "models": 10,
+        "basePoints": 405
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -9999,6 +11291,28 @@
     "unitType": "vehicle",
     "basePoints": 150,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 150
+      },
+      {
+        "models": 3,
+        "basePoints": 220
+      },
+      {
+        "models": 4,
+        "basePoints": 290
+      },
+      {
+        "models": 5,
+        "basePoints": 360
+      },
+      {
+        "models": 6,
+        "basePoints": 410
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -10252,6 +11566,28 @@
     "unitType": "vehicle",
     "basePoints": 150,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 150
+      },
+      {
+        "models": 3,
+        "basePoints": 220
+      },
+      {
+        "models": 4,
+        "basePoints": 290
+      },
+      {
+        "models": 5,
+        "basePoints": 360
+      },
+      {
+        "models": 6,
+        "basePoints": 410
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -10504,6 +11840,28 @@
     "unitType": "vehicle",
     "basePoints": 160,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 160
+      },
+      {
+        "models": 3,
+        "basePoints": 235
+      },
+      {
+        "models": 4,
+        "basePoints": 310
+      },
+      {
+        "models": 5,
+        "basePoints": 385
+      },
+      {
+        "models": 6,
+        "basePoints": 440
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -10758,6 +12116,20 @@
     "unitType": "infantry",
     "basePoints": 40,
     "baseModels": 5,
+    "sizeTiers": [
+      {
+        "models": 5,
+        "basePoints": 40
+      },
+      {
+        "models": 10,
+        "basePoints": 75
+      },
+      {
+        "models": 15,
+        "basePoints": 110
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "6+",
@@ -10894,6 +12266,32 @@
     "unitType": "walker",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 105
+      },
+      {
+        "models": 4,
+        "basePoints": 140
+      },
+      {
+        "models": 5,
+        "basePoints": 150
+      },
+      {
+        "models": 6,
+        "basePoints": 185
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "4+",
@@ -10951,6 +12349,24 @@
     "unitType": "walker",
     "basePoints": 70,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 70
+      },
+      {
+        "models": 4,
+        "basePoints": 135
+      },
+      {
+        "models": 6,
+        "basePoints": 200
+      },
+      {
+        "models": 8,
+        "basePoints": 250
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -11008,6 +12424,32 @@
     "unitType": "walker",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 65
+      },
+      {
+        "models": 3,
+        "basePoints": 90
+      },
+      {
+        "models": 4,
+        "basePoints": 120
+      },
+      {
+        "models": 5,
+        "basePoints": 140
+      },
+      {
+        "models": 6,
+        "basePoints": 170
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -11104,6 +12546,24 @@
     "unitType": "vehicle",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 110
+      },
+      {
+        "models": 4,
+        "basePoints": 140
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -11172,6 +12632,20 @@
     "unitType": "vehicle",
     "basePoints": 100,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 100
+      },
+      {
+        "models": 6,
+        "basePoints": 190
+      },
+      {
+        "models": 9,
+        "basePoints": 270
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -11266,6 +12740,24 @@
     "unitType": "vehicle",
     "basePoints": 60,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 60
+      },
+      {
+        "models": 4,
+        "basePoints": 115
+      },
+      {
+        "models": 6,
+        "basePoints": 170
+      },
+      {
+        "models": 8,
+        "basePoints": 220
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -11320,6 +12812,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -11373,6 +12883,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -11427,6 +12955,24 @@
     "unitType": "infantry",
     "basePoints": 25,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 25
+      },
+      {
+        "models": 4,
+        "basePoints": 45
+      },
+      {
+        "models": 6,
+        "basePoints": 65
+      },
+      {
+        "models": 8,
+        "basePoints": 85
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "5+",
@@ -11480,6 +13026,36 @@
     "unitType": "walker",
     "basePoints": 110,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 110
+      },
+      {
+        "models": 3,
+        "basePoints": 160
+      },
+      {
+        "models": 4,
+        "basePoints": 210
+      },
+      {
+        "models": 5,
+        "basePoints": 260
+      },
+      {
+        "models": 6,
+        "basePoints": 295
+      },
+      {
+        "models": 7,
+        "basePoints": 345
+      },
+      {
+        "models": 8,
+        "basePoints": 395
+      }
+    ],
     "stats": {
       "move": "4\"",
       "save": "4+",
@@ -11592,6 +13168,40 @@
     "unitType": "vehicle",
     "basePoints": 22,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 22
+      },
+      {
+        "models": 2,
+        "basePoints": 44
+      },
+      {
+        "models": 3,
+        "basePoints": 66
+      },
+      {
+        "models": 4,
+        "basePoints": 88
+      },
+      {
+        "models": 5,
+        "basePoints": 110
+      },
+      {
+        "models": 6,
+        "basePoints": 132
+      },
+      {
+        "models": 7,
+        "basePoints": 154
+      },
+      {
+        "models": 8,
+        "basePoints": 176
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -11663,6 +13273,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "5+",
@@ -11717,6 +13345,24 @@
     "unitType": "walker",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 110
+      },
+      {
+        "models": 4,
+        "basePoints": 145
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "4+",
@@ -11789,6 +13435,24 @@
     "unitType": "cavalry",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 65
+      },
+      {
+        "models": 3,
+        "basePoints": 95
+      },
+      {
+        "models": 4,
+        "basePoints": 120
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "4+",
@@ -11847,6 +13511,20 @@
     "unitType": "infantry",
     "basePoints": 40,
     "baseModels": 5,
+    "sizeTiers": [
+      {
+        "models": 5,
+        "basePoints": 40
+      },
+      {
+        "models": 10,
+        "basePoints": 75
+      },
+      {
+        "models": 15,
+        "basePoints": 110
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "6+",
@@ -11983,6 +13661,32 @@
     "unitType": "walker",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 105
+      },
+      {
+        "models": 4,
+        "basePoints": 140
+      },
+      {
+        "models": 5,
+        "basePoints": 150
+      },
+      {
+        "models": 6,
+        "basePoints": 185
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "4+",
@@ -12040,6 +13744,24 @@
     "unitType": "walker",
     "basePoints": 70,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 70
+      },
+      {
+        "models": 4,
+        "basePoints": 135
+      },
+      {
+        "models": 6,
+        "basePoints": 200
+      },
+      {
+        "models": 8,
+        "basePoints": 250
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -12097,6 +13819,32 @@
     "unitType": "walker",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 65
+      },
+      {
+        "models": 3,
+        "basePoints": 90
+      },
+      {
+        "models": 4,
+        "basePoints": 120
+      },
+      {
+        "models": 5,
+        "basePoints": 140
+      },
+      {
+        "models": 6,
+        "basePoints": 170
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -12193,6 +13941,44 @@
     "unitType": "vehicle",
     "basePoints": 45,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 45
+      },
+      {
+        "models": 2,
+        "basePoints": 85
+      },
+      {
+        "models": 3,
+        "basePoints": 125
+      },
+      {
+        "models": 4,
+        "basePoints": 160
+      },
+      {
+        "models": 5,
+        "basePoints": 200
+      },
+      {
+        "models": 6,
+        "basePoints": 240
+      },
+      {
+        "models": 7,
+        "basePoints": 275
+      },
+      {
+        "models": 8,
+        "basePoints": 315
+      },
+      {
+        "models": 9,
+        "basePoints": 355
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "4+",
@@ -12297,6 +14083,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 4,
+    "sizeTiers": [
+      {
+        "models": 4,
+        "basePoints": 30
+      },
+      {
+        "models": 6,
+        "basePoints": 45
+      },
+      {
+        "models": 8,
+        "basePoints": 55
+      },
+      {
+        "models": 10,
+        "basePoints": 65
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "6+",
@@ -12377,6 +14181,24 @@
     "unitType": "vehicle",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 110
+      },
+      {
+        "models": 4,
+        "basePoints": 140
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -12445,6 +14267,20 @@
     "unitType": "vehicle",
     "basePoints": 100,
     "baseModels": 3,
+    "sizeTiers": [
+      {
+        "models": 3,
+        "basePoints": 100
+      },
+      {
+        "models": 6,
+        "basePoints": 190
+      },
+      {
+        "models": 9,
+        "basePoints": 270
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -12539,6 +14375,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -12592,6 +14446,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "5\"",
       "save": "4+",
@@ -12646,6 +14518,32 @@
     "unitType": "vehicle",
     "basePoints": 75,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 75
+      },
+      {
+        "models": 2,
+        "basePoints": 145
+      },
+      {
+        "models": 3,
+        "basePoints": 205
+      },
+      {
+        "models": 4,
+        "basePoints": 265
+      },
+      {
+        "models": 5,
+        "basePoints": 335
+      },
+      {
+        "models": 6,
+        "basePoints": 395
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "3+",
@@ -12754,6 +14652,28 @@
     "unitType": "super_heavy",
     "basePoints": 175,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 175
+      },
+      {
+        "models": 3,
+        "basePoints": 260
+      },
+      {
+        "models": 4,
+        "basePoints": 325
+      },
+      {
+        "models": 5,
+        "basePoints": 400
+      },
+      {
+        "models": 6,
+        "basePoints": 485
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "2+",
@@ -12898,6 +14818,32 @@
     "unitType": "vehicle",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 70
+      },
+      {
+        "models": 3,
+        "basePoints": 100
+      },
+      {
+        "models": 4,
+        "basePoints": 125
+      },
+      {
+        "models": 5,
+        "basePoints": 160
+      },
+      {
+        "models": 6,
+        "basePoints": 190
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "4+",
@@ -13022,6 +14968,24 @@
     "unitType": "infantry",
     "basePoints": 25,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 25
+      },
+      {
+        "models": 4,
+        "basePoints": 45
+      },
+      {
+        "models": 6,
+        "basePoints": 65
+      },
+      {
+        "models": 8,
+        "basePoints": 85
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "5+",
@@ -13075,6 +15039,36 @@
     "unitType": "walker",
     "basePoints": 110,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 110
+      },
+      {
+        "models": 3,
+        "basePoints": 160
+      },
+      {
+        "models": 4,
+        "basePoints": 210
+      },
+      {
+        "models": 5,
+        "basePoints": 260
+      },
+      {
+        "models": 6,
+        "basePoints": 295
+      },
+      {
+        "models": 7,
+        "basePoints": 345
+      },
+      {
+        "models": 8,
+        "basePoints": 395
+      }
+    ],
     "stats": {
       "move": "4\"",
       "save": "4+",
@@ -13187,6 +15181,40 @@
     "unitType": "vehicle",
     "basePoints": 22,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 22
+      },
+      {
+        "models": 2,
+        "basePoints": 44
+      },
+      {
+        "models": 3,
+        "basePoints": 66
+      },
+      {
+        "models": 4,
+        "basePoints": 88
+      },
+      {
+        "models": 5,
+        "basePoints": 110
+      },
+      {
+        "models": 6,
+        "basePoints": 132
+      },
+      {
+        "models": 7,
+        "basePoints": 154
+      },
+      {
+        "models": 8,
+        "basePoints": 176
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "3+",
@@ -13258,6 +15286,24 @@
     "unitType": "infantry",
     "basePoints": 30,
     "baseModels": 2,
+    "sizeTiers": [
+      {
+        "models": 2,
+        "basePoints": 30
+      },
+      {
+        "models": 4,
+        "basePoints": 55
+      },
+      {
+        "models": 6,
+        "basePoints": 80
+      },
+      {
+        "models": 8,
+        "basePoints": 105
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "5+",
@@ -13312,6 +15358,24 @@
     "unitType": "walker",
     "basePoints": 40,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 40
+      },
+      {
+        "models": 2,
+        "basePoints": 75
+      },
+      {
+        "models": 3,
+        "basePoints": 110
+      },
+      {
+        "models": 4,
+        "basePoints": 145
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "4+",
@@ -13384,6 +15448,24 @@
     "unitType": "cavalry",
     "basePoints": 35,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 35
+      },
+      {
+        "models": 2,
+        "basePoints": 65
+      },
+      {
+        "models": 3,
+        "basePoints": 95
+      },
+      {
+        "models": 4,
+        "basePoints": 120
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "4+",
@@ -13442,6 +15524,16 @@
     "unitType": "knight",
     "basePoints": 240,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 240
+      },
+      {
+        "models": 2,
+        "basePoints": 470
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -13582,6 +15674,16 @@
     "unitType": "knight",
     "basePoints": 230,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 230
+      },
+      {
+        "models": 2,
+        "basePoints": 450
+      }
+    ],
     "stats": {
       "move": "6\"",
       "save": "2+",
@@ -13737,6 +15839,20 @@
     "unitType": "knight",
     "basePoints": 180,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 180
+      },
+      {
+        "models": 2,
+        "basePoints": 350
+      },
+      {
+        "models": 3,
+        "basePoints": 520
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -13800,6 +15916,20 @@
     "unitType": "knight",
     "basePoints": 160,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 160
+      },
+      {
+        "models": 2,
+        "basePoints": 310
+      },
+      {
+        "models": 3,
+        "basePoints": 460
+      }
+    ],
     "stats": {
       "move": "9\"",
       "save": "2+",
@@ -14160,6 +16290,20 @@
     "unitType": "knight",
     "basePoints": 130,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 130
+      },
+      {
+        "models": 2,
+        "basePoints": 250
+      },
+      {
+        "models": 3,
+        "basePoints": 370
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -14551,6 +16695,20 @@
     "unitType": "knight",
     "basePoints": 140,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 140
+      },
+      {
+        "models": 2,
+        "basePoints": 270
+      },
+      {
+        "models": 3,
+        "basePoints": 400
+      }
+    ],
     "stats": {
       "move": "8\"",
       "save": "2+",
@@ -16004,6 +18162,20 @@
     "unitType": "titan",
     "basePoints": 300,
     "baseModels": 1,
+    "sizeTiers": [
+      {
+        "models": 1,
+        "basePoints": 300
+      },
+      {
+        "models": 2,
+        "basePoints": 600
+      },
+      {
+        "models": 3,
+        "basePoints": 900
+      }
+    ],
     "stats": {
       "move": "7\"",
       "save": "2+",

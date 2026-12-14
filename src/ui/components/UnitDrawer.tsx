@@ -12,6 +12,7 @@ import type {
   EvalOrder,
   LoadoutSelection,
   MetricMode,
+  SizeMode,
   TargetProfile,
   WeaponOutput,
   WeaponProfile,
@@ -24,8 +25,10 @@ interface UnitDrawerProps {
   range: number | 'optimal';
   order: EvalOrder;
   metric: MetricMode;
+  size: SizeMode | number;
   loadout: LoadoutSelection;
   isCustomized: boolean;
+  onChangeSize: (models: number) => void;
   onChangeLoadout: (next: LoadoutSelection) => void;
   onResetLoadout: () => void;
   onChangeRange: (r: number | 'optimal') => void;
@@ -57,8 +60,10 @@ export function UnitDrawer({
   range,
   order,
   metric,
+  size,
   loadout,
   isCustomized,
+  onChangeSize,
   onChangeLoadout,
   onResetLoadout,
   onChangeRange,
@@ -101,9 +106,9 @@ export function UnitDrawer({
     };
   }, []);
 
-  const { totalPoints } = resolveDetachmentLoadout(detachment, loadout);
-  const activeEval = evaluateDetachment(detachment, target, range, order, loadout);
-  const rangeBands = evaluateRangeBands(detachment, target, order, loadout);
+  const { totalPoints, modelCount } = resolveDetachmentLoadout(detachment, loadout, size);
+  const activeEval = evaluateDetachment(detachment, target, range, order, loadout, undefined, size);
+  const rangeBands = evaluateRangeBands(detachment, target, order, loadout, undefined, size);
 
   const maxBandVal = Math.max(
     0.01,
@@ -135,7 +140,7 @@ export function UnitDrawer({
             <h2 id="drawer-unit-title">{detachment.name}</h2>
             <div className="unit-meta">
               {detachment.faction} · {detachment.role} · Scale {detachment.scale} ·{' '}
-              {detachment.baseModels} model{detachment.baseModels > 1 ? 's' : ''}
+              {modelCount} model{modelCount > 1 ? 's' : ''}
             </div>
           </div>
           <div className="drawer-actions">
@@ -186,6 +191,27 @@ export function UnitDrawer({
           <div className="stats-strip output-context"><div className="stat-cell"><span className="stat-label">{metric === 'wounds' ? 'Expected wounds' : metric === 'wounds_per_100' ? 'Wounds per 100 points' : 'Points killed per point'}</span><span className="stat-val accent">{metric === 'wounds' ? activeEval.expectedWounds.toFixed(2) : metric === 'wounds_per_100' ? activeEval.woundsPer100Pts.toFixed(2) : `${activeEval.pointsKilledPerPoint.toFixed(2)}×`}</span></div><div className="stat-cell"><span className="stat-label">Range</span><span className="stat-val">{range === 'optimal' ? 'Optimal' : `${range}"`}</span></div><div className="stat-cell"><span className="stat-label">Order</span><span className="stat-val">{order.replace('_', ' ')}</span></div></div>
         </div>
 
+        {detachment.sizeTiers && detachment.sizeTiers.length > 1 && (
+          <div>
+            <div className="section-head">
+              <h3>Detachment size</h3>
+            </div>
+            <div className="segmented mono size-tier-picker" role="group" aria-label="Detachment size">
+              {detachment.sizeTiers.map((tier) => (
+                <button
+                  type="button"
+                  key={tier.models}
+                  className={modelCount === tier.models ? 'active' : ''}
+                  aria-pressed={modelCount === tier.models}
+                  onClick={() => onChangeSize(tier.models)}
+                >
+                  {tier.models} ({tier.basePoints})
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {detachment.weaponSlots.length > 0 && (
           <div>
             <div className="section-head">
@@ -199,7 +225,7 @@ export function UnitDrawer({
               if (isSingleToggle) {
                 const opt = slot.options[0];
                 const isOn = current === opt.id;
-                const delta = opt.pointsPerModel * detachment.baseModels;
+                const delta = opt.pointsPerModel * modelCount;
                 return (
                   <div className="slot-group" key={slot.id}>
                     <button
@@ -244,7 +270,7 @@ export function UnitDrawer({
                       </button>
                     )}
                     {slot.options.map((opt) => {
-                      const delta = opt.pointsPerModel * detachment.baseModels;
+                      const delta = opt.pointsPerModel * modelCount;
                       return (
                         <button
                           type="button"

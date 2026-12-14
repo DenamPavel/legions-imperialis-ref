@@ -13,6 +13,7 @@ type RankedResultsProps = {
   readonly rangeLabel: string;
   readonly orderLabel: string;
   readonly presetLabel: string;
+  readonly sizeLabel: string;
   readonly onSelect: (id: string) => void;
   readonly onResetFilters: () => void;
 };
@@ -28,6 +29,7 @@ export function RankedResults({
   rangeLabel,
   orderLabel,
   presetLabel,
+  sizeLabel,
   onSelect,
   onResetFilters,
 }: RankedResultsProps) {
@@ -46,7 +48,7 @@ export function RankedResults({
     <section className="ranked-results" aria-label="Ranked detachments">
       <div className="ranked-context">
         <span>{sortKey === 'name' ? 'Sorted by name' : sortKey === 'points' ? 'Sorted by points' : `Ranked by ${primaryTarget.shortName}, ${sortDir === 'desc' ? 'highest first' : 'lowest first'}`}</span>
-        <span>{metricLabel} · {rangeLabel} · {orderLabel} · {presetLabel}</span>
+        <span>{metricLabel} · {rangeLabel} · {orderLabel} · {sizeLabel} · {presetLabel}</span>
       </div>
       {sortedRows.map((row) => {
         const primaryValue = getMetricValue(row.outputs[primaryTarget.id], metric);
@@ -57,7 +59,7 @@ export function RankedResults({
               <span className="ranked-name">{row.detachment.name}</span>
               {row.isCustomized && <span className="custom-label">Custom loadout</span>}
             </span>
-            <span className="ranked-meta">{row.detachment.faction === 'Legiones Astartes' ? 'Astartes' : row.detachment.faction} · {row.detachment.role} · {row.totalPoints} pts · {row.detachment.baseModels} models</span>
+            <span className="ranked-meta">{row.detachment.faction === 'Legiones Astartes' ? 'Astartes' : row.detachment.faction} · {row.detachment.role} · {row.totalPoints} pts · {row.modelCount} model{row.modelCount > 1 ? 's' : ''}</span>
             <span className="ranked-values">
               <span className="ranked-value"><span className="ranked-target">{primaryTarget.shortName} · {metricLabel}</span><strong>{formatMetric(primaryValue, metric)}</strong></span>
               {secondaryTarget && <span className="ranked-value secondary"><span className="ranked-target">{secondaryTarget.shortName}</span><strong>{formatMetric(secondaryValue ?? 0, metric)}</strong></span>}
