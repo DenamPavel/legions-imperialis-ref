@@ -11584,6 +11584,77 @@
     ]
   },
   {
+    "id": "ef70-4e36-852e-fd7d",
+    "name": "Triaros",
+    "faction": "Mechanicum Taghmata",
+    "role": "Vehicle (2)",
+    "scale": 2,
+    "unitType": "vehicle",
+    "basePoints": 22,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "3+",
+      "caf": "0",
+      "morale": "3+",
+      "wounds": 1
+    },
+    "specialRules": [
+      "Transport (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "eee1-b8e0-436d-4d3d",
+        "name": "Twin-linked volkite calivers",
+        "range": 12,
+        "dice": 1,
+        "toHit": 4,
+        "ap": 0,
+        "traits": [
+          "Accurate",
+          "Deflagrate",
+          "Light"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "0"
+      },
+      {
+        "id": "2388-649f-23ca-f84c",
+        "name": "Twin-linked mauler bolt cannon",
+        "range": 8,
+        "dice": 3,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Light AT"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "c55d-7de9-9bcf-4187",
+        "name": "Shock ram",
+        "range": null,
+        "dice": null,
+        "toHit": null,
+        "ap": -2,
+        "traits": [
+          "Wrecker (2)"
+        ],
+        "rawRange": "-",
+        "rawDice": "-",
+        "rawToHit": "-",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": []
+  },
+  {
     "id": "079e-ed76-42fa-cae9",
     "name": "Triaros Armoured Conveyor",
     "faction": "Mechanicum Taghmata",
@@ -13179,6 +13250,77 @@
     ]
   },
   {
+    "id": "ef70-4e36-852e-fd7d",
+    "name": "Triaros",
+    "faction": "Dark Mechanicum",
+    "role": "Vehicle (2)",
+    "scale": 2,
+    "unitType": "vehicle",
+    "basePoints": 22,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "3+",
+      "caf": "0",
+      "morale": "3+",
+      "wounds": 1
+    },
+    "specialRules": [
+      "Transport (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "eee1-b8e0-436d-4d3d",
+        "name": "Twin-linked volkite calivers",
+        "range": 12,
+        "dice": 1,
+        "toHit": 4,
+        "ap": 0,
+        "traits": [
+          "Accurate",
+          "Deflagrate",
+          "Light"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "0"
+      },
+      {
+        "id": "2388-649f-23ca-f84c",
+        "name": "Twin-linked mauler bolt cannon",
+        "range": 8,
+        "dice": 3,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Light AT"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "c55d-7de9-9bcf-4187",
+        "name": "Shock ram",
+        "range": null,
+        "dice": null,
+        "toHit": null,
+        "ap": -2,
+        "traits": [
+          "Wrecker (2)"
+        ],
+        "rawRange": "-",
+        "rawDice": "-",
+        "rawToHit": "-",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": []
+  },
+  {
     "id": "079e-ed76-42fa-cae9",
     "name": "Triaros Armoured Conveyor",
     "faction": "Dark Mechanicum",
@@ -13434,6 +13576,146 @@
     "weaponSlots": []
   },
   {
+    "id": "cb33-0142-ce64-49c8",
+    "name": "Acastus Knight Asterius",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 230,
+    "baseModels": 1,
+    "stats": {
+      "move": "6\"",
+      "save": "2+",
+      "caf": "7",
+      "morale": "2+",
+      "wounds": 4
+    },
+    "specialRules": [
+      "Blessed Auto-simulacra",
+      "Independent",
+      "Ion Shield (X)",
+      "Ionic Flare Shield"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "ea6c-c5e1-8d1b-c35a",
+        "name": "Volkite culverin",
+        "range": 14,
+        "dice": 2,
+        "toHit": 4,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Deflagrate",
+          "Light"
+        ],
+        "rawRange": "14\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "0"
+      },
+      {
+        "id": "0e3b-4e16-7706-94b0",
+        "name": "Karacnos mortar battery",
+        "range": 30,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Barrage",
+          "Ignores Cover"
+        ],
+        "rawRange": "30\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "mode-conversion-beam-cannon",
+        "name": "Conversion beam cannon mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "094c-534e-3a6b-5e2e",
+        "options": [
+          {
+            "id": "094c-534e-3a6b-5e2e",
+            "name": "close",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "094c-534e-3a6b-5e2e",
+                "name": "Conversion beam cannon - close",
+                "range": 6,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "f4fd-d97b-b5e6-528f",
+            "name": "medium",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f4fd-d97b-b5e6-528f",
+                "name": "Conversion beam cannon - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "2a5a-c94c-45fe-8bf0",
+            "name": "far",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2a5a-c94c-45fe-8bf0",
+                "name": "Conversion beam cannon - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "46d4-5713-3d1d-e943",
     "name": "Acastus Knight Asterius Banner",
     "faction": "Knight Household",
@@ -13566,6 +13848,161 @@
                 "rawDice": "2",
                 "rawToHit": "3+",
                 "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "645c-5c35-9d9c-ca17",
+    "name": "Acastus Knight Porphyrion",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 220,
+    "baseModels": 1,
+    "stats": {
+      "move": "6\"",
+      "save": "2+",
+      "caf": "7",
+      "morale": "2+",
+      "wounds": 4
+    },
+    "specialRules": [
+      "Blessed Auto-simulacra",
+      "Independent",
+      "Ion Shield (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "87f4-272f-1d9e-831f",
+        "name": "Twin magma lascannon",
+        "range": 25,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Accurate",
+          "Anti-tank"
+        ],
+        "rawRange": "25\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "62bd-b7b2-1273-37ca",
+        "name": "Missile Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "3edb-c3d1-e2a7-4120",
+        "options": [
+          {
+            "id": "3edb-c3d1-e2a7-4120",
+            "name": "Helios defence missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "556b-e233-d67e-99cf",
+                "name": "Helios defence missiles",
+                "range": 25,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "4eeb-d4f7-bab1-ac91",
+            "name": "Ironstorm missile pod",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "503a-017c-99ab-804b",
+                "name": "Ironstorm missile pod",
+                "range": 25,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6cda-747a-4ece-aa1b",
+        "name": "Additional Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "ac1c-b107-58ee-301a",
+        "options": [
+          {
+            "id": "ac1c-b107-58ee-301a",
+            "name": "Acastus autocannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fa1d-6df8-1c3d-0bc5",
+                "name": "Acastus autocannon",
+                "range": 16,
+                "dice": 3,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "3",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "d005-f3fb-663b-7e52",
+            "name": "Acastus lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c33a-fc52-fe8d-8a23",
+                "name": "Acastus lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
               }
             ]
           }
@@ -13721,6 +14158,92 @@
                 "rawDice": "1",
                 "rawToHit": "4+",
                 "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4f58-02b6-1b12-22de",
+    "name": "Cerastus Knight Atrapos",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 170,
+    "baseModels": 1,
+    "stats": {
+      "move": "9\"",
+      "save": "2+",
+      "caf": "11",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Furious Charge",
+      "Independent",
+      "Ion Shield (X)",
+      "Ionic Flare Shield",
+      "Macro-extinction Targeting Protocols",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "126d-ec26-8cb1-07ac",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "fe6b-a9ee-24e2-8916",
+            "name": "Atrapos lascutter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "481e-ac10-662b-1dd7",
+                "name": "Atrapos lascutter",
+                "range": 6,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (1)",
+                  "Rend",
+                  "Wrecker (3)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "fa0a-4779-0198-a403",
+            "name": "Graviton singularity cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5ee1-ba51-5272-3598",
+                "name": "Graviton singularity cannon",
+                "range": 16,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Armourbane",
+                  "Collapsing Singularity"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-3"
               }
             ]
           }
@@ -13920,6 +14443,111 @@
     ]
   },
   {
+    "id": "938a-048a-3cb8-1d12",
+    "name": "Knight Acheron",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 150,
+    "baseModels": 1,
+    "stats": {
+      "move": "9\"",
+      "save": "2+",
+      "caf": "11",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Furious Charge",
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "778c-3344-c985-91ae",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "3a0d-6e80-861f-8b9e",
+            "name": "Acheron pattern flame cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d503-203d-e5c6-b447",
+                "name": "Acheron pattern flame cannon",
+                "range": 8,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Ignores Cover",
+                  "Light AT"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "6e79-c19c-f4ff-6088",
+            "name": "In-built twin-linked heavy bolters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "dc0b-a98c-4b85-c44c",
+                "name": "In-built twin-linked heavy bolters",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "dbcd-9ae1-97ab-ac49",
+            "name": "Reaper chainfist",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fd59-7a06-f066-9158",
+                "name": "Reaper chainfist",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "4cf9-7f9c-0318-e375",
     "name": "Knight Armiger Banner",
     "faction": "Knight Household",
@@ -14005,6 +14633,1227 @@
                 ],
                 "rawRange": "16\"",
                 "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daad-2f62-9811-4e35",
+    "name": "Knight Castigator",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 150,
+    "baseModels": 1,
+    "stats": {
+      "move": "9\"",
+      "save": "2+",
+      "caf": "11",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Furious Charge",
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "803f-6a31-1c9b-80f3",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "04d3-b663-c978-6b3f",
+            "name": "Castigator pattern bolt cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1114-cfe7-b252-8c1f",
+                "name": "Castigator pattern bolt cannon",
+                "range": 14,
+                "dice": 4,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "4",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "a94b-d142-0ce8-5d3c",
+            "name": "Tempest warblade",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "51f6-a86a-812b-cd41",
+                "name": "Tempest warblade",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6505-3eb3-fe2a-e6ca",
+    "name": "Knight Crusader",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 120,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "aa71-2289-e852-63a1",
+        "name": "Heavy stubber",
+        "range": 14,
+        "dice": 1,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light",
+          "Point Defence"
+        ],
+        "rawRange": "14\"",
+        "rawDice": "1",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "mode-thermal-cannon",
+        "name": "Thermal cannon mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "c34f-7e0b-e05d-12dd",
+        "options": [
+          {
+            "id": "c34f-7e0b-e05d-12dd",
+            "name": "far",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c34f-7e0b-e05d-12dd",
+                "name": "Thermal cannon - far",
+                "range": 12,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "1545-fb26-015b-9e39",
+            "name": "close",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1545-fb26-015b-9e39",
+                "name": "Thermal cannon - close",
+                "range": 6,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (1)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f16a-a8f0-17c2-a80d",
+        "name": "Arm Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "7dea-62a1-6644-53ba",
+        "options": [
+          {
+            "id": "7dea-62a1-6644-53ba",
+            "name": "Questoris avenger gatling cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9a8b-7806-aac4-44cf",
+                "name": "Questoris avenger gatling cannon",
+                "range": 16,
+                "dice": 5,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "5",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "bcb1-b701-6144-bfbb",
+            "name": "Rapid-fire battlecannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4058-c2cc-0b18-1b05",
+                "name": "Rapid-fire battlecannon",
+                "range": 28,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Rapid Fire"
+                ],
+                "rawRange": "28\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-279e-426a-b9ce-3e22",
+        "name": "Rocket pods",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "279e-426a-b9ce-3e22",
+            "name": "Rocket pods",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b098-340a-48a7-c869",
+                "name": "Rocket pods",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5416-92fe-3c1b-55a3",
+    "name": "Knight Errant",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 120,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "aa71-2289-e852-63a1",
+        "name": "Heavy stubber",
+        "range": 14,
+        "dice": 1,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light",
+          "Point Defence"
+        ],
+        "rawRange": "14\"",
+        "rawDice": "1",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "mode-thermal-cannon",
+        "name": "Thermal cannon mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "c34f-7e0b-e05d-12dd",
+        "options": [
+          {
+            "id": "c34f-7e0b-e05d-12dd",
+            "name": "far",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c34f-7e0b-e05d-12dd",
+                "name": "Thermal cannon - far",
+                "range": 12,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "1545-fb26-015b-9e39",
+            "name": "close",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1545-fb26-015b-9e39",
+                "name": "Thermal cannon - close",
+                "range": 6,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (1)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fa14-c58b-f8a5-f993",
+        "name": "Melee Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "dd6b-7bd0-9d17-c0a5",
+        "options": [
+          {
+            "id": "dd6b-7bd0-9d17-c0a5",
+            "name": "Reaper chainsword",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c8ed-923c-be60-a7a8",
+                "name": "Reaper chainsword",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          },
+          {
+            "id": "f1ed-ef8e-2493-7b16",
+            "name": "Thunderstrike gauntlet",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "7235-1589-a14c-8833",
+                "name": "Thunderstrike gauntlet",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Rend",
+                  "Wrecker (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-bc78-0db1-358c-7260",
+        "name": "Rocket pods",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "bc78-0db1-358c-7260",
+            "name": "Rocket pods",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b098-340a-48a7-c869",
+                "name": "Rocket pods",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3448-bb9f-f5c2-df94",
+    "name": "Knight Gallant",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 110,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "ec93-97da-e007-c59d",
+        "name": "Meltagun",
+        "range": 6,
+        "dice": 1,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank"
+        ],
+        "rawRange": "6\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "641e-3389-0940-6e7e-1",
+        "name": "Melee Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "991e-ccf7-b9dc-ecc1",
+        "options": [
+          {
+            "id": "0648-a413-9b32-0abe",
+            "name": "Thunderstrike gauntlet",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "7235-1589-a14c-8833",
+                "name": "Thunderstrike gauntlet",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Rend",
+                  "Wrecker (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "991e-ccf7-b9dc-ecc1",
+            "name": "Reaper chainsword",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c8ed-923c-be60-a7a8",
+                "name": "Reaper chainsword",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "641e-3389-0940-6e7e-2",
+        "name": "Melee Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "991e-ccf7-b9dc-ecc1",
+        "options": [
+          {
+            "id": "0648-a413-9b32-0abe",
+            "name": "Thunderstrike gauntlet",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "7235-1589-a14c-8833",
+                "name": "Thunderstrike gauntlet",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Rend",
+                  "Wrecker (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "991e-ccf7-b9dc-ecc1",
+            "name": "Reaper chainsword",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c8ed-923c-be60-a7a8",
+                "name": "Reaper chainsword",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-b978-4e6e-d543-33ab",
+        "name": "Rocket pods",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "b978-4e6e-d543-33ab",
+            "name": "Rocket pods",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b098-340a-48a7-c869",
+                "name": "Rocket pods",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "908a-797f-10d6-869d",
+    "name": "Knight Lancer",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 150,
+    "baseModels": 1,
+    "stats": {
+      "move": "9\"",
+      "save": "2+",
+      "caf": "11",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Furious Charge",
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "f7fa-15fb-9d6d-7282",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "39f1-e657-9aa5-0d43",
+            "name": "Ion gauntlet shield",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1760-ce1c-fe69-deb4",
+                "name": "Ion gauntlet shield",
+                "range": 6,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "b668-2569-c63e-5587",
+            "name": "Shock lance",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c49f-9d1d-b384-5ed2",
+                "name": "Shock lance",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Reach",
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8d8b-b035-89b2-aacd",
+    "name": "Knight Magaera",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 130,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Blessed Auto-simulacra",
+      "Independent",
+      "Ion Shield (X)",
+      "Ionic Flare Shield",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "3f07-a4e4-63c3-2a9b",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "ba1b-d7d4-3da4-62d5",
+            "name": "Lightning cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "05c1-7f83-445a-e449",
+                "name": "Lightning cannon",
+                "range": 22,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "c29f-2543-f05e-e21f",
+            "name": "Phased plasma-fusil",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4885-cfb9-c332-d0cc",
+                "name": "Phased plasma-fusil",
+                "range": 10,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "38ff-2e1e-6103-d076",
+            "name": "Hekaton siege claw",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d231-287b-00b4-5a13",
+                "name": "Hekaton siege claw",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -5,
+                "traits": [
+                  "Rend",
+                  "Wrecker (3)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "38f7-1c45-9ff5-c60a",
+    "name": "Knight Paladin",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 120,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "aa71-2289-e852-63a1",
+        "name": "Heavy stubber",
+        "range": 14,
+        "dice": 1,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light",
+          "Point Defence"
+        ],
+        "rawRange": "14\"",
+        "rawDice": "1",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      },
+      {
+        "id": "4058-c2cc-0b18-1b05",
+        "name": "Rapid-fire battlecannon",
+        "range": 28,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -2,
+        "traits": [
+          "Arc (Front)",
+          "Rapid Fire"
+        ],
+        "rawRange": "28\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "559c-6d9d-e9ce-e600",
+        "name": "Melee Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "bdc3-0131-d554-b75f",
+        "options": [
+          {
+            "id": "bdc3-0131-d554-b75f",
+            "name": "Reaper chainsword",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c8ed-923c-be60-a7a8",
+                "name": "Reaper chainsword",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          },
+          {
+            "id": "c6ea-0735-6bdf-35fc",
+            "name": "Thunderstrike gauntlet",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "7235-1589-a14c-8833",
+                "name": "Thunderstrike gauntlet",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Rend",
+                  "Wrecker (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-c4b9-aac1-4bdb-0856",
+        "name": "Rocket pods",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "c4b9-aac1-4bdb-0856",
+            "name": "Rocket pods",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b098-340a-48a7-c869",
+                "name": "Rocket pods",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8793-2f3a-115a-26b7",
+    "name": "Knight Styrix",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 130,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Blessed Auto-simulacra",
+      "Independent",
+      "Ion Shield (X)",
+      "Ionic Flare Shield",
+      "Nimble"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "39e4-12b1-823e-4e77",
+        "name": "Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "ea4f-9a86-154c-ea31",
+            "name": "Graviton gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "80fd-6c69-5468-fe6e",
+                "name": "Graviton gun",
+                "range": 6,
+                "dice": 1,
+                "toHit": null,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "-",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "a3cc-295b-c9c3-8e36",
+            "name": "Volkite chieorovile",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "cdc8-74ff-8a3e-0a3e",
+                "name": "Volkite chieorovile",
+                "range": 12,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e34d-c0ea-1782-3132",
+            "name": "Hekaton siege claw",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d231-287b-00b4-5a13",
+                "name": "Hekaton siege claw",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -5,
+                "traits": [
+                  "Rend",
+                  "Wrecker (3)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7fdd-16e9-9786-9e58",
+    "name": "Knight Warden",
+    "faction": "Knight Household",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 120,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "8",
+      "morale": "2+",
+      "wounds": 3
+    },
+    "specialRules": [
+      "Independent",
+      "Ion Shield (X)",
+      "Nimble"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "ec93-97da-e007-c59d",
+        "name": "Meltagun",
+        "range": 6,
+        "dice": 1,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank"
+        ],
+        "rawRange": "6\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      },
+      {
+        "id": "9a8b-7806-aac4-44cf",
+        "name": "Questoris avenger gatling cannon",
+        "range": 16,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Rapid Fire"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "e756-fb5b-653b-82e4",
+        "name": "Melee Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "d30a-2102-371d-9640",
+        "options": [
+          {
+            "id": "d30a-2102-371d-9640",
+            "name": "Reaper chainsword",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c8ed-923c-be60-a7a8",
+                "name": "Reaper chainsword",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Rend"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          },
+          {
+            "id": "c849-0c98-076c-0327",
+            "name": "Thunderstrike gauntlet",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "7235-1589-a14c-8833",
+                "name": "Thunderstrike gauntlet",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Rend",
+                  "Wrecker (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-5b5c-818a-f4b7-ed83",
+        "name": "Rocket pods",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "5b5c-818a-f4b7-ed83",
+            "name": "Rocket pods",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b098-340a-48a7-c869",
+                "name": "Rocket pods",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
                 "rawToHit": "4+",
                 "rawAp": "-1"
               }
@@ -14598,6 +16447,1327 @@
                 "rawDice": "-",
                 "rawToHit": "-",
                 "rawAp": "-5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4fc7-0e55-4f96-2ee3",
+    "name": "Dire Wolf Heavy Scout Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 350,
+    "baseModels": 1,
+    "stats": {
+      "move": "7\"",
+      "save": "2+",
+      "caf": "10",
+      "morale": "-",
+      "wounds": 5
+    },
+    "specialRules": [
+      "Agile",
+      "Infiltrate",
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "0883-80d4-9001-64f4",
+        "name": "Ardex mega-bolters",
+        "range": 12,
+        "dice": 9,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Light AT",
+          "Point Defence",
+          "Rapid Fire",
+          "Shieldbane"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "9",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "c10f-739e-23e0-7d1c",
+        "name": "Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "2602-8d96-40de-dd4a",
+        "options": [
+          {
+            "id": "2602-8d96-40de-dd4a",
+            "name": "Neutron laser",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a389-b7e9-24a5-e17e",
+                "name": "Neutron laser",
+                "range": 38,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Shock Pulse"
+                ],
+                "rawRange": "38\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "8b46-9f15-dd9f-d19a",
+            "name": "Volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6b32-4337-2221-171a",
+                "name": "Volcano cannon",
+                "range": 70,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "70\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "ce8e-eafa-09a3-b59c::815d-d096-3158-5994",
+            "name": "Conversion beam dissipator (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "815d-d096-3158-5994",
+                "name": "Conversion beam dissipator - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "ce8e-eafa-09a3-b59c::ef6d-13c0-c9e6-8b6a",
+            "name": "Conversion beam dissipator (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ef6d-13c0-c9e6-8b6a",
+                "name": "Conversion beam dissipator - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "ce8e-eafa-09a3-b59c::4e60-1f8e-eac1-632e",
+            "name": "Conversion beam dissipator (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4e60-1f8e-eac1-632e",
+                "name": "Conversion beam dissipator - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fb7f-81d1-03ab-e53e",
+    "name": "Reaver Battle Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 400,
+    "baseModels": 1,
+    "stats": {
+      "move": "6\"",
+      "save": "2+",
+      "caf": "12",
+      "morale": "-",
+      "wounds": 6
+    },
+    "specialRules": [
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "5a83-cf42-e4c8-7c8a-1",
+        "name": "Main Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "9969-fe8a-4c74-8c4d",
+        "options": [
+          {
+            "id": "9969-fe8a-4c74-8c4d",
+            "name": "Reaver chainfist",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4c12-27a1-0662-818e",
+                "name": "Reaver chainfist",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (2)",
+                  "Rend",
+                  "Wrecker (3)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "1c5d-592a-5aff-ec66",
+            "name": "Reaver power fist",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7aba-0d1e-46d2-fcbf",
+                "name": "Reaver power fist",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (1)",
+                  "Rend",
+                  "Wrecker (4)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "7596-20d6-6019-800e",
+            "name": "Reaver gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9294-0f1d-e38b-c668",
+                "name": "Reaver gatling blaster",
+                "range": 35,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "6b55-0201-906e-c720",
+            "name": "Reaver laser blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a5b2-c611-5d37-27c5",
+                "name": "Reaver laser blaster",
+                "range": 40,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "19fd-03fd-ee33-4622",
+            "name": "Reaver graviton obliterator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ec53-825a-1cf2-37ba",
+                "name": "Reaver graviton obliterator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "651b-1cf8-a2d8-e7e2::3169-81de-7b67-b15d",
+            "name": "Reaver melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3169-81de-7b67-b15d",
+                "name": "Reaver melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "651b-1cf8-a2d8-e7e2::0b1a-0b0b-04d0-289b",
+            "name": "Reaver melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b1a-0b0b-04d0-289b",
+                "name": "Reaver melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f809-81a1-993f-006a",
+            "name": "Reaver volkite annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5f56-b8ff-97aa-5411",
+                "name": "Reaver volkite annihilator",
+                "range": 16,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "4dbf-0a6f-2633-008e",
+            "name": "Reaver volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4dd9-f68f-c2eb-e690",
+                "name": "Reaver volcano cannon",
+                "range": 60,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (3)"
+                ],
+                "rawRange": "60\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5a83-cf42-e4c8-7c8a-2",
+        "name": "Main Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "9969-fe8a-4c74-8c4d",
+        "options": [
+          {
+            "id": "9969-fe8a-4c74-8c4d",
+            "name": "Reaver chainfist",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4c12-27a1-0662-818e",
+                "name": "Reaver chainfist",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (2)",
+                  "Rend",
+                  "Wrecker (3)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "1c5d-592a-5aff-ec66",
+            "name": "Reaver power fist",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7aba-0d1e-46d2-fcbf",
+                "name": "Reaver power fist",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (1)",
+                  "Rend",
+                  "Wrecker (4)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "7596-20d6-6019-800e",
+            "name": "Reaver gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9294-0f1d-e38b-c668",
+                "name": "Reaver gatling blaster",
+                "range": 35,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "6b55-0201-906e-c720",
+            "name": "Reaver laser blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a5b2-c611-5d37-27c5",
+                "name": "Reaver laser blaster",
+                "range": 40,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "19fd-03fd-ee33-4622",
+            "name": "Reaver graviton obliterator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ec53-825a-1cf2-37ba",
+                "name": "Reaver graviton obliterator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "651b-1cf8-a2d8-e7e2::3169-81de-7b67-b15d",
+            "name": "Reaver melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3169-81de-7b67-b15d",
+                "name": "Reaver melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "651b-1cf8-a2d8-e7e2::0b1a-0b0b-04d0-289b",
+            "name": "Reaver melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b1a-0b0b-04d0-289b",
+                "name": "Reaver melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f809-81a1-993f-006a",
+            "name": "Reaver volkite annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5f56-b8ff-97aa-5411",
+                "name": "Reaver volkite annihilator",
+                "range": 16,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "4dbf-0a6f-2633-008e",
+            "name": "Reaver volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4dd9-f68f-c2eb-e690",
+                "name": "Reaver volcano cannon",
+                "range": 60,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (3)"
+                ],
+                "rawRange": "60\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2def-3eb4-bc77-f480",
+        "name": "Additional Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "b25d-d4c1-1cfe-69a3::b045-5f9e-9f63-0ca4",
+        "options": [
+          {
+            "id": "b25d-d4c1-1cfe-69a3::b045-5f9e-9f63-0ca4",
+            "name": "Reaver conversion beam dissolutor (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "b045-5f9e-9f63-0ca4",
+                "name": "Reaver conversion beam dissolutor - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "b25d-d4c1-1cfe-69a3::d457-3391-f433-91a9",
+            "name": "Reaver conversion beam dissolutor (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d457-3391-f433-91a9",
+                "name": "Reaver conversion beam dissolutor - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "b25d-d4c1-1cfe-69a3::1242-a553-7751-7105",
+            "name": "Reaver conversion beam dissolutor (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1242-a553-7751-7105",
+                "name": "Reaver conversion beam dissolutor - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "9a88-56e5-0db5-67fd",
+            "name": "Reaver Titan warp missile",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "929a-cedf-59af-f329",
+                "name": "Reaver Titan warp missile",
+                "minRange": 8,
+                "range": 75,
+                "dice": null,
+                "toHit": 2,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (3)",
+                  "Limited (1)",
+                  "Warp"
+                ],
+                "rawRange": "8\"-75\"",
+                "rawDice": "SP",
+                "rawToHit": "2+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "450e-581f-3a13-58a0",
+            "name": "Reaver turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "66a4-c70b-0ddd-ebd2",
+                "name": "Reaver turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "7367-9e94-3dc7-95ae",
+            "name": "Reaver apocalypse missile launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "48f7-586a-63e2-b31d",
+                "name": "Reaver apocalypse missile launcher",
+                "minRange": 8,
+                "range": 100,
+                "dice": 5,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "5",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "2cb6-78e7-af78-3214",
+            "name": "Reaver volkite eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d443-5c97-4c38-1799",
+                "name": "Reaver volkite eradicator",
+                "range": 16,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "4f48-8303-f0e8-0712",
+            "name": "Reaver graviton eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "de3f-688e-55bd-193c",
+                "name": "Reaver graviton eradicator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "4b76-be42-c484-428a",
+            "name": "Reaver Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "19d8-093b-9bf7-0459",
+                "name": "Reaver Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a9a3-dedc-f21a-a560",
+    "name": "Warbringer Nemesis Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 525,
+    "baseModels": 1,
+    "stats": {
+      "move": "5\"",
+      "save": "2+",
+      "caf": "12",
+      "morale": "-",
+      "wounds": 6
+    },
+    "specialRules": [
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "2397-47aa-55ce-a9fb",
+        "name": "Ardex-defensor mauler bolt cannon turrets",
+        "range": 8,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Light AT",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      },
+      {
+        "id": "e1a9-d3fe-ba2a-7bcc",
+        "name": "Anvilus pattern defence batteries",
+        "range": 20,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Point Defence",
+          "Skyfire"
+        ],
+        "rawRange": "20\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "f829-8ccf-7375-193c-1",
+        "name": "Arm Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "9228-450d-41bb-8adf",
+        "options": [
+          {
+            "id": "9228-450d-41bb-8adf",
+            "name": "Reaver gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9294-0f1d-e38b-c668",
+                "name": "Reaver gatling blaster",
+                "range": 35,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "9e76-02e7-3764-4039::3169-81de-7b67-b15d",
+            "name": "Reaver melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3169-81de-7b67-b15d",
+                "name": "Reaver melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "9e76-02e7-3764-4039::0b1a-0b0b-04d0-289b",
+            "name": "Reaver melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b1a-0b0b-04d0-289b",
+                "name": "Reaver melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "cd38-ec8d-f9c4-93cc",
+            "name": "Reaver laser blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a5b2-c611-5d37-27c5",
+                "name": "Reaver laser blaster",
+                "range": 40,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "dd02-5b87-1fe1-cb40",
+            "name": "Reaver volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4dd9-f68f-c2eb-e690",
+                "name": "Reaver volcano cannon",
+                "range": 60,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (3)"
+                ],
+                "rawRange": "60\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "e0d4-aac9-0d87-adcf",
+            "name": "Reaver graviton obliterator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ec53-825a-1cf2-37ba",
+                "name": "Reaver graviton obliterator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "8002-3002-72d7-4006",
+            "name": "Reaver volkite annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5f56-b8ff-97aa-5411",
+                "name": "Reaver volkite annihilator",
+                "range": 16,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f829-8ccf-7375-193c-2",
+        "name": "Arm Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "9228-450d-41bb-8adf",
+        "options": [
+          {
+            "id": "9228-450d-41bb-8adf",
+            "name": "Reaver gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9294-0f1d-e38b-c668",
+                "name": "Reaver gatling blaster",
+                "range": 35,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "9e76-02e7-3764-4039::3169-81de-7b67-b15d",
+            "name": "Reaver melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3169-81de-7b67-b15d",
+                "name": "Reaver melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "9e76-02e7-3764-4039::0b1a-0b0b-04d0-289b",
+            "name": "Reaver melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b1a-0b0b-04d0-289b",
+                "name": "Reaver melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "cd38-ec8d-f9c4-93cc",
+            "name": "Reaver laser blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a5b2-c611-5d37-27c5",
+                "name": "Reaver laser blaster",
+                "range": 40,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "dd02-5b87-1fe1-cb40",
+            "name": "Reaver volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4dd9-f68f-c2eb-e690",
+                "name": "Reaver volcano cannon",
+                "range": 60,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (3)"
+                ],
+                "rawRange": "60\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "e0d4-aac9-0d87-adcf",
+            "name": "Reaver graviton obliterator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ec53-825a-1cf2-37ba",
+                "name": "Reaver graviton obliterator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "8002-3002-72d7-4006",
+            "name": "Reaver volkite annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5f56-b8ff-97aa-5411",
+                "name": "Reaver volkite annihilator",
+                "range": 16,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "69ac-8813-5224-8f6c",
+        "name": "Carapace Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "4831-655e-67b2-694c",
+        "options": [
+          {
+            "id": "4831-655e-67b2-694c",
+            "name": "Belicosa volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7a74-f21a-b61b-e11c",
+                "name": "Belicosa volcano cannon",
+                "range": 70,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -5,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "70\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-5"
+              }
+            ]
+          },
+          {
+            "id": "bcd7-ca80-91ec-c60f",
+            "name": "Mori quake cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "57ef-75f4-0ce8-0115",
+                "name": "Mori quake cannon",
+                "range": 80,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Blast (5\")",
+                  "Quake"
+                ],
+                "rawRange": "80\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-2"
               }
             ]
           }
@@ -15360,6 +18530,2846 @@
                 "rawDice": "3",
                 "rawToHit": "4+",
                 "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "999e-0f4e-4ec8-c830",
+    "name": "Warhound Titan",
+    "faction": "Collegia Titanica",
+    "role": "Other",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 300,
+    "baseModels": 1,
+    "stats": {
+      "move": "7\"",
+      "save": "2+",
+      "caf": "10",
+      "morale": "-",
+      "wounds": 5
+    },
+    "specialRules": [
+      "Agile",
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "7431-56df-1151-68dc-1",
+        "name": "Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "d1b9-81b7-3a6d-8a21::c6ec-58d2-a45c-b921",
+        "options": [
+          {
+            "id": "d1b9-81b7-3a6d-8a21::c6ec-58d2-a45c-b921",
+            "name": "Incisor pattern melta lance (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c6ec-58d2-a45c-b921",
+                "name": "Incisor pattern melta lance - far",
+                "range": 14,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "d1b9-81b7-3a6d-8a21::c9f2-40ff-285a-b380",
+            "name": "Incisor pattern melta lance (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c9f2-40ff-285a-b380",
+                "name": "Incisor pattern melta lance - close",
+                "range": 6,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "4a57-1947-0686-b7b2",
+            "name": "Warhound shudder missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d426-ad69-0a6f-63d2",
+                "name": "Warhound shudder missiles",
+                "range": 35,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage",
+                  "Quake"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "e54a-dee0-7a89-e63f",
+            "name": "Warhound swarmer missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0bf6-fff0-fbf7-370c",
+                "name": "Warhound swarmer missiles",
+                "range": 35,
+                "dice": 8,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "8",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "ea84-2a9d-95f6-0123",
+            "name": "Ursus claw",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ad82-8686-ca7e-1494",
+                "name": "Ursus claw",
+                "range": 10,
+                "dice": 1,
+                "toHit": 4,
+                "ap": 0,
+                "traits": [
+                  "Impale"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "SP"
+              }
+            ]
+          },
+          {
+            "id": "6070-c5a6-8525-7955",
+            "name": "Natrix shock lance",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6e4e-2128-040a-80ad",
+                "name": "Natrix shock lance",
+                "range": 8,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -1,
+                "traits": [
+                  "Bypass",
+                  "Shock Pulse"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "bb1a-07a2-da96-0d51",
+            "name": "Graviton eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "cbe7-305e-da93-5f94",
+                "name": "Graviton eradicator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::018b-6be1-2541-0349",
+            "name": "Conversion beam dissolutor (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "018b-6be1-2541-0349",
+                "name": "Conversion beam dissolutor - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::d97e-3a23-03fb-85f3",
+            "name": "Conversion beam dissolutor (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d97e-3a23-03fb-85f3",
+                "name": "Conversion beam dissolutor - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::0394-ebbb-45ce-e409",
+            "name": "Conversion beam dissolutor (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0394-ebbb-45ce-e409",
+                "name": "Conversion beam dissolutor - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 2,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "2",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "34f7-babf-5022-1c97",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "fdc1-397a-6fed-eff7",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "8445-6786-32f4-efb7",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "53b8-adf7-8149-dcb4",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "ba1e-af39-a497-e14a",
+            "name": "Volkite eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d77f-d067-11ff-cdd1",
+                "name": "Volkite eradicator",
+                "range": 16,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7431-56df-1151-68dc-2",
+        "name": "Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "d1b9-81b7-3a6d-8a21::c6ec-58d2-a45c-b921",
+        "options": [
+          {
+            "id": "d1b9-81b7-3a6d-8a21::c6ec-58d2-a45c-b921",
+            "name": "Incisor pattern melta lance (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c6ec-58d2-a45c-b921",
+                "name": "Incisor pattern melta lance - far",
+                "range": 14,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "d1b9-81b7-3a6d-8a21::c9f2-40ff-285a-b380",
+            "name": "Incisor pattern melta lance (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c9f2-40ff-285a-b380",
+                "name": "Incisor pattern melta lance - close",
+                "range": 6,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Anti-tank",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "4a57-1947-0686-b7b2",
+            "name": "Warhound shudder missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d426-ad69-0a6f-63d2",
+                "name": "Warhound shudder missiles",
+                "range": 35,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Barrage",
+                  "Quake"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "e54a-dee0-7a89-e63f",
+            "name": "Warhound swarmer missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0bf6-fff0-fbf7-370c",
+                "name": "Warhound swarmer missiles",
+                "range": 35,
+                "dice": 8,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "8",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "ea84-2a9d-95f6-0123",
+            "name": "Ursus claw",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ad82-8686-ca7e-1494",
+                "name": "Ursus claw",
+                "range": 10,
+                "dice": 1,
+                "toHit": 4,
+                "ap": 0,
+                "traits": [
+                  "Impale"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "SP"
+              }
+            ]
+          },
+          {
+            "id": "6070-c5a6-8525-7955",
+            "name": "Natrix shock lance",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6e4e-2128-040a-80ad",
+                "name": "Natrix shock lance",
+                "range": 8,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -1,
+                "traits": [
+                  "Bypass",
+                  "Shock Pulse"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "bb1a-07a2-da96-0d51",
+            "name": "Graviton eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "cbe7-305e-da93-5f94",
+                "name": "Graviton eradicator",
+                "range": 30,
+                "dice": 2,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::018b-6be1-2541-0349",
+            "name": "Conversion beam dissolutor (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "018b-6be1-2541-0349",
+                "name": "Conversion beam dissolutor - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::d97e-3a23-03fb-85f3",
+            "name": "Conversion beam dissolutor (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d97e-3a23-03fb-85f3",
+                "name": "Conversion beam dissolutor - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "59b9-e94e-37e8-f30a::0394-ebbb-45ce-e409",
+            "name": "Conversion beam dissolutor (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0394-ebbb-45ce-e409",
+                "name": "Conversion beam dissolutor - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 2,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "2",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "34f7-babf-5022-1c97",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "fdc1-397a-6fed-eff7",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "8445-6786-32f4-efb7",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "53b8-adf7-8149-dcb4",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "ba1e-af39-a497-e14a",
+            "name": "Volkite eradicator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d77f-d067-11ff-cdd1",
+                "name": "Volkite eradicator",
+                "range": 16,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2792-f2e2-a19c-cd7d",
+    "name": "Warlord Battle Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 600,
+    "baseModels": 1,
+    "stats": {
+      "move": "5\"",
+      "save": "2+",
+      "caf": "14",
+      "morale": "-",
+      "wounds": 7
+    },
+    "specialRules": [
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "ae4a-5825-9b22-621b",
+        "name": "Ardex-defensor lascannon turrets",
+        "range": 16,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Rear)",
+          "Anti-tank",
+          "Point Defence"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "2397-47aa-55ce-a9fb",
+        "name": "Ardex-defensor mauler bolt cannon turrets",
+        "range": 8,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Light AT",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "3cdd-30c2-95e4-5260",
+        "name": "Warlord Arm Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "939c-5119-3440-4f56",
+            "name": "Sunfury plasma annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "acba-1bdb-0378-07a0",
+                "name": "Sunfury plasma annihilator",
+                "range": 30,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "7c5c-f21e-f54b-97c6",
+            "name": "Volkite destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d2af-dcfc-f83c-b1a0",
+                "name": "Volkite destructor",
+                "range": 16,
+                "dice": 5,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "5",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "1d14-4aea-d1f5-ecbc",
+            "name": "Macro-gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "20e2-9c3d-b391-53d7",
+                "name": "Macro-gatling blaster",
+                "range": 35,
+                "dice": 5,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Rapid Fire"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "5",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "2580-85fd-d86f-a948",
+            "name": "Warlord graviton ruinator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0d9c-bfa4-e2a2-d9bf",
+                "name": "Warlord graviton ruinator",
+                "range": 30,
+                "dice": 3,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "3",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::1b0d-c797-1396-a60a",
+            "name": "Conversion beam extripator (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1b0d-c797-1396-a60a",
+                "name": "Conversion beam extripator - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::6ba3-ac2f-3ffb-aeaf",
+            "name": "Conversion beam extripator (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6ba3-ac2f-3ffb-aeaf",
+                "name": "Conversion beam extripator - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::d2da-4854-60af-0351",
+            "name": "Conversion beam extripator (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d2da-4854-60af-0351",
+                "name": "Conversion beam extripator - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 3,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "3",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f273-a609-7220-6d02::874e-0fba-bc27-f7ee",
+            "name": "Arioch power claw (melee)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "874e-0fba-bc27-f7ee",
+                "name": "Arioch power claw - melee",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (1)",
+                  "Rend",
+                  "Wrecker (5)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f273-a609-7220-6d02::6159-889f-b62c-a175",
+            "name": "Arioch power claw (ranged)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6159-889f-b62c-a175",
+                "name": "Arioch power claw - ranged",
+                "range": 18,
+                "dice": 8,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "18\"",
+                "rawDice": "8",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "af40-69cb-0f39-9cac",
+            "name": "Belicosa volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7a74-f21a-b61b-e11c",
+                "name": "Belicosa volcano cannon",
+                "range": 70,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -5,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "70\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-5"
+              }
+            ]
+          },
+          {
+            "id": "96ad-fa34-91ad-1bd5",
+            "name": "Mori quake cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "57ef-75f4-0ce8-0115",
+                "name": "Mori quake cannon",
+                "range": 80,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Blast (5\")",
+                  "Quake"
+                ],
+                "rawRange": "80\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "17c9-3e50-6d8f-9f89",
+        "name": "Warlord Carapace Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "ba55-da3f-47b9-1b3c",
+        "options": [
+          {
+            "id": "ba55-da3f-47b9-1b3c",
+            "name": "Vulcan mega-bolter array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4cba-2540-150c-4993",
+                "name": "Vulcan mega-bolter array",
+                "range": 22,
+                "dice": 20,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "20",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "5e6c-1bc4-fb26-1c8c",
+            "name": "Paired gatling blasters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "bab1-0d1e-1a2b-1872",
+                "name": "Paired gatling blasters",
+                "range": 35,
+                "dice": 8,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "8",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "2560-d35c-adf7-b4d5",
+            "name": "Paired turbo-laser destructors",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e46a-fd7f-cc47-a2d1",
+                "name": "Paired turbo-laser destructors",
+                "range": 40,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "7a36-1362-356f-6523",
+            "name": "Paired laser blasters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "88de-620c-5ccd-242c",
+                "name": "Paired laser blasters",
+                "range": 40,
+                "dice": 6,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "6",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "297a-ca2e-6f57-2930",
+            "name": "Apocalypse missile launchers",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f42d-78c9-5008-29ba",
+                "name": "Apocalypse missile launchers",
+                "minRange": 8,
+                "range": 100,
+                "dice": 10,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "10",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "064d-d7bb-373a-a756",
+    "name": "Warlord-Sinister Battle Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 675,
+    "baseModels": 1,
+    "stats": {
+      "move": "5\"",
+      "save": "2+",
+      "caf": "14",
+      "morale": "-",
+      "wounds": 7
+    },
+    "specialRules": [
+      "Dread Aura (X)",
+      "Loyalist",
+      "Necrotechica",
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "d7bd-d938-7a7f-1d37",
+        "name": "Death pulse",
+        "range": 7,
+        "dice": null,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Psi",
+          "Saturation Fire"
+        ],
+        "rawRange": "7\"",
+        "rawDice": "D3+1",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "b5df-7257-5ed6-bcc1",
+        "name": "Antipathic tempest",
+        "range": 20,
+        "dice": 1,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Blast (5\")",
+          "Ignores Cover",
+          "Psi",
+          "Quake"
+        ],
+        "rawRange": "20\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "cf80-1b5b-4783-e920",
+        "name": "Sinistramanus Tenebrae",
+        "range": 40,
+        "dice": 3,
+        "toHit": 4,
+        "ap": -4,
+        "traits": [
+          "Arc (Front)",
+          "Heavy Beam",
+          "Psi"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "3",
+        "rawToHit": "4+",
+        "rawAp": "-4"
+      },
+      {
+        "id": "ae4a-5825-9b22-621b",
+        "name": "Ardex-defensor lascannon turrets",
+        "range": 16,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Rear)",
+          "Anti-tank",
+          "Point Defence"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "2397-47aa-55ce-a9fb",
+        "name": "Ardex-defensor mauler bolt cannon turrets",
+        "range": 8,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Light AT",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "3cdd-30c2-95e4-5260",
+        "name": "Warlord Arm Weapons",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "939c-5119-3440-4f56",
+            "name": "Sunfury plasma annihilator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "acba-1bdb-0378-07a0",
+                "name": "Sunfury plasma annihilator",
+                "range": 30,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "7c5c-f21e-f54b-97c6",
+            "name": "Volkite destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d2af-dcfc-f83c-b1a0",
+                "name": "Volkite destructor",
+                "range": 16,
+                "dice": 5,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Beam",
+                  "Deflagrate",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "5",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "1d14-4aea-d1f5-ecbc",
+            "name": "Macro-gatling blaster",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "20e2-9c3d-b391-53d7",
+                "name": "Macro-gatling blaster",
+                "range": 35,
+                "dice": 5,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Rapid Fire"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "5",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "2580-85fd-d86f-a948",
+            "name": "Warlord graviton ruinator",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0d9c-bfa4-e2a2-d9bf",
+                "name": "Warlord graviton ruinator",
+                "range": 30,
+                "dice": 3,
+                "toHit": null,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Graviton Pulse"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "3",
+                "rawToHit": "-",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::1b0d-c797-1396-a60a",
+            "name": "Conversion beam extripator (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1b0d-c797-1396-a60a",
+                "name": "Conversion beam extripator - close",
+                "range": 6,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::6ba3-ac2f-3ffb-aeaf",
+            "name": "Conversion beam extripator (medium)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6ba3-ac2f-3ffb-aeaf",
+                "name": "Conversion beam extripator - medium",
+                "minRange": 6,
+                "range": 18,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"-18\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "3b2f-c129-1146-1dff::d2da-4854-60af-0351",
+            "name": "Conversion beam extripator (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d2da-4854-60af-0351",
+                "name": "Conversion beam extripator - far",
+                "minRange": 18,
+                "range": 35,
+                "dice": 3,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "18\"-35\"",
+                "rawDice": "3",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f273-a609-7220-6d02::874e-0fba-bc27-f7ee",
+            "name": "Arioch power claw (melee)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "874e-0fba-bc27-f7ee",
+                "name": "Arioch power claw - melee",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -4,
+                "traits": [
+                  "Engine Killer (1)",
+                  "Rend",
+                  "Wrecker (5)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "f273-a609-7220-6d02::6159-889f-b62c-a175",
+            "name": "Arioch power claw (ranged)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6159-889f-b62c-a175",
+                "name": "Arioch power claw - ranged",
+                "range": 18,
+                "dice": 8,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "18\"",
+                "rawDice": "8",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "af40-69cb-0f39-9cac",
+            "name": "Belicosa volcano cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7a74-f21a-b61b-e11c",
+                "name": "Belicosa volcano cannon",
+                "range": 70,
+                "dice": 1,
+                "toHit": 2,
+                "ap": -5,
+                "traits": [
+                  "Arc (Front)",
+                  "Engine Killer (4)"
+                ],
+                "rawRange": "70\"",
+                "rawDice": "1",
+                "rawToHit": "2+",
+                "rawAp": "-5"
+              }
+            ]
+          },
+          {
+            "id": "96ad-fa34-91ad-1bd5",
+            "name": "Mori quake cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "57ef-75f4-0ce8-0115",
+                "name": "Mori quake cannon",
+                "range": 80,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Blast (5\")",
+                  "Quake"
+                ],
+                "rawRange": "80\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "17c9-3e50-6d8f-9f89",
+        "name": "Warlord Carapace Weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "ba55-da3f-47b9-1b3c",
+        "options": [
+          {
+            "id": "ba55-da3f-47b9-1b3c",
+            "name": "Vulcan mega-bolter array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "4cba-2540-150c-4993",
+                "name": "Vulcan mega-bolter array",
+                "range": 22,
+                "dice": 20,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "20",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "5e6c-1bc4-fb26-1c8c",
+            "name": "Paired gatling blasters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "bab1-0d1e-1a2b-1872",
+                "name": "Paired gatling blasters",
+                "range": 35,
+                "dice": 8,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "35\"",
+                "rawDice": "8",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "2560-d35c-adf7-b4d5",
+            "name": "Paired turbo-laser destructors",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e46a-fd7f-cc47-a2d1",
+                "name": "Paired turbo-laser destructors",
+                "range": 40,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "7a36-1362-356f-6523",
+            "name": "Paired laser blasters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "88de-620c-5ccd-242c",
+                "name": "Paired laser blasters",
+                "range": 40,
+                "dice": 6,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "6",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "297a-ca2e-6f57-2930",
+            "name": "Apocalypse missile launchers",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f42d-78c9-5008-29ba",
+                "name": "Apocalypse missile launchers",
+                "minRange": 8,
+                "range": 100,
+                "dice": 10,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "10",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e996-6591-4240-9420",
+    "name": "Warmaster Heavy Battle Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 850,
+    "baseModels": 1,
+    "stats": {
+      "move": "5\"",
+      "save": "1+",
+      "caf": "18",
+      "morale": "-",
+      "wounds": 8
+    },
+    "specialRules": [
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "0f5c-2981-113e-07bd",
+        "name": "Revelator missile launcher",
+        "range": 40,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -2,
+        "traits": [
+          "Arc (Front)",
+          "Blast (5\")"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-2"
+      },
+      {
+        "id": "2397-47aa-55ce-a9fb",
+        "name": "Ardex-defensor mauler bolt cannon turrets",
+        "range": 8,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Light AT",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      },
+      {
+        "id": "ae4a-5825-9b22-621b",
+        "name": "Ardex-defensor lascannon turrets",
+        "range": 16,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Rear)",
+          "Anti-tank",
+          "Point Defence"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "mode-suzerain-class-plasma-destructor",
+        "name": "Suzerain class plasma destructor mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "e8e2-ac32-e5fe-5a52",
+        "options": [
+          {
+            "id": "e8e2-ac32-e5fe-5a52",
+            "name": "far",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e8e2-ac32-e5fe-5a52",
+                "name": "Suzerain class plasma destructor - far",
+                "range": 26,
+                "dice": 4,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher"
+                ],
+                "rawRange": "26\"",
+                "rawDice": "4",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "532d-6d52-c441-ccc1",
+            "name": "close",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "532d-6d52-c441-ccc1",
+                "name": "Suzerain class plasma destructor - close",
+                "range": 16,
+                "dice": 2,
+                "toHit": 2,
+                "ap": -4,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "2+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4a61-2ddc-4aa5-a98e-1",
+        "name": "Warmaster Shoulder Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "b2f8-ed6e-b1ed-412d",
+        "options": [
+          {
+            "id": "b2f8-ed6e-b1ed-412d",
+            "name": "Apocalypse missile array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "eb2b-efc8-7410-1106",
+                "name": "Apocalypse missile array",
+                "minRange": 8,
+                "range": 100,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::f914-f891-8dcf-2aff",
+            "name": "Melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f914-f891-8dcf-2aff",
+                "name": "Melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::2f70-7162-d069-6dcd",
+            "name": "Melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2f70-7162-d069-6dcd",
+                "name": "Melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "2e8d-d696-0583-042d",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e58d-e039-953f-9028",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "bbce-a84a-a5c0-4fc8",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "f32d-47e5-e6ff-ef1f",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4a61-2ddc-4aa5-a98e-2",
+        "name": "Warmaster Shoulder Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "b2f8-ed6e-b1ed-412d",
+        "options": [
+          {
+            "id": "b2f8-ed6e-b1ed-412d",
+            "name": "Apocalypse missile array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "eb2b-efc8-7410-1106",
+                "name": "Apocalypse missile array",
+                "minRange": 8,
+                "range": 100,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::f914-f891-8dcf-2aff",
+            "name": "Melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f914-f891-8dcf-2aff",
+                "name": "Melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::2f70-7162-d069-6dcd",
+            "name": "Melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2f70-7162-d069-6dcd",
+                "name": "Melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "2e8d-d696-0583-042d",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e58d-e039-953f-9028",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "bbce-a84a-a5c0-4fc8",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "f32d-47e5-e6ff-ef1f",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4d3b-908e-0462-7c96",
+        "name": "Warmaster Carapace Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "0be7-4f20-33cb-16e6",
+        "options": [
+          {
+            "id": "0be7-4f20-33cb-16e6",
+            "name": "Ardex-defensor bombard turrets",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3e52-6023-ca89-a73e",
+                "name": "Ardex-defensor bombard turrets",
+                "range": 15,
+                "dice": 4,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Barrage",
+                  "Light AT",
+                  "Ignores Cover"
+                ],
+                "rawRange": "15\"",
+                "rawDice": "4",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "3da0-459c-9121-7415",
+            "name": "Anvilus pattern defence batteries",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e1a9-d3fe-ba2a-7bcc",
+                "name": "Anvilus pattern defence batteries",
+                "range": 20,
+                "dice": 5,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "5",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3219-a349-dcbb-a398",
+    "name": "Warmaster Iconoclast Titan",
+    "faction": "Collegia Titanica",
+    "role": "Titan",
+    "scale": 5,
+    "unitType": "titan",
+    "basePoints": 850,
+    "baseModels": 1,
+    "stats": {
+      "move": "6\"",
+      "save": "1+",
+      "caf": "18",
+      "morale": "-",
+      "wounds": 8
+    },
+    "specialRules": [
+      "Void Shields (X)"
+    ],
+    "fixedWeapons": [
+      {
+        "id": "9e22-a789-447f-9066",
+        "name": "Desolator chainsword",
+        "range": null,
+        "dice": null,
+        "toHit": null,
+        "ap": 0,
+        "traits": [
+          "Engine Killer (2)",
+          "Reach",
+          "Rend"
+        ],
+        "rawRange": "-",
+        "rawDice": "-",
+        "rawToHit": "-",
+        "rawAp": "-"
+      },
+      {
+        "id": "622a-36ab-847c-0bbb",
+        "name": "Cruciator gatling array",
+        "range": 24,
+        "dice": 14,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Shieldbane",
+          "Shred"
+        ],
+        "rawRange": "24\"",
+        "rawDice": "14",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "2397-47aa-55ce-a9fb",
+        "name": "Ardex-defensor mauler bolt cannon turrets",
+        "range": 8,
+        "dice": 5,
+        "toHit": 5,
+        "ap": -2,
+        "traits": [
+          "Light AT",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "5",
+        "rawToHit": "5+",
+        "rawAp": "-2"
+      },
+      {
+        "id": "ae4a-5825-9b22-621b",
+        "name": "Ardex-defensor lascannon turrets",
+        "range": 16,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Arc (Rear)",
+          "Anti-tank",
+          "Point Defence"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "fbd9-076f-b5df-0665",
+        "name": "Kirus Siege Drill",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "f102-11a8-6498-b7e4",
+        "options": [
+          {
+            "id": "f102-11a8-6498-b7e4",
+            "name": "Kirus siege drill",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0ce0-a8e9-d87b-0f5e",
+                "name": "Kirus siege drill",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -7,
+                "traits": [
+                  "Rend",
+                  "Wrecker (8)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-7"
+              }
+            ]
+          },
+          {
+            "id": "c70c-a99b-8352-622e::e937-5d3f-decf-a719",
+            "name": "Kirus grav imploder (ranged)",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "e937-5d3f-decf-a719",
+                "name": "Kirus grav imploder - ranged",
+                "range": 6,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Demolisher",
+                  "Ignores Cover",
+                  "Quake"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "c70c-a99b-8352-622e::8178-f856-bc27-472b",
+            "name": "Kirus grav imploder (melee)",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "8178-f856-bc27-472b",
+                "name": "Kirus grav imploder - melee",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": -5,
+                "traits": [
+                  "Rend",
+                  "Wrecker (5)"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4a61-2ddc-4aa5-a98e-1",
+        "name": "Warmaster Shoulder Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "b2f8-ed6e-b1ed-412d",
+        "options": [
+          {
+            "id": "b2f8-ed6e-b1ed-412d",
+            "name": "Apocalypse missile array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "eb2b-efc8-7410-1106",
+                "name": "Apocalypse missile array",
+                "minRange": 8,
+                "range": 100,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::f914-f891-8dcf-2aff",
+            "name": "Melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f914-f891-8dcf-2aff",
+                "name": "Melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::2f70-7162-d069-6dcd",
+            "name": "Melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2f70-7162-d069-6dcd",
+                "name": "Melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "2e8d-d696-0583-042d",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e58d-e039-953f-9028",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "bbce-a84a-a5c0-4fc8",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "f32d-47e5-e6ff-ef1f",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4a61-2ddc-4aa5-a98e-2",
+        "name": "Warmaster Shoulder Weapons #2",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "b2f8-ed6e-b1ed-412d",
+        "options": [
+          {
+            "id": "b2f8-ed6e-b1ed-412d",
+            "name": "Apocalypse missile array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "eb2b-efc8-7410-1106",
+                "name": "Apocalypse missile array",
+                "minRange": 8,
+                "range": 100,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Heavy Barrage"
+                ],
+                "rawRange": "8\"-100\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::f914-f891-8dcf-2aff",
+            "name": "Melta cannon (far)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f914-f891-8dcf-2aff",
+                "name": "Melta cannon - far",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "4dec-3fff-20d3-84f8::2f70-7162-d069-6dcd",
+            "name": "Melta cannon (close)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2f70-7162-d069-6dcd",
+                "name": "Melta cannon - close",
+                "range": 8,
+                "dice": 2,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Engine Killer (2)"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "2",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "2e8d-d696-0583-042d",
+            "name": "Inferno gun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a384-179c-daf7-352d",
+                "name": "Inferno gun",
+                "range": null,
+                "dice": null,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Front)",
+                  "Firestorm",
+                  "Light AT",
+                  "Shieldbane"
+                ],
+                "rawRange": "T",
+                "rawDice": "-",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e58d-e039-953f-9028",
+            "name": "Plasma blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "066b-b1a5-6c98-9b30",
+                "name": "Plasma blastgun",
+                "range": 25,
+                "dice": 3,
+                "toHit": 3,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "3",
+                "rawToHit": "3+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "bbce-a84a-a5c0-4fc8",
+            "name": "Turbo-laser destructor",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0b73-858e-23a7-0051",
+                "name": "Turbo-laser destructor",
+                "range": 40,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate"
+                ],
+                "rawRange": "40\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          },
+          {
+            "id": "f32d-47e5-e6ff-ef1f",
+            "name": "Vulcan mega-bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2ec4-2c28-abc3-3914",
+                "name": "Vulcan mega-bolter",
+                "range": 22,
+                "dice": 10,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Shieldbane"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "10",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4d3b-908e-0462-7c96",
+        "name": "Warmaster Carapace Weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "0be7-4f20-33cb-16e6",
+        "options": [
+          {
+            "id": "0be7-4f20-33cb-16e6",
+            "name": "Ardex-defensor bombard turrets",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3e52-6023-ca89-a73e",
+                "name": "Ardex-defensor bombard turrets",
+                "range": 15,
+                "dice": 4,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Barrage",
+                  "Light AT",
+                  "Ignores Cover"
+                ],
+                "rawRange": "15\"",
+                "rawDice": "4",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "3da0-459c-9121-7415",
+            "name": "Anvilus pattern defence batteries",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e1a9-d3fe-ba2a-7bcc",
+                "name": "Anvilus pattern defence batteries",
+                "range": 20,
+                "dice": 5,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "5",
+                "rawToHit": "5+",
+                "rawAp": "-1"
               }
             ]
           }

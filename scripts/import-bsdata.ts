@@ -776,11 +776,12 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       candidateUnits.push(target);
     }
   }
-  if (candidateUnits.filter((c) => c['@_type'] === 'unit').length === 0 && libPaths.length > 0) {
+  if (libPaths.length > 0) {
     for (const entry of sharedEntries.values()) {
       if (
-        entry['@_type'] === 'unit' ||
-        (entry['@_type'] === 'model' && getPointsCost(entry) > 0 && findDetachmentProfile(entry))
+        (entry['@_type'] === 'model' && getPointsCost(entry) > 0 && findDetachmentProfile(entry)) ||
+        (candidateUnits.filter((c) => c['@_type'] === 'unit').length === 0 &&
+          entry['@_type'] === 'unit')
       ) {
         candidateUnits.push(entry);
       }
