@@ -56,11 +56,12 @@ function parseDice(raw: string | undefined): number | null {
   const trimmed = raw.trim();
   if (trimmed === '-' || trimmed === '–' || trimmed === '') return null;
   if (/^\d+$/.test(trimmed)) return Number(trimmed);
-  const diceMatch = trimmed.match(/^(\d*)D(\d+)$/i);
+  const diceMatch = trimmed.match(/^(\d*)D(\d+)(?:\+(\d+))?$/i);
   if (diceMatch) {
     const count = diceMatch[1] ? Number(diceMatch[1]) : 1;
     const sides = Number(diceMatch[2]);
-    return count * ((sides + 1) / 2);
+    const bonus = diceMatch[3] ? Number(diceMatch[3]) : 0;
+    return count * ((sides + 1) / 2) + bonus;
   }
   return null;
 }
@@ -213,7 +214,10 @@ function groupDualProfiles(weapons: WeaponProfile[]): {
   const modeGroups: Array<{ baseName: string; modes: WeaponProfile[] }> = [];
   for (const [baseName, modes] of byPrefix.entries()) {
     if (modes.length > 1) {
-      modeGroups.push({ baseName, modes });
+      // Don't split melee + ranged pairs (e.g. Arioch power claw melee vs ranged)
+      const rangedModes = modes.filter((m) => m.range !== null || m.dice !== null);
+      if (rangedModes.length <= 1) continue;
+      modeGroups.push({ baseName, modes: rangedModes });
       for (const m of modes) groupedIds.add(m.id);
     }
   }
@@ -382,7 +386,11 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       });
     };
 
-    const processGroup = (groupNode: XmlNode) => {
+    const processGroup = (
+      groupNode: XmlNode,
+      overrideMin?: number | null,
+      overrideMax?: number | null,
+    ) => {
       const groupName = String(groupNode['@_name'] ?? 'Weapons');
       if (groupName.toLowerCase() === 'models') return;
 
@@ -419,8 +427,45 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
         return;
       }
 
-      const min = getConstraint(groupNode, 'min') ?? 0;
-      const max = getConstraint(groupNode, 'max') ?? 1;
+      const rawMin = overrideMin ?? getConstraint(groupNode, 'min');
+      const rawMax = overrideMax ?? getConstraint(groupNode, 'max');
+
+      // Unconstrained "Weapons" group where children are mandatory (min >= 1) -> treat as fixedWeapons (e.g. Cerastus/Questoris Mechanicum)
+      if (rawMin === null && rawMax === null) {
+        const directEntries = asArray(groupNode?.selectionEntries?.selectionEntry);
+        const directLinks = asArray(groupNode?.entryLinks?.entryLink).filter(
+          (el) => el['@_type'] === 'selectionEntry',
+        );
+        const allItems = [
+          ...directEntries.map((se) => ({
+            node: se,
+            min: getConstraint(se, 'min') ?? 0,
+            weapons: collectWeaponsFromNode(se),
+          })),
+          ...directLinks
+            .map((el) => {
+              const target = sharedEntries.get(el['@_targetId']);
+              return target
+                ? {
+                    node: target,
+                    min: getConstraint(el, 'min') ?? getConstraint(target, 'min') ?? 0,
+                    weapons: collectWeaponsFromNode(target),
+                  }
+                : null;
+            })
+            .filter((x): x is NonNullable<typeof x> => Boolean(x)),
+        ].filter((x) => x.weapons.length > 0);
+
+        if (allItems.length > 0 && allItems.every((x) => x.min >= 1)) {
+          for (const item of allItems) {
+            addFixed(item.weapons);
+          }
+          return;
+        }
+      }
+
+      const min = rawMin ?? 0;
+      const max = rawMax ?? 1;
       const defaultId = groupNode['@_defaultSelectionEntryId'] ?? null;
 
       let options: WeaponOption[] = [];
@@ -498,7 +543,9 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
     for (const el of asArray(modelNode?.entryLinks?.entryLink)) {
       if (el['@_type'] === 'selectionEntryGroup') {
         const targetGroup = sharedGroups.get(el['@_targetId']);
-        if (targetGroup) processGroup(targetGroup);
+        if (targetGroup) {
+          processGroup(targetGroup, getConstraint(el, 'min'), getConstraint(el, 'max'));
+        }
       } else if (el['@_type'] === 'selectionEntry') {
         const target = sharedEntries.get(el['@_targetId']);
         if (!target || target['@_type'] !== 'upgrade') continue;
@@ -772,19 +819,12 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
   for (const el of asArray(catalogue?.entryLinks?.entryLink)) {
     if (el['@_hidden'] === 'true') continue;
     const target = sharedEntries.get(el['@_targetId']);
-    if (target && target['@_type'] === 'unit') {
+    if (
+      target &&
+      (target['@_type'] === 'unit' ||
+        (target['@_type'] === 'model' && getPointsCost(target) > 0 && findDetachmentProfile(target)))
+    ) {
       candidateUnits.push(target);
-    }
-  }
-  if (libPaths.length > 0) {
-    for (const entry of sharedEntries.values()) {
-      if (
-        (entry['@_type'] === 'model' && getPointsCost(entry) > 0 && findDetachmentProfile(entry)) ||
-        (candidateUnits.filter((c) => c['@_type'] === 'unit').length === 0 &&
-          entry['@_type'] === 'unit')
-      ) {
-        candidateUnits.push(entry);
-      }
     }
   }
 
@@ -916,9 +956,10 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
       }
     }
 
+    const factionSlug = faction.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     seenNames.add(name);
     detachments.push({
-      id: String(se['@_id']),
+      id: `${factionSlug}::${String(se['@_id'])}`,
       name,
       faction,
       role: String(primaryCat),

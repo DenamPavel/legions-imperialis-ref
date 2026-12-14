@@ -44,10 +44,13 @@ export function App() {
     {},
   );
 
-  const roles = useMemo(
-    () => ['All', ...Array.from(new Set(ALL_UNITS.map((u) => u.role))).sort()],
-    [],
-  );
+  const roles = useMemo(() => {
+    const scoped =
+      faction === 'All'
+        ? ALL_UNITS
+        : ALL_UNITS.filter((u) => u.faction === faction);
+    return ['All', ...Array.from(new Set(scoped.map((u) => u.role))).sort()];
+  }, [faction]);
 
   const filteredUnits = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -172,7 +175,18 @@ export function App() {
             className="select-input"
             aria-label="Faction"
             value={faction}
-            onChange={(e) => setFaction(e.target.value)}
+            onChange={(e) => {
+              const nextFaction = e.target.value;
+              setFaction(nextFaction);
+              if (role !== 'All') {
+                const hasRole = ALL_UNITS.some(
+                  (u) =>
+                    (nextFaction === 'All' || u.faction === nextFaction) &&
+                    u.role === role,
+                );
+                if (!hasRole) setRole('All');
+              }
+            }}
           >
             <option value="All">All factions</option>
             <option value="Legiones Astartes">Legiones Astartes</option>
