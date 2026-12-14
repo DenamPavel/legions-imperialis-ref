@@ -294,14 +294,14 @@ describe('evaluateWeapon', () => {
     expect(evaluateWeapon(lascannon, 1, aircraft, 12, 'first_fire', undefined, ['Tracking Array']).expectedHits).toBeCloseTo(0.5, 5);
   });
 
-  it('applies Building (Structure) rules: Demolisher/Bunker Buster only, Bunker Buster doubles AP', () => {
+  it('applies Building (Structure) rules: 5+ Civitas, Demolisher/Bunker Buster, and Graviton Pulse', () => {
     const demolisher: WeaponProfile = {
       id: 'demo',
       name: 'Demolisher cannon',
       range: 12,
       dice: 1,
       toHit: 4,
-      ap: -3,
+      ap: -1,
       traits: ['Demolisher'],
     };
     const bunkerBuster: WeaponProfile = {
@@ -310,14 +310,25 @@ describe('evaluateWeapon', () => {
       range: 18,
       dice: 1,
       toHit: 3,
-      ap: -2,
+      ap: -1,
       traits: ['Bunker Buster'],
     };
+    const gravDemo: WeaponProfile = {
+      id: 'gd',
+      name: 'Graviton pulveriser',
+      range: 18,
+      dice: 1,
+      toHit: null,
+      ap: 0,
+      traits: ['Graviton Pulse', 'Demolisher'],
+    };
     expect(evaluateWeapon(bolter, 1, building, 6, 'advance').expectedWounds).toBe(0);
-    // Demolisher AP -3 vs 3+ => 6+ save (fail 5/6)
+    // Demolisher AP -1 vs 5+ => 6+ save (fail 5/6)
     expect(evaluateWeapon(demolisher, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(5 / 6, 5);
-    // Bunker Buster doubles AP -2 -> -4 vs 3+ => 7+ (no save, fail 1.0)
+    // Bunker Buster doubles AP -1 -> -2 vs 5+ => 7+ (no save, fail 1.0)
     expect(evaluateWeapon(bunkerBuster, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(1, 5);
+    // Graviton Pulse + Demolisher hits on 3+ (2/3), passed 5+ save (1/3) deals D3+1 (avg 3) => (2/3)*(1/3)*3 = 2/3
+    expect(evaluateWeapon(gravDemo, 1, building, 12, 'advance').expectedWounds).toBeCloseTo(2 / 3, 5);
   });
 
   it('applies Power Capacitor (First Fire 2x dice), Heavy Barrage Overwatch block, Burrowing (+1 AP), and minRange', () => {

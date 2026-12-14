@@ -190,7 +190,10 @@ export function evaluateWeapon(
   }
 
   let effectiveToHit: number;
-  if (target.isFlyer && !isSkyfire) {
+  if (isGraviton && target.isStructure) {
+    // Graviton Pulse with a structure-damaging trait hits Structures on 3+, ignoring modifiers
+    effectiveToHit = 3;
+  } else if (target.isFlyer && !isSkyfire) {
     // Non-Skyfire weapons only hit Flyers on natural 6s
     effectiveToHit = 6;
   } else {
@@ -309,7 +312,14 @@ export function evaluateWeapon(
     failSaveProb = 1 - bestSaveProb;
   }
 
-  let expectedWounds = expectedHits * failSaveProb;
+  let expectedWounds: number;
+  if (isGraviton && target.isStructure) {
+    // Graviton Pulse vs Structure: passed save deals D3+1 (avg 3) wounds; failed save deals 0
+    const passSaveProb = 1 - failSaveProb;
+    expectedWounds = expectedHits * passSaveProb * 3;
+  } else {
+    expectedWounds = expectedHits * failSaveProb;
+  }
 
   // Deflagrate: each unsaved wound generates an additional hit roll (no chaining)
   if (hasTrait(weapon, 'deflagrate')) {
