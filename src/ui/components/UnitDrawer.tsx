@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   evaluateDetachment,
@@ -66,13 +66,21 @@ export function UnitDrawer({
   );
   const target = targets.find((t) => t.id === selectedTargetId) ?? targets[0];
 
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   const { totalPoints } = resolveDetachmentLoadout(detachment, loadout);
   const activeEval = evaluateDetachment(detachment, target, range, order, loadout);
@@ -95,10 +103,16 @@ export function UnitDrawer({
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-unit-title"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="drawer-header">
           <div>
-            <h2>{detachment.name}</h2>
+            <h2 id="drawer-unit-title">{detachment.name}</h2>
             <div className="unit-meta">
               {detachment.faction} · {detachment.role} · Scale {detachment.scale} ·{' '}
               {detachment.baseModels} model{detachment.baseModels > 1 ? 's' : ''}
@@ -106,12 +120,12 @@ export function UnitDrawer({
           </div>
           <div className="drawer-actions">
             {isCustomized && (
-              <button className="btn-ghost" onClick={onResetLoadout}>
+              <button type="button" className="btn-ghost" onClick={onResetLoadout}>
                 Reset loadout
               </button>
             )}
-            <button className="btn-ghost" onClick={onClose} aria-label="Close">
-              <X size={15} />
+            <button type="button" className="btn-ghost" onClick={onClose} aria-label="Close">
+              <X size={15} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -263,8 +277,10 @@ export function UnitDrawer({
               const pct = (primaryVal / maxBandVal) * 100;
               const isActive = range === b.range;
               return (
-                <div
+                <button
+                  type="button"
                   className={`range-bar-row ${isActive ? 'active-band' : ''}`}
+                  aria-pressed={isActive}
                   key={b.range}
                   onClick={() => onChangeRange(isActive ? 'optimal' : b.range)}
                 >
@@ -293,7 +309,7 @@ export function UnitDrawer({
                         ? `${b.woundsPer100Pts.toFixed(2)}/100`
                         : '–'}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -306,63 +322,65 @@ export function UnitDrawer({
               {target.shortName})
             </h3>
           </div>
-          <table className="weapon-table">
-            <thead>
-              <tr>
-                <th>Weapon</th>
-                <th>Rng</th>
-                <th>Dice</th>
-                <th>Hit</th>
-                <th>AP</th>
-                <th>Hits</th>
-                <th>Fail sv</th>
-                <th>Exp. W</th>
-              </tr>
-            </thead>
-            <tbody>
-              {activeEval.weaponBreakdown.map((wb, idx) => (
-                <tr key={`${wb.weapon.id}-${idx}`}>
-                  <td>
-                    <div style={{ fontWeight: 500 }}>{wb.weapon.name}</div>
-                    {wb.weapon.traits.length > 0 && (
-                      <div className="trait-list">
-                        {wb.weapon.traits.map((tr) => (
-                          <span className="trait-tag" key={tr}>
-                            {tr}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </td>
-                  <td className="num">
-                    {wb.weapon.range !== null ? `${wb.weapon.range}"` : '–'}
-                  </td>
-                  <td className="num">{wb.weapon.rawDice ?? wb.weapon.dice ?? '–'}</td>
-                  <td className="num">
-                    {wb.weapon.toHit !== null
-                      ? `${wb.weapon.toHit}+`
-                      : wb.weapon.rawToHit ?? '–'}
-                  </td>
-                  <td className="num">{wb.weapon.ap === 0 ? '0' : wb.weapon.ap}</td>
-                  <td className="num">
-                    {wb.expectedHits > 0.001 ? wb.expectedHits.toFixed(2) : '–'}
-                  </td>
-                  <td className="num">
-                    {wb.expectedHits > 0.001
-                      ? `${Math.round(wb.failSaveProb * 100)}%`
-                      : '–'}
-                  </td>
-                  <td className="num">
-                    {wb.expectedWounds > 0.001 ? (
-                      <span className="num-hi">{wb.expectedWounds.toFixed(2)}</span>
-                    ) : (
-                      <span className="status-note">{getZeroReason(wb, order)}</span>
-                    )}
-                  </td>
+          <div className="weapon-table-wrap">
+            <table className="weapon-table">
+              <thead>
+                <tr>
+                  <th>Weapon</th>
+                  <th>Rng</th>
+                  <th>Dice</th>
+                  <th>Hit</th>
+                  <th>AP</th>
+                  <th>Hits</th>
+                  <th>Fail sv</th>
+                  <th>Exp. W</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {activeEval.weaponBreakdown.map((wb, idx) => (
+                  <tr key={`${wb.weapon.id}-${idx}`}>
+                    <td>
+                      <div style={{ fontWeight: 500 }}>{wb.weapon.name}</div>
+                      {wb.weapon.traits.length > 0 && (
+                        <div className="trait-list">
+                          {wb.weapon.traits.map((tr) => (
+                            <span className="trait-tag" key={tr}>
+                              {tr}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                    <td className="num">
+                      {wb.weapon.range !== null ? `${wb.weapon.range}"` : '–'}
+                    </td>
+                    <td className="num">{wb.weapon.rawDice ?? wb.weapon.dice ?? '–'}</td>
+                    <td className="num">
+                      {wb.weapon.toHit !== null
+                        ? `${wb.weapon.toHit}+`
+                        : wb.weapon.rawToHit ?? '–'}
+                    </td>
+                    <td className="num">{wb.weapon.ap === 0 ? '0' : wb.weapon.ap}</td>
+                    <td className="num">
+                      {wb.expectedHits > 0.001 ? wb.expectedHits.toFixed(2) : '–'}
+                    </td>
+                    <td className="num">
+                      {wb.expectedHits > 0.001
+                        ? `${Math.round(wb.failSaveProb * 100)}%`
+                        : '–'}
+                    </td>
+                    <td className="num">
+                      {wb.expectedWounds > 0.001 ? (
+                        <span className="num-hi">{wb.expectedWounds.toFixed(2)}</span>
+                      ) : (
+                        <span className="status-note">{getZeroReason(wb, order)}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

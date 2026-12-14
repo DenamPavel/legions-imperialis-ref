@@ -122,6 +122,45 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.toolbar-mobile-bar {
+  display: none;
+}
+
+.toolbar-collapsible {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.filter-toggle.active {
+  background: var(--surface-active);
+  color: var(--ink);
+  border-color: var(--border-focus);
+}
+
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--control-active-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .toolbar-row {
   display: flex;
   flex-wrap: wrap;
@@ -233,7 +272,8 @@ body {
 
 table.matrix {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
 }
 
@@ -389,6 +429,7 @@ table.matrix tbody tr.selected td:first-child {
   background: var(--surface);
   border-left: 1px solid var(--border-strong);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 22px 26px 44px;
   display: flex;
   flex-direction: column;
@@ -408,6 +449,10 @@ table.matrix tbody tr.selected td:first-child {
   padding-bottom: 14px;
 }
 
+.drawer-header > div:first-child {
+  min-width: 0;
+}
+
 .drawer-header h2 {
   margin: 0 0 3px;
   font-size: 18px;
@@ -419,6 +464,7 @@ table.matrix tbody tr.selected td:first-child {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 /* Datasheet Stat Strip */
@@ -591,6 +637,7 @@ table.matrix tbody tr.selected td:first-child {
 }
 
 .range-bar-row {
+  width: 100%;
   display: grid;
   grid-template-columns: 40px 1fr 72px 84px;
   align-items: center;
@@ -599,6 +646,10 @@ table.matrix tbody tr.selected td:first-child {
   border-radius: 4px;
   cursor: pointer;
   border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
 }
 
 .range-bar-row:hover {
@@ -629,6 +680,11 @@ table.matrix tbody tr.selected td:first-child {
 }
 
 /* Weapon Breakdown Table */
+.weapon-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .weapon-table {
   width: 100%;
   border-collapse: collapse;
@@ -682,4 +738,272 @@ table.matrix tbody tr.selected td:first-child {
   padding: 48px;
   text-align: center;
   color: var(--ink-muted);
+}
+
+/* Tablet & narrow desktop */
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 16px 16px 36px;
+  }
+
+  table.matrix th:first-child,
+  table.matrix td:first-child {
+    min-width: 200px;
+    max-width: 240px;
+  }
+
+  table.matrix .unit-name-row,
+  table.matrix .unit-meta {
+    max-width: 216px;
+  }
+}
+
+/* Mobile & small tablets */
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 14px 12px 28px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .app-header h1 {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .app-header .segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  .app-header .segmented button {
+    flex: 1;
+    padding: 6px 6px;
+    font-size: 11.5px;
+    text-align: center;
+  }
+
+  .toolbar {
+    padding: 10px 0;
+    gap: 10px;
+  }
+
+  .toolbar-mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-mobile-bar .search-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toolbar-mobile-bar .search-input {
+    width: 100%;
+    height: 34px;
+  }
+
+  .toolbar-mobile-bar .filter-toggle {
+    height: 34px;
+    padding: 0 10px;
+    flex-shrink: 0;
+  }
+
+  .toolbar-mobile-bar .count-pill {
+    flex-shrink: 0;
+  }
+
+  .desktop-only-search,
+  .desktop-only-count,
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-collapsible {
+    display: none;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .toolbar.filters-open .toolbar-collapsible {
+    display: flex;
+  }
+
+  .toolbar-row {
+    gap: 8px;
+  }
+
+  .toolbar-row .select-input {
+    flex: 1 1 140px;
+    min-width: 0;
+    height: 34px;
+  }
+
+  .control-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .control-group-loadouts .select-input {
+    width: 100%;
+    flex: none;
+  }
+
+  .segmented-range {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .segmented.mono.segmented-range button {
+    flex: 1 0 auto;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .segmented-order {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .segmented-order button {
+    padding: 6px 8px;
+    text-align: center;
+  }
+
+  .table-wrap {
+    max-height: calc(100vh - 165px);
+    max-height: calc(100dvh - 165px);
+    min-height: 300px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table.matrix th,
+  table.matrix td {
+    padding: 6px 8px;
+  }
+
+  table.matrix th:first-child,
+  table.matrix td:first-child {
+    min-width: 148px;
+    max-width: 165px;
+    border-right: 1px solid var(--border-strong);
+  }
+
+  table.matrix .unit-name-row,
+  table.matrix .unit-meta {
+    max-width: 148px;
+  }
+
+  table.matrix .unit-name {
+    font-size: 12px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.25;
+  }
+
+  table.matrix .unit-meta {
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .num {
+    font-size: 12px;
+  }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 12px 10px 24px;
+  }
+
+  .app-header .segmented button {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+
+  table.matrix th:first-child,
+  table.matrix td:first-child {
+    min-width: 132px;
+    max-width: 148px;
+  }
+
+  table.matrix .unit-name-row,
+  table.matrix .unit-meta {
+    max-width: 132px;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 100vw;
+    border-left: none;
+    padding: 16px 14px 36px;
+    gap: 18px;
+  }
+
+  .drawer-header h2 {
+    font-size: 16px;
+  }
+
+  .drawer-actions .btn-ghost {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-cell {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .stat-cell:nth-last-child(-n + 3) {
+    border-bottom: none;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-stats {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .range-bar-row {
+    grid-template-columns: 32px 1fr 58px 66px;
+    gap: 6px;
+    padding: 6px 4px;
+  }
+
+  .range-bar-row .num {
+    font-size: 11.5px;
+  }
+
+  .weapon-table {
+    min-width: 480px;
+  }
 }
