@@ -382,6 +382,10 @@ table.matrix tbody tr.selected td:first-child {
   gap: 22px;
 }
 
+.drawer-panel > * {
+  flex-shrink: 0;
+}
+
 .drawer-header {
   display: flex;
   justify-content: space-between;
