@@ -168,21 +168,20 @@ export function App() {
             />
           </div>
 
-          <div className="segmented" role="group" aria-label="Faction">
-            {[
-              { label: 'All', value: 'All' },
-              { label: 'Astartes', value: 'Legiones Astartes' },
-              { label: 'Solar Auxilia', value: 'Solar Auxilia' },
-            ].map((f) => (
-              <button
-                key={f.value}
-                className={faction === f.value ? 'active' : ''}
-                onClick={() => setFaction(f.value)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+          <select
+            className="select-input"
+            aria-label="Faction"
+            value={faction}
+            onChange={(e) => setFaction(e.target.value)}
+          >
+            <option value="All">All factions</option>
+            <option value="Legiones Astartes">Legiones Astartes</option>
+            <option value="Solar Auxilia">Solar Auxilia</option>
+            <option value="Mechanicum Taghmata">Mechanicum Taghmata</option>
+            <option value="Dark Mechanicum">Dark Mechanicum</option>
+            <option value="Knight Household">Knight Household</option>
+            <option value="Collegia Titanica">Collegia Titanica</option>
+          </select>
 
           <select
             className="select-input"

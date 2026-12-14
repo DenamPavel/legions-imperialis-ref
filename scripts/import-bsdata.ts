@@ -18,6 +18,10 @@ const WEAPON_PROFILE_TYPE_ID = 'ac1f-57b2-e1a8-3b2a';
 const CATALOGUES = [
   { file: 'Legiones Astartes.cat', faction: 'Legiones Astartes' },
   { file: 'Solar Auxilia.cat', faction: 'Solar Auxilia' },
+  { file: 'Mechanicum Taghmata.cat', faction: 'Mechanicum Taghmata', libs: ['Mechanicum - Library.cat'] },
+  { file: 'Dark Mechanicum.cat', faction: 'Dark Mechanicum', libs: ['Mechanicum - Library.cat'] },
+  { file: 'Knight Household.cat', faction: 'Knight Household', libs: ['Knights - Library.cat'] },
+  { file: 'Collegia Titanica.cat', faction: 'Collegia Titanica', libs: ['Titans- Library.cat'] },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -240,15 +244,14 @@ function expandDualProfileOptions(options: WeaponOption[]): WeaponOption[] {
   return expanded;
 }
 
-function extractCatalogue(catPath: string, faction: string): Detachment[] {
-  const xml = fs.readFileSync(catPath, 'utf-8');
+function extractCatalogue(catPath: string, faction: string, libPaths: string[] = []): Detachment[] {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: '@_',
     textNodeName: '#text',
     trimValues: true,
   });
-  const doc = parser.parse(xml);
+  const doc = parser.parse(fs.readFileSync(catPath, 'utf-8'));
   const catalogue = doc.catalogue;
 
   const sharedEntries = new Map<string, XmlNode>();
@@ -274,16 +277,26 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
     }
   }
 
-  for (const p of asArray(catalogue?.sharedProfiles?.profile)) {
-    if (p['@_id']) sharedProfiles.set(p['@_id'], p);
+  function indexCatalogue(cat: XmlNode) {
+    for (const p of asArray(cat?.sharedProfiles?.profile)) {
+      if (p['@_id']) sharedProfiles.set(p['@_id'], p);
+    }
+    for (const se of asArray(cat?.sharedSelectionEntries?.selectionEntry)) {
+      indexNode(se);
+    }
+    for (const sg of asArray(cat?.sharedSelectionEntryGroups?.selectionEntryGroup)) {
+      if (sg['@_id']) sharedGroups.set(sg['@_id'], sg);
+      indexNode(sg);
+    }
   }
-  for (const se of asArray(catalogue?.sharedSelectionEntries?.selectionEntry)) {
-    indexNode(se);
+
+  for (const libPath of libPaths) {
+    if (fs.existsSync(libPath)) {
+      const libDoc = parser.parse(fs.readFileSync(libPath, 'utf-8'));
+      indexCatalogue(libDoc.catalogue);
+    }
   }
-  for (const sg of asArray(catalogue?.sharedSelectionEntryGroups?.selectionEntryGroup)) {
-    if (sg['@_id']) sharedGroups.set(sg['@_id'], sg);
-    indexNode(sg);
-  }
+  indexCatalogue(catalogue);
 
   function findDetachmentProfile(node: XmlNode | undefined): DetachmentStats | null {
     if (!node) return null;
@@ -753,9 +766,30 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
   const detachments: Detachment[] = [];
   const seenNames = new Set<string>();
 
-  for (const se of asArray(catalogue?.sharedSelectionEntries?.selectionEntry)) {
+  const candidateUnits: XmlNode[] = [
+    ...asArray(catalogue?.sharedSelectionEntries?.selectionEntry),
+  ];
+  for (const el of asArray(catalogue?.entryLinks?.entryLink)) {
+    if (el['@_hidden'] === 'true') continue;
+    const target = sharedEntries.get(el['@_targetId']);
+    if (target && target['@_type'] === 'unit') {
+      candidateUnits.push(target);
+    }
+  }
+  if (candidateUnits.filter((c) => c['@_type'] === 'unit').length === 0 && libPaths.length > 0) {
+    for (const entry of sharedEntries.values()) {
+      if (
+        entry['@_type'] === 'unit' ||
+        (entry['@_type'] === 'model' && getPointsCost(entry) > 0 && findDetachmentProfile(entry))
+      ) {
+        candidateUnits.push(entry);
+      }
+    }
+  }
+
+  for (const se of candidateUnits) {
     if (se['@_hidden'] === 'true') continue;
-    if (se['@_type'] !== 'unit') continue;
+    if (se['@_type'] !== 'unit' && !(se['@_type'] === 'model' && getPointsCost(se) > 0)) continue;
 
     const name = String(se['@_name'] ?? '').trim();
     if (!name || seenNames.has(name)) continue;
@@ -911,7 +945,8 @@ function main() {
       console.warn(`Missing catalogue: ${fullPath}`);
       continue;
     }
-    const parsed = extractCatalogue(fullPath, cat.faction);
+    const libPaths = (cat.libs ?? []).map((l) => path.join(bsdataDir, l));
+    const parsed = extractCatalogue(fullPath, cat.faction, libPaths);
     console.log(`${cat.faction}: imported ${parsed.length} detachments`);
     allDetachments.push(...parsed);
   }
