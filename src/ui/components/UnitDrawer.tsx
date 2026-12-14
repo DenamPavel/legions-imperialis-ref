@@ -178,11 +178,11 @@ export function UnitDrawer({
                           {delta > 0 ? `+${delta} pts` : '+0'}
                         </span>
                       </div>
-                      {opt.weapons[0] && (
-                        <span className="option-stats">
-                          {summarizeWeapon(opt.weapons[0])}
+                      {opt.weapons.map((w, i) => (
+                        <span className="option-stats" key={`${w.id}-${i}`}>
+                          {summarizeWeapon(w)}
                         </span>
-                      )}
+                      ))}
                     </button>
                   </div>
                 );
@@ -219,11 +219,11 @@ export function UnitDrawer({
                               {delta > 0 ? `+${delta} pts` : '+0'}
                             </span>
                           </div>
-                          {opt.weapons[0] && (
-                            <span className="option-stats">
-                              {summarizeWeapon(opt.weapons[0])}
+                          {opt.weapons.map((w, i) => (
+                            <span className="option-stats" key={`${w.id}-${i}`}>
+                              {summarizeWeapon(w)}
                             </span>
-                          )}
+                          ))}
                         </button>
                       );
                     })}
@@ -273,15 +273,25 @@ export function UnitDrawer({
                     <div className="bar-fill" style={{ width: `${pct}%` }} />
                   </div>
                   <span className="num" style={{ textAlign: 'right' }}>
-                    {b.expectedWounds > 0.001 ? `${b.expectedWounds.toFixed(2)} W` : '–'}
+                    {metric === 'pts_per_pt'
+                      ? b.pointsKilledPerPoint > 0.001
+                        ? `${b.pointsKilledPerPoint.toFixed(2)}×`
+                        : '–'
+                      : b.expectedWounds > 0.001
+                        ? `${b.expectedWounds.toFixed(2)} W`
+                        : '–'}
                   </span>
                   <span
                     className="num"
                     style={{ textAlign: 'right', color: 'var(--ink-muted)' }}
                   >
-                    {b.woundsPer100Pts > 0.001
-                      ? `${b.woundsPer100Pts.toFixed(2)}/100`
-                      : '–'}
+                    {metric === 'pts_per_pt'
+                      ? b.expectedWounds > 0.001
+                        ? `${b.expectedWounds.toFixed(2)} W`
+                        : '–'
+                      : b.woundsPer100Pts > 0.001
+                        ? `${b.woundsPer100Pts.toFixed(2)}/100`
+                        : '–'}
                   </span>
                 </div>
               );

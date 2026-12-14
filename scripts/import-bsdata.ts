@@ -28,13 +28,23 @@ function asArray<T>(val: T | T[] | undefined | null): T[] {
   return Array.isArray(val) ? val : [val];
 }
 
-function parseRange(raw: string | undefined): number | null {
-  if (!raw) return null;
+function parseRangeBounds(raw: string | undefined): {
+  minRange: number | null;
+  range: number | null;
+} {
+  if (!raw) return { minRange: null, range: null };
   const trimmed = raw.trim();
-  if (trimmed === '-' || trimmed === '–' || trimmed === '') return null;
+  if (trimmed === '-' || trimmed === '–' || trimmed === '' || trimmed.toUpperCase() === 'T') {
+    return { minRange: null, range: null };
+  }
+  // Handle "6\"-30\"" or "8\"-90\""
+  const bandMatch = trimmed.match(/^(\d+(?:\.\d+)?)\s*"?\s*[-–]\s*(\d+(?:\.\d+)?)/);
+  if (bandMatch) {
+    return { minRange: Number(bandMatch[1]), range: Number(bandMatch[2]) };
+  }
   const matches = trimmed.match(/\d+(?:\.\d+)?/g);
-  if (!matches || matches.length === 0) return null;
-  return Math.max(...matches.map(Number));
+  if (!matches || matches.length === 0) return { minRange: null, range: null };
+  return { minRange: null, range: Math.max(...matches.map(Number)) };
 }
 
 function parseDice(raw: string | undefined): number | null {
@@ -64,7 +74,6 @@ function parseAp(raw: string | undefined): number {
   const match = trimmed.match(/-?\d+/);
   if (!match) return 0;
   const val = Number(match[0]);
-  // Normalize accidental positive AP values in BSData (e.g. Stormhammer "2" -> -2)
   return val > 0 ? -val : val;
 }
 
@@ -77,6 +86,7 @@ function parseTraits(raw: string | undefined): string[] {
     .map((t) => {
       const clean = t.trim();
       if (clean.toLowerCase() === 'ignore cover') return 'Ignores Cover';
+      if (clean.toLowerCase() === 'anti-tank') return 'Anti-tank';
       return clean;
     })
     .filter(Boolean);
@@ -116,10 +126,13 @@ function parseWeaponProfile(profileNode: XmlNode): WeaponProfile | null {
     chars[name] = text;
   }
 
+  const { minRange, range } = parseRangeBounds(chars['Range']);
+
   return {
     id: String(profileNode['@_id'] ?? profileNode['@_name']),
     name: String(profileNode['@_name'] ?? 'Unknown Weapon'),
-    range: parseRange(chars['Range']),
+    ...(minRange !== null ? { minRange } : {}),
+    range,
     dice: parseDice(chars['Dice']),
     toHit: parseToHit(chars['To Hit']),
     ap: parseAp(chars['AP']),
@@ -159,6 +172,72 @@ function inferScaleAndType(catNames: string[]): { scale: Scale; unitType: UnitTy
     if (lower.includes('infantry')) return { scale: 1, unitType: 'infantry' };
   }
   return { scale: 1, unitType: 'infantry' };
+}
+
+function isUsableWeapon(w: WeaponProfile): boolean {
+  if (w.range !== null && w.dice !== null) return true;
+  const traitsLower = w.traits.map((t) => t.toLowerCase());
+  if (traitsLower.some((t) => t.startsWith('firestorm') || t.startsWith('bombing run'))) {
+    return true;
+  }
+  if (traitsLower.some((t) => t.startsWith('graviton pulse')) && w.range !== null && w.dice !== null) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Group weapons that share a "Base - Mode" prefix (e.g. "Missile launchers - frag" / "krak")
+ * so mutually exclusive firing modes never fire simultaneously.
+ */
+function groupDualProfiles(weapons: WeaponProfile[]): {
+  standalone: WeaponProfile[];
+  modeGroups: Array<{ baseName: string; modes: WeaponProfile[] }>;
+} {
+  const byPrefix = new Map<string, WeaponProfile[]>();
+  for (const w of weapons) {
+    const idx = w.name.indexOf(' - ');
+    if (idx > 0) {
+      const prefix = w.name.slice(0, idx).trim();
+      const arr = byPrefix.get(prefix) ?? [];
+      arr.push(w);
+      byPrefix.set(prefix, arr);
+    }
+  }
+
+  const groupedIds = new Set<string>();
+  const modeGroups: Array<{ baseName: string; modes: WeaponProfile[] }> = [];
+  for (const [baseName, modes] of byPrefix.entries()) {
+    if (modes.length > 1) {
+      modeGroups.push({ baseName, modes });
+      for (const m of modes) groupedIds.add(m.id);
+    }
+  }
+
+  const standalone = weapons.filter((w) => !groupedIds.has(w.id));
+  return { standalone, modeGroups };
+}
+
+function expandDualProfileOptions(options: WeaponOption[]): WeaponOption[] {
+  const expanded: WeaponOption[] = [];
+  for (const opt of options) {
+    const { standalone, modeGroups } = groupDualProfiles(opt.weapons);
+    if (modeGroups.length === 1) {
+      const mg = modeGroups[0];
+      for (const mode of mg.modes) {
+        const modeLabel = mode.name.slice(mg.baseName.length + 3).trim();
+        expanded.push({
+          id: `${opt.id}::${mode.id}`,
+          name: `${opt.name} (${modeLabel})`,
+          pointsPerModel: opt.pointsPerModel,
+          weapons: [...standalone, mode],
+        });
+      }
+    } else {
+      expanded.push(opt);
+    }
+  }
+  return expanded;
 }
 
 function extractCatalogue(catPath: string, faction: string): Detachment[] {
@@ -269,15 +348,69 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
     const fixedWeapons = collectWeaponsFromNode(modelNode);
     const weaponSlots: WeaponSlot[] = [];
 
+    const addFixed = (weapons: WeaponProfile[]) => {
+      for (const w of weapons) {
+        if (!fixedWeapons.some((fw) => fw.name === w.name)) {
+          fixedWeapons.push(w);
+        }
+      }
+    };
+
+    const addOptionalToggle = (id: string, name: string, cost: number, weapons: WeaponProfile[]) => {
+      // Skip non-ranged +0 pts melee-only formation bonuses like "Crushing treads"
+      if (cost === 0 && !weapons.some(isUsableWeapon)) return;
+      weaponSlots.push({
+        id: `opt-${id}`,
+        name,
+        min: 0,
+        max: 1,
+        defaultOptionId: null,
+        options: [{ id, name, pointsPerModel: cost, weapons }],
+      });
+    };
+
     const processGroup = (groupNode: XmlNode) => {
       const groupName = String(groupNode['@_name'] ?? 'Weapons');
       if (groupName.toLowerCase() === 'models') return;
+
+      const nestedGroups = asArray(groupNode?.selectionEntryGroups?.selectionEntryGroup);
+      const nestedGroupLinks = asArray(groupNode?.entryLinks?.entryLink)
+        .filter((el) => el['@_type'] === 'selectionEntryGroup')
+        .map((el) => sharedGroups.get(el['@_targetId']))
+        .filter((ng): ng is XmlNode => Boolean(ng));
+
+      // Wrapper group (e.g. Commander "Weapons" containing Turret/Sponsons/Hull + mandatory/optional direct links)
+      if (nestedGroups.length > 0 || nestedGroupLinks.length > 0) {
+        for (const ng of nestedGroups) processGroup(ng);
+        for (const ng of nestedGroupLinks) processGroup(ng);
+
+        for (const el of asArray(groupNode?.entryLinks?.entryLink)) {
+          if (el['@_type'] !== 'selectionEntry') continue;
+          const target = sharedEntries.get(el['@_targetId']);
+          if (!target) continue;
+          const weapons = collectWeaponsFromNode(target);
+          if (weapons.length === 0) continue;
+          const min = getConstraint(el, 'min') ?? getConstraint(target, 'min') ?? 0;
+          const cost = getPointsCost(el) || getPointsCost(target);
+          if (min >= 1 && cost === 0) {
+            addFixed(weapons);
+          } else {
+            addOptionalToggle(
+              String(el['@_id'] ?? target['@_id']),
+              String(el['@_name'] ?? target['@_name']),
+              cost,
+              weapons,
+            );
+          }
+        }
+        return;
+      }
 
       const min = getConstraint(groupNode, 'min') ?? 0;
       const max = getConstraint(groupNode, 'max') ?? 1;
       const defaultId = groupNode['@_defaultSelectionEntryId'] ?? null;
 
-      const options: WeaponOption[] = [];
+      let options: WeaponOption[] = [];
 
       for (const se of asArray(groupNode?.selectionEntries?.selectionEntry)) {
         const weapons = collectWeaponsFromNode(se);
@@ -292,6 +425,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       }
 
       for (const el of asArray(groupNode?.entryLinks?.entryLink)) {
+        if (el['@_type'] !== 'selectionEntry') continue;
         const target = sharedEntries.get(el['@_targetId']);
         if (!target) continue;
         const weapons = collectWeaponsFromNode(target);
@@ -307,23 +441,47 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         }
       }
 
+      options = expandDualProfileOptions(options);
+
       if (options.length > 0) {
         const matchedDefault =
-          options.find((o) => o.id === defaultId)?.id ?? (min >= 1 ? options[0].id : null);
-        weaponSlots.push({
-          id: String(groupNode['@_id'] ?? groupName),
-          name: groupName,
-          min,
-          max,
-          defaultOptionId: matchedDefault,
-          options,
-        });
+          options.find((o) => o.id === defaultId || o.id.startsWith(`${defaultId}::`))?.id ??
+          (min >= 1 ? options[0].id : null);
+
+        // If min >= 2 (e.g. Aircraft Wing Weapons min=2, max=2), emit separate hardpoint slots
+        const slotCount = min >= 2 && max >= 2 ? min : 1;
+        for (let i = 0; i < slotCount; i++) {
+          weaponSlots.push({
+            id: slotCount > 1 ? `${String(groupNode['@_id'] ?? groupName)}-${i + 1}` : String(groupNode['@_id'] ?? groupName),
+            name: slotCount > 1 ? `${groupName} #${i + 1}` : groupName,
+            min: slotCount > 1 ? 1 : min,
+            max: slotCount > 1 ? 1 : max,
+            defaultOptionId: matchedDefault,
+            options,
+          });
+        }
       }
     };
 
     for (const sg of asArray(modelNode?.selectionEntryGroups?.selectionEntryGroup)) {
       processGroup(sg);
     }
+
+    // Optional direct child upgrade selectionEntries (e.g. Kratos pintle heavy bolter, Rhino hunter-killer)
+    for (const se of asArray(modelNode?.selectionEntries?.selectionEntry)) {
+      if (se['@_type'] !== 'upgrade' || se['@_hidden'] === 'true') continue;
+      const min = getConstraint(se, 'min') ?? 0;
+      if (min >= 1) continue; // Already collected into fixedWeapons
+      const weapons = collectWeaponsFromNode(se);
+      if (weapons.length === 0) continue;
+      addOptionalToggle(
+        String(se['@_id']),
+        String(se['@_name']),
+        getPointsCost(se),
+        weapons,
+      );
+    }
+
     for (const el of asArray(modelNode?.entryLinks?.entryLink)) {
       if (el['@_type'] === 'selectionEntryGroup') {
         const targetGroup = sharedGroups.get(el['@_targetId']);
@@ -339,28 +497,14 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         const cost = getPointsCost(el) || getPointsCost(target);
 
         if (min >= 1 && max === 1 && cost === 0) {
-          for (const w of weapons) {
-            if (!fixedWeapons.some((fw) => fw.name === w.name)) {
-              fixedWeapons.push(w);
-            }
-          }
+          addFixed(weapons);
         } else {
-          const optId = String(el['@_id'] ?? target['@_id']);
-          weaponSlots.push({
-            id: `opt-${optId}`,
-            name: String(el['@_name'] ?? target['@_name']),
-            min: 0,
-            max: 1,
-            defaultOptionId: null,
-            options: [
-              {
-                id: optId,
-                name: String(el['@_name'] ?? target['@_name']),
-                pointsPerModel: cost,
-                weapons,
-              },
-            ],
-          });
+          addOptionalToggle(
+            String(el['@_id'] ?? target['@_id']),
+            String(el['@_name'] ?? target['@_name']),
+            cost,
+            weapons,
+          );
         }
       }
     }
@@ -373,7 +517,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
    */
   function resolveUnitCore(unitNode: XmlNode): {
     primaryModel: XmlNode;
-    siblingModels: XmlNode[];
+    siblingModels: Array<{ model: XmlNode; linkCost?: number; linkId?: string }>;
     siblingGroupName?: string;
     baseModels: number;
     basePoints: number;
@@ -393,7 +537,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       return { primaryModel: m, siblingModels: [], baseModels: count, basePoints: pts, stats };
     }
 
-    // Case 1b: Direct child upgrade bundle (e.g. "2 Support Legionaries" min=2 -> entryLink "Support Legionaries" min=2)
+    // Case 1b: Direct child upgrade bundle (e.g. "2 Support Legionaries" min=2 -> entryLink or nested model)
     const childUpgrades = asArray(unitNode?.selectionEntries?.selectionEntry).filter(
       (c) => c['@_type'] === 'upgrade' && c['@_hidden'] !== 'true',
     );
@@ -401,6 +545,24 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       const bundleMin = getConstraint(bundle, 'min') ?? 0;
       if (bundleMin < 1) continue;
       const bundleCost = getPointsCost(bundle);
+
+      const nestedModel = asArray(bundle?.selectionEntries?.selectionEntry).find(
+        (c) => c['@_type'] === 'model',
+      );
+      if (nestedModel) {
+        const stats = findDetachmentProfile(nestedModel) ?? findDetachmentProfile(unitNode);
+        if (stats) {
+          const perBundle = Math.max(1, getConstraint(nestedModel, 'min') ?? 1);
+          return {
+            primaryModel: nestedModel,
+            siblingModels: [],
+            baseModels: bundleMin * perBundle,
+            basePoints: unitCost + bundleMin * bundleCost,
+            stats,
+          };
+        }
+      }
+
       for (const el of asArray(bundle?.entryLinks?.entryLink)) {
         const target = sharedEntries.get(el['@_targetId']);
         if (!target) continue;
@@ -432,8 +594,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       }
     }
 
-    // Case 3: selectionEntryGroup (e.g., "Models" group with bundled infantry upgrades or model variants)
-    // Skip Dedicated Transport / Drop Pod groups so infantry units don't inherit transport stats
+    // Case 3: selectionEntryGroup (skip Dedicated Transport / Drop Pod groups)
     const isTransportGroup = (g: XmlNode) => {
       const n = String(g?.['@_name'] ?? '').toLowerCase();
       return n.includes('transport') || n.includes('drop pod');
@@ -445,12 +606,12 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         .map((el) => sharedGroups.get(el['@_targetId']))
         .filter(Boolean),
     ].filter((g) => !isTransportGroup(g));
-    // Also include 1-level nested selectionEntryGroups (e.g. Models -> Contemptor Dreadnoughts)
+
     const groups: XmlNode[] = [];
     for (const g of rawGroups) {
       groups.push(g);
       for (const nested of asArray(g?.selectionEntryGroups?.selectionEntryGroup)) {
-        groups.push(nested);
+        if (!isTransportGroup(nested)) groups.push(nested);
       }
     }
 
@@ -463,19 +624,43 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       );
       const defaultId = g['@_defaultSelectionEntryId'];
 
-      // Check if this group is a list of sibling model variants (e.g. Deredeo w/ Hellfire vs w/ Anvilus)
-      const directModelVariants = entries.filter((e) => e['@_type'] === 'model');
-      if (directModelVariants.length > 1) {
-        const primary =
-          directModelVariants.find((e) => e['@_id'] === defaultId) ?? directModelVariants[0];
-        const stats = findDetachmentProfile(primary) ?? findDetachmentProfile(unitNode);
+      // Sibling model variants: either direct child models OR entryLinks to shared models
+      const directModelVariants = entries
+        .filter((e) => e['@_type'] === 'model')
+        .map((m) => ({ model: m, linkCost: getPointsCost(m), linkId: String(m['@_id']) }));
+
+      const linkedModelVariants = links
+        .filter((l) => l['@_type'] === 'selectionEntry')
+        .map((l) => ({
+          link: l,
+          target: sharedEntries.get(l['@_targetId']),
+        }))
+        .filter((x) => x.target && x.target['@_type'] === 'model')
+        .map((x) => ({
+          model: x.target!,
+          linkCost: getPointsCost(x.link) || getPointsCost(x.target),
+          linkId: String(x.link['@_id']),
+        }));
+
+      const allVariants =
+        directModelVariants.length > 1
+          ? directModelVariants
+          : linkedModelVariants.length > 1
+            ? linkedModelVariants
+            : [];
+
+      if (allVariants.length > 1) {
+        const primaryObj =
+          allVariants.find((v) => v.linkId === defaultId || v.model['@_id'] === defaultId) ??
+          allVariants[0];
+        const stats = findDetachmentProfile(primaryObj.model) ?? findDetachmentProfile(unitNode);
         if (stats) {
           const groupMin = getConstraint(g, 'min') ?? 1;
           const baseModels = Math.max(1, groupMin);
-          const basePoints = unitCost + baseModels * getPointsCost(primary);
+          const basePoints = unitCost + baseModels * (primaryObj.linkCost ?? 0);
           return {
-            primaryModel: primary,
-            siblingModels: directModelVariants,
+            primaryModel: primaryObj.model,
+            siblingModels: allVariants,
             siblingGroupName: String(g['@_name'] ?? 'Model loadout'),
             baseModels,
             basePoints,
@@ -484,7 +669,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         }
       }
 
-      // Find default or first entry in the group
+      // Standard bundle resolution
       let bundle: XmlNode | undefined =
         entries.find((e) => e['@_id'] === defaultId) ??
         entries.find((e) => (getConstraint(e, 'min') ?? 0) >= 1) ??
@@ -505,7 +690,6 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       const bundleCount = Math.max(1, groupMin, bundleMin);
       const bundleCost = getPointsCost(bundleLink) || getPointsCost(bundle);
 
-      // Inside the bundle, look for a model child or entryLink to a model
       const nestedModel = asArray(bundle?.selectionEntries?.selectionEntry).find(
         (c) => c['@_type'] === 'model',
       );
@@ -539,7 +723,6 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         }
       }
 
-      // Bundle itself might be the model
       const bundleStats = findDetachmentProfile(bundle);
       if (bundleStats) {
         return {
@@ -596,12 +779,11 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
 
     let { fixedWeapons, weaponSlots } = extractWeaponSlots(primaryModel);
 
-    // If the unit has sibling model variants (e.g. Deredeo w/ Hellfire vs w/ Anvilus),
-    // split shared weapons into fixedWeapons and variant-specific weapons into a WeaponSlot.
+    // Handle sibling model variants (Deredeo, Contemptor, Leviathan, Land Speeder, Dracosan, Javelin, Tarantula)
     if (siblingModels.length > 1) {
-      const variantWeaponLists = siblingModels.map((m) => ({
-        model: m,
-        weapons: extractWeaponSlots(m).fixedWeapons,
+      const variantWeaponLists = siblingModels.map((v) => ({
+        ...v,
+        weapons: extractWeaponSlots(v.model).fixedWeapons,
       }));
       const commonNames = new Set(
         variantWeaponLists[0].weapons
@@ -610,38 +792,51 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
             variantWeaponLists.every((v) => v.weapons.some((w) => w.name === wName)),
           ),
       );
-      const baseModelCost = getPointsCost(primaryModel);
-      const variantOptions: WeaponOption[] = variantWeaponLists
+      const primaryEntry =
+        variantWeaponLists.find((v) => v.model['@_id'] === primaryModel['@_id']) ??
+        variantWeaponLists[0];
+      const baseModelCost = primaryEntry.linkCost ?? getPointsCost(primaryModel);
+
+      let variantOptions: WeaponOption[] = variantWeaponLists
         .map((v) => {
           const uniqueWeapons = v.weapons.filter((w) => !commonNames.has(w.name));
           const rawName = String(v.model['@_name'] ?? '');
           const shortName = rawName.includes('w/')
             ? rawName.split('w/')[1].trim()
-            : uniqueWeapons.map((w) => w.name).join(' + ') || rawName;
+            : rawName || uniqueWeapons.map((w) => w.name).join(' + ');
           return {
             id: String(v.model['@_id']),
             name: shortName,
-            pointsPerModel: Math.max(0, getPointsCost(v.model) - baseModelCost),
+            pointsPerModel: Math.max(0, (v.linkCost ?? getPointsCost(v.model)) - baseModelCost),
             weapons: uniqueWeapons,
           };
         })
         .filter((o) => o.weapons.length > 0);
 
+      variantOptions = expandDualProfileOptions(variantOptions);
+
       if (variantOptions.length > 1) {
         fixedWeapons = variantWeaponLists[0].weapons.filter((w) => commonNames.has(w.name));
+        const defaultOpt =
+          variantOptions.find(
+            (o) =>
+              o.id === String(primaryModel['@_id']) ||
+              o.id.startsWith(`${String(primaryModel['@_id'])}::`),
+          ) ?? variantOptions[0];
         weaponSlots = [
           {
             id: `variants-${String(se['@_id'])}`,
             name: siblingGroupName ?? 'Weapon loadout',
             min: 1,
             max: 1,
-            defaultOptionId: variantOptions[0].id,
+            defaultOptionId: defaultOpt.id,
             options: variantOptions,
           },
           ...weaponSlots,
         ];
       }
     }
+
     if (primaryModel !== se) {
       for (const w of collectWeaponsFromNode(se)) {
         if (!fixedWeapons.some((fw) => fw.name === w.name)) {
@@ -650,11 +845,31 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       }
     }
 
+    // Split any dual-profile weapons in fixedWeapons into a firing-mode WeaponSlot
+    const { standalone, modeGroups } = groupDualProfiles(fixedWeapons);
+    if (modeGroups.length > 0) {
+      fixedWeapons = standalone;
+      for (const mg of modeGroups) {
+        const modeOptions: WeaponOption[] = mg.modes.map((m) => ({
+          id: m.id,
+          name: m.name.slice(mg.baseName.length + 3).trim(),
+          pointsPerModel: 0,
+          weapons: [m],
+        }));
+        weaponSlots.unshift({
+          id: `mode-${mg.baseName.toLowerCase().replace(/\s+/g, '-')}`,
+          name: `${mg.baseName} mode`,
+          min: 1,
+          max: 1,
+          defaultOptionId: modeOptions[0].id,
+          options: modeOptions,
+        });
+      }
+    }
+
     const hasAnyRangedWeapon =
-      fixedWeapons.some((w) => w.range !== null && w.dice !== null) ||
-      weaponSlots.some((s) =>
-        s.options.some((o) => o.weapons.some((w) => w.range !== null && w.dice !== null)),
-      );
+      fixedWeapons.some(isUsableWeapon) ||
+      weaponSlots.some((s) => s.options.some((o) => o.weapons.some(isUsableWeapon)));
     if (!hasAnyRangedWeapon) continue;
 
     seenNames.add(name);

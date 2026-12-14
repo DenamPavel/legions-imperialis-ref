@@ -260,44 +260,12 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "opt-2416-d84a-4e13-4fcd",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "2416-d84a-4e13-4fcd",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
               }
             ]
           }
@@ -474,44 +442,12 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "opt-54a0-c090-a161-31b2",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "54a0-c090-a161-31b2",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
               }
             ]
           }
@@ -663,6 +599,43 @@
         ]
       }
     ]
+  },
+  {
+    "id": "b53b-f82-ce17-e8f6",
+    "name": "Legion Deathstorm Drop Pod Battery",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 2,
+    "unitType": "vehicle",
+    "basePoints": 40,
+    "baseModels": 2,
+    "stats": {
+      "move": "-",
+      "save": "4+",
+      "caf": "-8",
+      "morale": "-",
+      "wounds": 1
+    },
+    "fixedWeapons": [
+      {
+        "id": "c75e-4ace-adc0-59a2",
+        "name": "Deathstorm missile launcher",
+        "range": 10,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Light AT",
+          "Limited (1)",
+          "Saturation Fire"
+        ],
+        "rawRange": "10\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": []
   },
   {
     "id": "679a-2a4d-7ca0-175e",
@@ -968,44 +941,12 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "opt-1625-3625-d61e-2fed",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "1625-3625-d61e-2fed",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
               }
             ]
           }
@@ -1030,37 +971,6 @@
       "wounds": 3
     },
     "fixedWeapons": [
-      {
-        "id": "a42a-5a64-b152-178c",
-        "name": "Fellblade accelerator cannon - profile 1",
-        "range": 30,
-        "dice": 3,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "30\"",
-        "rawDice": "3",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "f8f4-a524-7674-037f",
-        "name": "Fellblade accelerator cannon - profile 2",
-        "range": 25,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -3,
-        "traits": [
-          "Anti-tank",
-          "Armourbane"
-        ],
-        "rawRange": "25\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-3"
-      },
       {
         "id": "c5aa-7927-673a-ce3b",
         "name": "Hull Mounted heavy bolters",
@@ -1097,6 +1007,60 @@
       }
     ],
     "weaponSlots": [
+      {
+        "id": "mode-fellblade-accelerator-cannon",
+        "name": "Fellblade accelerator cannon mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "a42a-5a64-b152-178c",
+        "options": [
+          {
+            "id": "a42a-5a64-b152-178c",
+            "name": "profile 1",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a42a-5a64-b152-178c",
+                "name": "Fellblade accelerator cannon - profile 1",
+                "range": 30,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Light AT"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "f8f4-a524-7674-037f",
+            "name": "profile 2",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f8f4-a524-7674-037f",
+                "name": "Fellblade accelerator cannon - profile 2",
+                "range": 25,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Anti-tank",
+                  "Armourbane"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "8ed8-f774-6630-0835",
         "name": "Sponson Quad Mounts",
@@ -1221,44 +1185,12 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "opt-192b-7d74-0aa7-861d",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "192b-7d74-0aa7-861d",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
               }
             ]
           }
@@ -1533,38 +1465,6 @@
             ]
           }
         ]
-      },
-      {
-        "id": "opt-37c8-7fb9-3c0a-b3f9",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "37c8-7fb9-3c0a-b3f9",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
-              }
-            ]
-          }
-        ]
       }
     ]
   },
@@ -1609,7 +1509,7 @@
         "name": "Javelins",
         "min": 1,
         "max": 1,
-        "defaultOptionId": "fe53-2635-efc5-fc1c",
+        "defaultOptionId": "3e5b-4213-da5e-2f67",
         "options": [
           {
             "id": "fe53-2635-efc5-fc1c",
@@ -1678,11 +1578,239 @@
       "morale": "2+",
       "wounds": 2
     },
-    "fixedWeapons": [],
+    "fixedWeapons": [
+      {
+        "id": "6779-6871-593f-9ac2",
+        "name": "Co-axial autocannon",
+        "range": 16,
+        "dice": 2,
+        "toHit": 5,
+        "ap": -1,
+        "traits": [
+          "Co-axial",
+          "Light AT"
+        ],
+        "rawRange": "16\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "-1"
+      }
+    ],
     "weaponSlots": [
       {
-        "id": "9d0f-610e-da66-c14d",
-        "name": "Weapons",
+        "id": "ff2b-7c67-9d56-a4b9",
+        "name": "Hull weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "4d1e-7725-9179-a5bc",
+        "options": [
+          {
+            "id": "4d1e-7725-9179-a5bc",
+            "name": "Hull Mounted heavy bolters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c5aa-7927-673a-ce3b",
+                "name": "Hull Mounted heavy bolters",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "aecd-9407-5b3b-b37e",
+            "name": "Kratos lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1b71-1f4c-9013-8b00",
+                "name": "Kratos lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "1299-8b09-65e8-bd7d",
+            "name": "Kratos autocannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "19f9-3f6d-39c3-3b62",
+                "name": "Kratos autocannon",
+                "range": 16,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f698-27c9-9d92-c5c7",
+        "name": "Turret weapon",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "ba0c-cbb3-55cc-4090",
+        "options": [
+          {
+            "id": "ba0c-cbb3-55cc-4090",
+            "name": "Melta blastgun",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f3d5-ad8a-60c8-caad",
+                "name": "Melta blastgun",
+                "range": 8,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Armourbane",
+                  "Bunker Buster"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-4"
+              }
+            ]
+          },
+          {
+            "id": "4f17-87c7-78c1-f96a::f205-2a59-31ad-5d39",
+            "name": "Kratos battlecannon (high explosive)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f205-2a59-31ad-5d39",
+                "name": "Kratos battlecannon - high explosive",
+                "range": 20,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [],
+                "rawRange": "20\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "4f17-87c7-78c1-f96a::333b-605e-9f26-a762",
+            "name": "Kratos battlecannon (armour piercing)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "333b-605e-9f26-a762",
+                "name": "Kratos battlecannon - armour piercing",
+                "range": 10,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -4,
+                "traits": [
+                  "Anti-tank",
+                  "Armourbane"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ce17-7895-2d31-f8ff",
+        "name": "Sponson weapons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "6c77-a3c6-0d2d-17d3",
+        "options": [
+          {
+            "id": "6c77-a3c6-0d2d-17d3",
+            "name": "Sponson Mounted heavy bolters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e7bd-121f-53ab-d2aa",
+                "name": "Sponson Mounted heavy bolters",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "9651-03b1-8a24-67f7",
+            "name": "Sponson Mounted lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6356-89a7-058c-e446",
+                "name": "Sponson Mounted lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-1dbe-1942-d3bb-4017",
+        "name": "Pintle Mounted heavy bolter",
         "min": 0,
         "max": 1,
         "defaultOptionId": null,
@@ -1707,29 +1835,6 @@
                 "rawDice": "2",
                 "rawToHit": "5+",
                 "rawAp": "0"
-              }
-            ]
-          },
-          {
-            "id": "8b80-9da0-53df-fb6f",
-            "name": "Co-axial autocannon",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "6779-6871-593f-9ac2",
-                "name": "Co-axial autocannon",
-                "range": 16,
-                "dice": 2,
-                "toHit": 5,
-                "ap": -1,
-                "traits": [
-                  "Co-axial",
-                  "Light AT"
-                ],
-                "rawRange": "16\"",
-                "rawDice": "2",
-                "rawToHit": "5+",
-                "rawAp": "-1"
               }
             ]
           }
@@ -1939,8 +2044,8 @@
             ]
           },
           {
-            "id": "10ba-80ca-57f8-9eca",
-            "name": "Kratos battlecannon",
+            "id": "10ba-80ca-57f8-9eca::f205-2a59-31ad-5d39",
+            "name": "Kratos battlecannon (high explosive)",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -1955,7 +2060,14 @@
                 "rawDice": "2",
                 "rawToHit": "4+",
                 "rawAp": "-1"
-              },
+              }
+            ]
+          },
+          {
+            "id": "10ba-80ca-57f8-9eca::333b-605e-9f26-a762",
+            "name": "Kratos battlecannon (armour piercing)",
+            "pointsPerModel": 0,
+            "weapons": [
               {
                 "id": "333b-605e-9f26-a762",
                 "name": "Kratos battlecannon - armour piercing",
@@ -1977,32 +2089,32 @@
         ]
       },
       {
-        "id": "opt-f084-e67f-d543-03f8",
-        "name": "Crushing treads",
+        "id": "opt-738e-dbd9-9a69-60b0",
+        "name": "Pintle Mounted heavy bolter",
         "min": 0,
         "max": 1,
         "defaultOptionId": null,
         "options": [
           {
-            "id": "f084-e67f-d543-03f8",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
+            "id": "738e-dbd9-9a69-60b0",
+            "name": "Pintle Mounted heavy bolter",
+            "pointsPerModel": 5,
             "weapons": [
               {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
+                "id": "ccd2-255e-8e34-4ca5",
+                "name": "Pintle Mounted heavy bolter",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
                 "traits": [
-                  "Rend",
-                  "Wrecker (1)"
+                  "Light",
+                  "Point Defence"
                 ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
               }
             ]
           }
@@ -2066,7 +2178,7 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
@@ -2281,38 +2393,6 @@
             ]
           }
         ]
-      },
-      {
-        "id": "opt-2079-18cb-5648-9c7c",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "2079-18cb-5648-9c7c",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
-              }
-            ]
-          }
-        ]
       }
     ]
   },
@@ -2332,40 +2412,63 @@
       "morale": "3+",
       "wounds": 1
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "04f9-1d6d-05d4-085c",
-        "name": "Missile launchers - frag",
-        "range": 20,
-        "dice": 2,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Ignores Cover",
-          "Light"
-        ],
-        "rawRange": "20\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      },
-      {
-        "id": "0e89-0115-ba0c-d0ce",
-        "name": "Missile launchers - krak",
-        "range": 20,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Anti-tank"
-        ],
-        "rawRange": "20\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
+        "id": "mode-missile-launchers",
+        "name": "Missile launchers mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "04f9-1d6d-05d4-085c",
+        "options": [
+          {
+            "id": "04f9-1d6d-05d4-085c",
+            "name": "frag",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "04f9-1d6d-05d4-085c",
+                "name": "Missile launchers - frag",
+                "range": 20,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Ignores Cover",
+                  "Light"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "0e89-0115-ba0c-d0ce",
+            "name": "krak",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "0e89-0115-ba0c-d0ce",
+                "name": "Missile launchers - krak",
+                "range": 20,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Anti-tank"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "1f92-8eda-4011-5c3b",
@@ -2475,8 +2578,118 @@
     "fixedWeapons": [],
     "weaponSlots": [
       {
-        "id": "ea9c-9656-34b2-f589",
-        "name": "Weapons",
+        "id": "0f81-984f-ee68-a0d8",
+        "name": "Sponsons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "0d9f-3567-929d-9d7a",
+        "options": [
+          {
+            "id": "0d9f-3567-929d-9d7a",
+            "name": "Sponson Mounted heavy bolters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e7bd-121f-53ab-d2aa",
+                "name": "Sponson Mounted heavy bolters",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "3b28-af7b-e1d1-2f60",
+            "name": "Sponson Mounted lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6356-89a7-058c-e446",
+                "name": "Sponson Mounted lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "236e-42d8-e1d9-1077",
+        "name": "Turret",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "7d24-ea36-6153-11f8",
+        "options": [
+          {
+            "id": "7d24-ea36-6153-11f8",
+            "name": "Predator cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7fc3-baaf-e7b8-f93e",
+                "name": "Predator cannon",
+                "range": 18,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Light AT"
+                ],
+                "rawRange": "18\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "1c68-fd5f-5348-fb0e",
+            "name": "Predator lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "719f-37ec-40db-7746",
+                "name": "Predator lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-d322-589a-63d3-0388",
+        "name": "Pintle Mounted heavy bolter",
         "min": 0,
         "max": 1,
         "defaultOptionId": null,
@@ -2693,16 +2906,17 @@
         "name": "Legion Rapiers",
         "min": 1,
         "max": 1,
-        "defaultOptionId": "1162-11b1-4465-f639",
+        "defaultOptionId": "1162-11b1-4465-f639::55b1-8b2b-19e8-bc57",
         "options": [
           {
-            "id": "1162-11b1-4465-f639",
-            "name": "Quad launcher",
+            "id": "1162-11b1-4465-f639::55b1-8b2b-19e8-bc57",
+            "name": "Quad launcher (thunderfire)",
             "pointsPerModel": 0,
             "weapons": [
               {
                 "id": "55b1-8b2b-19e8-bc57",
                 "name": "Quad launcher - thunderfire",
+                "minRange": 6,
                 "range": 30,
                 "dice": 2,
                 "toHit": 4,
@@ -2715,7 +2929,14 @@
                 "rawDice": "2",
                 "rawToHit": "4+",
                 "rawAp": "-1"
-              },
+              }
+            ]
+          },
+          {
+            "id": "1162-11b1-4465-f639::ec5a-3dae-2a48-e97c",
+            "name": "Quad launcher (shatter)",
+            "pointsPerModel": 0,
+            "weapons": [
               {
                 "id": "ec5a-3dae-2a48-e97c",
                 "name": "Quad launcher - shatter",
@@ -2839,12 +3060,44 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-008e-2f23-bbda-60d8",
+        "name": "Hunter-killer missile",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "008e-2f23-bbda-60d8",
+            "name": "Hunter-killer missile",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "b472-4be8-2d63-ba64",
+                "name": "Hunter-killer missile",
+                "range": 12,
+                "dice": 1,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Anti-tank",
+                  "Limited (1)"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "1",
+                "rawToHit": "5+",
+                "rawAp": "-2"
               }
             ]
           }
@@ -3075,11 +3328,11 @@
         "name": "Saturnine Dreadnoughts",
         "min": 1,
         "max": 1,
-        "defaultOptionId": "e2bb-303b-d055-a96a",
+        "defaultOptionId": "e2bb-303b-d055-a96a::a819-5295-b3e4-962d",
         "options": [
           {
-            "id": "e2bb-303b-d055-a96a",
-            "name": "Graviton pulveriser",
+            "id": "e2bb-303b-d055-a96a::a819-5295-b3e4-962d",
+            "name": "Graviton pulveriser (short range)",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -3108,6 +3361,28 @@
                 "rawRange": "8\"",
                 "rawDice": "1",
                 "rawToHit": "3+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "e2bb-303b-d055-a96a::795e-b671-e000-4acf",
+            "name": "Graviton pulveriser (long range)",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7d41-f506-14a1-45a9",
+                "name": "Graviton pulveriser",
+                "range": 8,
+                "dice": 1,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Graviton Pulse"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "-",
                 "rawAp": "-2"
               },
               {
@@ -3463,39 +3738,6 @@
     },
     "fixedWeapons": [
       {
-        "id": "449f-40d3-d32e-bba7",
-        "name": "Arcus missile launcher - arcus",
-        "range": 16,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -2,
-        "traits": [
-          "Anti-tank",
-          "Ripple Fire"
-        ],
-        "rawRange": "16\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-2"
-      },
-      {
-        "id": "d883-11f0-d5d4-ab51",
-        "name": "Arcus missile launcher - skyspear",
-        "range": 20,
-        "dice": 2,
-        "toHit": 5,
-        "ap": -2,
-        "traits": [
-          "Anti-tank",
-          "Skyfire",
-          "Tracking"
-        ],
-        "rawRange": "20\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "-2"
-      },
-      {
         "id": "7a01-31ef-c453-8ebf",
         "name": "Hull Mounted heavy bolter",
         "range": 12,
@@ -3514,6 +3756,62 @@
       }
     ],
     "weaponSlots": [
+      {
+        "id": "mode-arcus-missile-launcher",
+        "name": "Arcus missile launcher mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "449f-40d3-d32e-bba7",
+        "options": [
+          {
+            "id": "449f-40d3-d32e-bba7",
+            "name": "arcus",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "449f-40d3-d32e-bba7",
+                "name": "Arcus missile launcher - arcus",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Anti-tank",
+                  "Ripple Fire"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "d883-11f0-d5d4-ab51",
+            "name": "skyspear",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d883-11f0-d5d4-ab51",
+                "name": "Arcus missile launcher - skyspear",
+                "range": 20,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -2,
+                "traits": [
+                  "Anti-tank",
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "1276-078e-33be-4f04",
         "name": "Sponson weapons",
@@ -3588,11 +3886,161 @@
       "morale": "2+",
       "wounds": 1
     },
-    "fixedWeapons": [],
+    "fixedWeapons": [
+      {
+        "id": "7a01-31ef-c453-8ebf",
+        "name": "Hull Mounted heavy bolter",
+        "range": 12,
+        "dice": 2,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light",
+          "Point Defence"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "2",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      }
+    ],
     "weaponSlots": [
       {
-        "id": "3257-f487-0095-59b7",
-        "name": "Weapons",
+        "id": "e2c1-040a-1816-06b7",
+        "name": "Sponsons",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "e5f1-7abd-9301-da1b",
+        "options": [
+          {
+            "id": "e5f1-7abd-9301-da1b",
+            "name": "Sponson Mounted heavy bolters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e7bd-121f-53ab-d2aa",
+                "name": "Sponson Mounted heavy bolters",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "de8e-54fb-01b3-b126",
+            "name": "Sponson Mounted lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6356-89a7-058c-e446",
+                "name": "Sponson Mounted lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "78c4-c89e-3496-0a80",
+        "name": "Turret",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "ee86-5bb9-1975-7dd3",
+        "options": [
+          {
+            "id": "ee86-5bb9-1975-7dd3",
+            "name": "Omega plasma array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "8ef7-00c2-994f-4ea2",
+                "name": "Omega plasma array",
+                "range": 12,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Accurate"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "94b6-ceac-07bd-a716",
+            "name": "Twin-linked accelerator autocannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fc79-6c20-780b-692f",
+                "name": "Twin-linked accelerator autocannon",
+                "range": 16,
+                "dice": 3,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Tracking"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "3",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "67df-664c-f9c7-ec6f",
+            "name": "Punisher rotary cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "34c9-c20f-ccb9-ecb8",
+                "name": "Punisher rotary cannon",
+                "range": 12,
+                "dice": 4,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Light AT",
+                  "Rapid Fire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "4",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opt-dc23-a904-9991-f918",
+        "name": "Pintle Mounted heavy bolter",
         "min": 0,
         "max": 1,
         "defaultOptionId": null,
@@ -3610,30 +4058,6 @@
                 "toHit": 5,
                 "ap": 0,
                 "traits": [
-                  "Light",
-                  "Point Defence"
-                ],
-                "rawRange": "12\"",
-                "rawDice": "2",
-                "rawToHit": "5+",
-                "rawAp": "0"
-              }
-            ]
-          },
-          {
-            "id": "97f5-a4ef-1d92-b3f5",
-            "name": "Hull Mounted heavy bolter",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "7a01-31ef-c453-8ebf",
-                "name": "Hull Mounted heavy bolter",
-                "range": 12,
-                "dice": 2,
-                "toHit": 5,
-                "ap": 0,
-                "traits": [
-                  "Arc (Front)",
                   "Light",
                   "Point Defence"
                 ],
@@ -4246,7 +4670,7 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
@@ -4738,44 +5162,12 @@
                 "toHit": 5,
                 "ap": -3,
                 "traits": [
-                  "anti-tank"
+                  "Anti-tank"
                 ],
                 "rawRange": "6\"",
                 "rawDice": "1",
                 "rawToHit": "5+",
                 "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "opt-7d5e-6183-086c-09cb",
-        "name": "Crushing treads",
-        "min": 0,
-        "max": 1,
-        "defaultOptionId": null,
-        "options": [
-          {
-            "id": "7d5e-6183-086c-09cb",
-            "name": "Crushing treads",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "80f1-4f6b-0e8a-2cb9",
-                "name": "Crushing treads",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": -1,
-                "traits": [
-                  "Rend",
-                  "Wrecker (1)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-1"
               }
             ]
           }
@@ -5086,40 +5478,64 @@
         "rawDice": "2",
         "rawToHit": "5+",
         "rawAp": "0"
-      },
-      {
-        "id": "e8a8-5ef4-2216-dd72",
-        "name": "Sentinel missile launcher - frag",
-        "range": 20,
-        "dice": 2,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Light",
-          "Ignores Cover"
-        ],
-        "rawRange": "20\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      },
-      {
-        "id": "a749-8ad0-3aaa-5c63",
-        "name": "Sentinel missile launcher - krak",
-        "range": 20,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Anti-tank"
-        ],
-        "rawRange": "20\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [
+      {
+        "id": "mode-sentinel-missile-launcher",
+        "name": "Sentinel missile launcher mode",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "e8a8-5ef4-2216-dd72",
+        "options": [
+          {
+            "id": "e8a8-5ef4-2216-dd72",
+            "name": "frag",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e8a8-5ef4-2216-dd72",
+                "name": "Sentinel missile launcher - frag",
+                "range": 20,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Light",
+                  "Ignores Cover"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "a749-8ad0-3aaa-5c63",
+            "name": "krak",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a749-8ad0-3aaa-5c63",
+                "name": "Sentinel missile launcher - krak",
+                "range": 20,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Anti-tank"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "7b07-1ffb-84de-6ac7",
@@ -5545,6 +5961,7 @@
       {
         "id": "21a9-a5b9-1d99-9333",
         "name": "Earthshaker cannon",
+        "minRange": 8,
         "range": 90,
         "dice": 1,
         "toHit": 4,
@@ -5577,26 +5994,65 @@
       "morale": "4+",
       "wounds": 2
     },
-    "fixedWeapons": [
-      {
-        "id": "ac22-e0dc-7216-4ac6",
-        "name": "Hull Mounted twin lascannon",
-        "range": 22,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Accurate",
-          "Anti-tank"
-        ],
-        "rawRange": "22\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      }
-    ],
+    "fixedWeapons": [],
     "weaponSlots": [
+      {
+        "id": "variants-12d2-3bf9-e551-2090",
+        "name": "Models",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "cc26-409d-a289-38e8",
+        "options": [
+          {
+            "id": "cc26-409d-a289-38e8",
+            "name": "twin lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "ac22-e0dc-7216-4ac6",
+                "name": "Hull Mounted twin lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Accurate",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "1edd-da3-e0ac-8fdb",
+            "name": "demolisher cannon",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "5ccb-b1e8-5bfb-339c",
+                "name": "Hull Mounted demolisher cannon",
+                "range": 12,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Arc (Front)",
+                  "Demolisher",
+                  "Ignores Cover"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "opt-dee7-299c-fd1c-e941",
         "name": "Pintle Mounted multi-laser",
@@ -5956,10 +6412,92 @@
         ]
       },
       {
-        "id": "9ff4-b255-d319-506c",
-        "name": "Wing Weapons",
-        "min": 2,
-        "max": 2,
+        "id": "9ff4-b255-d319-506c-1",
+        "name": "Wing Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "63ea-fbb1-9c07-7199",
+        "options": [
+          {
+            "id": "63ea-fbb1-9c07-7199",
+            "name": "Phosphex bomb clusters",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "a871-e469-5243-b87f",
+                "name": "Phosphex bomb clusters",
+                "range": null,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Rear)",
+                  "Bombing Run",
+                  "Light AT",
+                  "Ignores Cover"
+                ],
+                "rawRange": "-",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "7d45-5431-062e-9139",
+            "name": "Skystrike missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fd5f-b713-b202-4dbf",
+                "name": "Skystrike missiles",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "80eb-72b6-a002-f471",
+            "name": "Hellstrike missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6d58-7779-fedd-d455",
+                "name": "Hellstrike missiles",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Armourbane"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9ff4-b255-d319-506c-2",
+        "name": "Wing Weapons #2",
+        "min": 1,
+        "max": 1,
         "defaultOptionId": "63ea-fbb1-9c07-7199",
         "options": [
           {
@@ -6189,7 +6727,7 @@
         "options": [
           {
             "id": "15b4-c14-35b1-e40",
-            "name": "Nose Mounted lascannon + Marauder bomb bay + Marauder heavy bolter turrets",
+            "name": "Marauder Bomber",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -6247,7 +6785,7 @@
           },
           {
             "id": "c8bf-eefc-f20d-55c7",
-            "name": "Colossus bomb + Rear Mounted heavy bolter + Nose Mounted heavy bolter",
+            "name": "Marauder Colossus",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -6308,7 +6846,7 @@
           },
           {
             "id": "73c4-7a7d-d6db-5c4b",
-            "name": "Marauder assault cannon + Nose Mounted autocannon array + Destroyer bomb bay + Marauder heavy bolter turrets",
+            "name": "Marauder Destroyer",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -6384,7 +6922,7 @@
           },
           {
             "id": "21a3-655-2f35-3c52",
-            "name": "Nose Mounted heavy bolter + Rear Mounted heavy bolter",
+            "name": "Marauder Pathfinder",
             "pointsPerModel": 0,
             "weapons": [
               {
@@ -6428,10 +6966,90 @@
         ]
       },
       {
-        "id": "3696-d350-a953-2d55",
-        "name": "Wing Weapons",
-        "min": 2,
-        "max": 2,
+        "id": "3696-d350-a953-2d55-1",
+        "name": "Wing Weapons #1",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "7b8f-078b-1c09-26da",
+        "options": [
+          {
+            "id": "7b8f-078b-1c09-26da",
+            "name": "Hellstrike missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6d58-7779-fedd-d455",
+                "name": "Hellstrike missiles",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Armourbane"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "9c8c-f86f-6adf-cbc5",
+            "name": "Wing bombs",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5070-9a81-4b28-35aa",
+                "name": "Wing bombs",
+                "range": null,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Rear)",
+                  "Bombing Run"
+                ],
+                "rawRange": "-",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "6e5f-f81d-28c7-042c",
+            "name": "Skystrike missiles",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fd5f-b713-b202-4dbf",
+                "name": "Skystrike missiles",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3696-d350-a953-2d55-2",
+        "name": "Wing Weapons #2",
+        "min": 1,
+        "max": 1,
         "defaultOptionId": "7b8f-078b-1c09-26da",
         "options": [
           {
@@ -6615,13 +7233,14 @@
             ]
           },
           {
-            "id": "d9a7-679a-4fe2-5a31",
-            "name": "Quad launcher",
+            "id": "d9a7-679a-4fe2-5a31::f17d-0897-487b-eab6",
+            "name": "Quad launcher (thunderfire)",
             "pointsPerModel": 0,
             "weapons": [
               {
                 "id": "f17d-0897-487b-eab6",
                 "name": "Quad launcher - thunderfire",
+                "minRange": 6,
                 "range": 30,
                 "dice": 2,
                 "toHit": 4,
@@ -6634,7 +7253,14 @@
                 "rawDice": "2",
                 "rawToHit": "4+",
                 "rawAp": "-1"
-              },
+              }
+            ]
+          },
+          {
+            "id": "d9a7-679a-4fe2-5a31::e41d-1240-79be-0f14",
+            "name": "Quad launcher (shatter)",
+            "pointsPerModel": 0,
+            "weapons": [
               {
                 "id": "e41d-1240-79be-0f14",
                 "name": "Quad launcher - shatter",

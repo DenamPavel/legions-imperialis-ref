@@ -12,6 +12,8 @@ export type Scale = 1 | 2 | 3 | 4 | 5;
 export interface WeaponProfile {
   id: string;
   name: string;
+  /** Minimum range in inches (e.g. 6" on Quad launcher), null/undefined if none */
+  minRange?: number | null;
   /** Range in inches; null if non-ranged or N/A */
   range: number | null;
   /** Base attack dice per model; null if non-numeric */
@@ -87,6 +89,8 @@ export interface TargetProfile {
   armoured?: boolean;
   /** Target is garrisoned inside a Structure (affects Barrage, Blast) */
   inStructure?: boolean;
+  /** Target is a Flyer / Aircraft (non-Skyfire hits on 6+, Tracking re-rolls) */
+  isFlyer?: boolean;
   wounds: number;
   pointsPerModel: number;
 }
@@ -100,6 +104,8 @@ export interface EvalAssumptions {
   blast3Hits: number;
   /** Expected models under a 5" Blast template */
   blast5Hits: number;
+  /** Expected models under a Firestorm flame template */
+  flameHits: number;
 }
 
 /** Map of slotId -> selected optionId (or null for "None" on optional slots) */

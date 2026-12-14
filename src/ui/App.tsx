@@ -37,6 +37,7 @@ export function App() {
   const [preset, setPreset] = useState<LoadoutPreset>('default');
   const [optimizeGoal, setOptimizeGoal] = useState<OptimizeGoal>('value');
   const [sortKey, setSortKey] = useState<SortKey>('power-armour');
+  const [lastSortedTargetId, setLastSortedTargetId] = useState<string>('power-armour');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [manualLoadouts, setManualLoadouts] = useState<Record<string, LoadoutSelection>>(
@@ -79,12 +80,12 @@ export function App() {
           range,
           order,
           STANDARD_TARGETS,
-          sortKey,
+          lastSortedTargetId,
         );
       }
     }
     return map;
-  }, [manualLoadouts, preset, optimizeGoal, range, order, sortKey]);
+  }, [manualLoadouts, preset, optimizeGoal, range, order, lastSortedTargetId]);
 
   const rows: MatrixRow[] = useMemo(() => {
     return filteredUnits.map((detachment) => {
@@ -110,6 +111,9 @@ export function App() {
   }, [filteredUnits, effectiveLoadouts, manualLoadouts, range, order]);
 
   const handleSort = (key: SortKey) => {
+    if (key !== 'name' && key !== 'points') {
+      setLastSortedTargetId(key);
+    }
     if (sortKey === key) {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
     } else {
@@ -226,6 +230,14 @@ export function App() {
 
           <div className="toolbar-spacer" />
 
+          {Object.keys(manualLoadouts).length > 0 && (
+            <button
+              className="btn-ghost"
+              onClick={() => setManualLoadouts({})}
+            >
+              Reset custom ({Object.keys(manualLoadouts).length})
+            </button>
+          )}
           {hasActiveFilters && (
             <button
               className="btn-ghost"

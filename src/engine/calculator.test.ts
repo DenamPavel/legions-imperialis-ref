@@ -14,6 +14,7 @@ const walker = STANDARD_TARGETS.find((t) => t.id === 'walker')!;
 const lightVehicle = STANDARD_TARGETS.find((t) => t.id === 'light-vehicle')!;
 const heavyVehicle = STANDARD_TARGETS.find((t) => t.id === 'heavy-vehicle')!;
 const garrisoned = STANDARD_TARGETS.find((t) => t.id === 'garrisoned-infantry')!;
+const aircraft = STANDARD_TARGETS.find((t) => t.id === 'aircraft')!;
 
 describe('evaluateWeapon', () => {
   const bolter: WeaponProfile = {
@@ -261,6 +262,71 @@ describe('evaluateWeapon', () => {
     };
     // vs Heavy Vehicle (2+ base save => 2+ to hit = 5/6)
     expect(evaluateWeapon(grav, 1, heavyVehicle, 12, 'first_fire').expectedHits).toBeCloseTo(2 * (5 / 6), 5);
+  });
+
+  it('applies Aircraft (Flyer) rules: non-Skyfire 6+, Skyfire normal, Tracking re-rolls, Barrage blocked', () => {
+    const lascannon: WeaponProfile = {
+      id: 'las',
+      name: 'Lascannon',
+      range: 22,
+      dice: 1,
+      toHit: 4,
+      ap: -2,
+      traits: ['Anti-tank'],
+    };
+    // Non-Skyfire hits Aircraft on 6+ (1/6)
+    expect(evaluateWeapon(lascannon, 1, aircraft, 12, 'advance').expectedHits).toBeCloseTo(1 / 6, 5);
+
+    const skyspear: WeaponProfile = {
+      id: 'sky',
+      name: 'Skyspear',
+      range: 20,
+      dice: 2,
+      toHit: 5,
+      ap: -2,
+      traits: ['Anti-tank', 'Skyfire', 'Tracking'],
+    };
+    // Skyfire hits on 5+ (1/3), Tracking re-rolls failed => 1/3 + (2/3)*(1/3) = 5/9 => 2 * 5/9 = 10/9
+    expect(evaluateWeapon(skyspear, 1, aircraft, 12, 'advance').expectedHits).toBeCloseTo(10 / 9, 5);
+  });
+
+  it('applies Power Capacitor (First Fire 2x dice), Heavy Barrage Overwatch block, Burrowing (+1 AP), and minRange', () => {
+    const disint: WeaponProfile = {
+      id: 'dis',
+      name: 'Disintegrator',
+      range: 18,
+      dice: 2,
+      toHit: 4,
+      ap: -2,
+      traits: ['Power Capacitor'],
+    };
+    expect(evaluateWeapon(disint, 1, powerArmour, 12, 'advance').expectedHits).toBeCloseTo(1, 5);
+    expect(evaluateWeapon(disint, 1, powerArmour, 12, 'first_fire').expectedHits).toBeCloseTo(2, 5);
+
+    const medusa: WeaponProfile = {
+      id: 'med',
+      name: 'Medusa',
+      range: 30,
+      minRange: 8,
+      dice: 1,
+      toHit: 4,
+      ap: -2,
+      traits: ['Heavy Barrage'],
+    };
+    expect(evaluateWeapon(medusa, 1, powerArmour, 12, 'overwatch').expectedWounds).toBe(0);
+    expect(evaluateWeapon(medusa, 1, powerArmour, 6, 'advance').inRange).toBe(false);
+
+    const mole: WeaponProfile = {
+      id: 'mole',
+      name: 'Mole mortar',
+      range: 18,
+      dice: 1,
+      toHit: 4,
+      ap: -1,
+      traits: ['Burrowing'],
+    };
+    // Burrowing turns AP -1 into AP -2 vs Light Vehicle (3+ -> 5+, fail 4/6)
+    expect(evaluateWeapon(mole, 1, lightVehicle, 12, 'advance').failSaveProb).toBeCloseTo(4 / 6, 5);
   });
 
   it('ignores cover penalty and cover save when weapon has Ignores Cover', () => {

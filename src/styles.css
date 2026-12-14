@@ -227,7 +227,8 @@ body {
   border: 1px solid var(--border);
   border-top: none;
   border-radius: 0 0 8px 8px;
-  overflow-x: auto;
+  max-height: calc(100vh - 205px);
+  overflow: auto;
 }
 
 table.matrix {
@@ -257,6 +258,9 @@ table.matrix td:first-child {
 }
 
 table.matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   background: var(--surface-elevated);
   font-weight: 500;
   font-size: 12px;
@@ -271,7 +275,16 @@ table.matrix thead th {
 
 table.matrix thead th:first-child {
   background: var(--surface-elevated);
-  z-index: 2;
+  z-index: 4;
+}
+
+table.matrix thead th.non-sortable {
+  cursor: default;
+}
+
+table.matrix thead th.non-sortable:hover {
+  color: var(--ink-secondary);
+  background: var(--surface-elevated);
 }
 
 table.matrix thead th:hover {

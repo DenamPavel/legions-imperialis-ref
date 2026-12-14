@@ -12,6 +12,7 @@ import type {
 export const DEFAULT_ASSUMPTIONS: EvalAssumptions = {
   blast3Hits: 2,
   blast5Hits: 3.5,
+  flameHits: 2,
 };
 
 export const RANGE_BANDS = [4, 6, 8, 12, 16, 22, 30] as const;
@@ -32,10 +33,15 @@ function getTraitNumber(weapon: WeaponProfile, prefix: string): number | null {
   return null;
 }
 
-function getBlastMultiplier(weapon: WeaponProfile, assumptions: EvalAssumptions): number {
+function getBlastMultiplier(
+  weapon: WeaponProfile,
+  target: TargetProfile,
+  assumptions: EvalAssumptions,
+): number {
   for (const t of weapon.traits) {
     const lower = t.toLowerCase();
     if (lower.startsWith('blast')) {
+      if (target.scale >= 3) return 1;
       if (lower.includes('5')) return assumptions.blast5Hits;
       return assumptions.blast3Hits;
     }
@@ -93,32 +99,53 @@ export function evaluateWeapon(
   };
 
   const isGraviton = hasTrait(weapon, 'graviton pulse');
+  const isFirestorm = hasTrait(weapon, 'firestorm');
+  const isBombingRun = hasTrait(weapon, 'bombing run');
+  const isBarrage = hasTrait(weapon, 'barrage') || hasTrait(weapon, 'heavy barrage');
+
+  const effectiveMaxRange = isFirestorm ? 8 : isBombingRun ? 30 : weapon.range;
+  const baseDice = isFirestorm ? assumptions.flameHits : weapon.dice;
   const baseToHit = isGraviton ? (target.save ?? 6) : weapon.toHit;
 
-  if (weapon.range === null || weapon.dice === null || baseToHit === null) {
+  if (effectiveMaxRange === null || baseDice === null || baseToHit === null) {
     return zero;
   }
 
-  const inRange = range === 'optimal' ? true : range <= weapon.range;
+  const minRange = weapon.minRange ?? 0;
+  const inRange =
+    range === 'optimal' ? true : range <= effectiveMaxRange && range >= minRange;
   if (!inRange) {
     return { ...zero, inRange: false };
   }
 
   const isPointDefence = hasTrait(weapon, 'point defence');
-  if (order === 'march' && !isPointDefence) {
+  if (order === 'march' && !isPointDefence && !isBombingRun) {
+    return { ...zero, inRange: true, canFire: false };
+  }
+
+  // Bombing Run fires in Movement phase only (cannot fire on First Fire or Overwatch)
+  if (isBombingRun && (order === 'first_fire' || order === 'overwatch')) {
     return { ...zero, inRange: true, canFire: false };
   }
 
   // Overwatch weapon exclusions per Core Rulebook (.gst)
   if (order === 'overwatch') {
     const blockedInOverwatch =
-      hasTrait(weapon, 'barrage') ||
+      isBarrage ||
       hasTrait(weapon, 'beam') ||
       hasTrait(weapon, 'blast') ||
-      hasTrait(weapon, 'firestorm') ||
+      isFirestorm ||
       isGraviton ||
-      hasTrait(weapon, 'bombing run');
+      isBombingRun;
     if (blockedInOverwatch) {
+      return { ...zero, inRange: true, canFire: false };
+    }
+  }
+
+  // Flyer target exclusions
+  if (target.isFlyer) {
+    const blockedVsFlyer = isBarrage || hasTrait(weapon, 'blast') || isBombingRun || isFirestorm;
+    if (blockedVsFlyer) {
       return { ...zero, inRange: true, canFire: false };
     }
   }
@@ -135,7 +162,9 @@ export function evaluateWeapon(
 
   // Determine effective To-Hit
   const ignoresCover =
-    hasTrait(weapon, 'ignores cover') || hasTrait(weapon, 'ignore cover');
+    hasTrait(weapon, 'ignores cover') ||
+    hasTrait(weapon, 'ignore cover') ||
+    isFirestorm;
   const coverPenalty = ignoresCover ? 0 : target.hitPenalty;
 
   let overwatchPenalty = 0;
@@ -143,18 +172,26 @@ export function evaluateWeapon(
     overwatchPenalty = hasTrait(weapon, 'skyfire') ? -1 : -2;
   }
 
-  // Penalties are negative (e.g. -2 turns 4+ into 6+); natural 6 always hits
-  const effectiveToHit = baseToHit - coverPenalty - overwatchPenalty;
+  let effectiveToHit: number;
+  if (target.isFlyer && !hasTrait(weapon, 'skyfire')) {
+    // Non-Skyfire weapons only hit Flyers on natural 6s
+    effectiveToHit = 6;
+  } else {
+    // Penalties are negative (e.g. -2 turns 4+ into 6+); natural 6 always hits
+    effectiveToHit = baseToHit - coverPenalty - overwatchPenalty;
+  }
+
   const clampedToHit = Math.min(6, Math.max(2, effectiveToHit));
   const p0 = (7 - clampedToHit) / 6;
 
-  // Accurate: re-roll all failed hit rolls
+  // Accurate (or Tracking vs Flyer): re-roll all failed hit rolls
   // Ripple Fire: re-roll hit rolls of 1 when issued a First Fire order
-  const hasAccurate = hasTrait(weapon, 'accurate');
+  const hasFullReroll =
+    hasTrait(weapon, 'accurate') || (Boolean(target.isFlyer) && hasTrait(weapon, 'tracking'));
   const hasRippleFire = order === 'first_fire' && hasTrait(weapon, 'ripple fire');
 
   let pHit = p0;
-  if (hasAccurate) {
+  if (hasFullReroll) {
     pHit = p0 + (1 - p0) * p0;
   } else if (hasRippleFire) {
     pHit = p0 + (1 / 6) * p0;
@@ -164,7 +201,7 @@ export function evaluateWeapon(
   let rapidFireBonus = 0;
   if (hasTrait(weapon, 'rapid fire')) {
     rapidFireBonus = 1 / 6;
-    if (hasAccurate) {
+    if (hasFullReroll) {
       rapidFireBonus += (1 - p0) * (1 / 6);
     } else if (hasRippleFire) {
       rapidFireBonus += (1 / 6) * (1 / 6);
@@ -172,32 +209,42 @@ export function evaluateWeapon(
   }
   const expectedHitsPerDie = pHit + rapidFireBonus;
 
-  // Base dice adjustments: Barrage vs Garrisoned halves dice (rounded up); Assault doubles dice at <= half range
-  let effectiveDice = weapon.dice;
-  if (hasTrait(weapon, 'barrage') && target.inStructure) {
-    effectiveDice = Math.ceil(effectiveDice / 2);
-  }
+  // Dice adjustments:
+  // - Assault doubles dice at <= half range (or optimal)
+  // - Power Capacitor doubles dice on First Fire
+  // - Barrage / Heavy Barrage / Bombing Run vs Garrisoned halves total detachment dice (rounded up)
+  let effectiveDice = baseDice;
   if (
     hasTrait(weapon, 'assault') &&
-    (range === 'optimal' || range <= weapon.range / 2)
+    (range === 'optimal' || range <= effectiveMaxRange / 2)
   ) {
     effectiveDice *= 2;
   }
+  if (order === 'first_fire' && hasTrait(weapon, 'power capacitor')) {
+    effectiveDice *= 2;
+  }
 
-  const blastMult = getBlastMultiplier(weapon, assumptions);
-  const totalDice = effectiveDice * modelCount * blastMult;
+  let detachmentDice = effectiveDice * modelCount;
+  if ((isBarrage || isBombingRun) && target.inStructure) {
+    detachmentDice = Math.ceil(detachmentDice / 2);
+  }
+
+  const blastMult = getBlastMultiplier(weapon, target, assumptions);
+  const totalDice = detachmentDice * blastMult;
   const expectedHits = totalDice * expectedHitsPerDie;
 
   // Determine effective AP
   // - Anti-tank: AP becomes 0 against Infantry or Cavalry (keeps AP vs Walkers & Scale 2+)
   // - Light AT: AP becomes 0 against Scale 2+
   // - Armoured: Light weapons count as AP 0
+  // - Burrowing: +1 AP (e.g. -1 -> -2) against Scale 2+
   const isAntiTank = hasTrait(weapon, 'anti-tank');
   const isLightAT = hasTrait(weapon, 'light at');
   const isInfantryOrCavalry =
     target.unitType === 'infantry' || target.unitType === 'cavalry';
 
   let effectiveAp = weapon.ap;
+  if (hasTrait(weapon, 'burrowing') && isScale2Plus) effectiveAp -= 1;
   if (isAntiTank && isInfantryOrCavalry) effectiveAp = 0;
   if (isLightAT && isScale2Plus) effectiveAp = 0;
   if (isLight && target.armoured) effectiveAp = 0;
@@ -237,7 +284,6 @@ export function evaluateWeapon(
       if (c.kind === 'armour' && forcesArmourReroll) {
         pSave = pSave * pSave;
       } else if (armouredRerollFailed) {
-        // Armoured models re-roll failed saves vs Light weapons
         pSave = pSave + (1 - pSave) * pSave;
       }
       if (pSave > bestSaveProb) bestSaveProb = pSave;

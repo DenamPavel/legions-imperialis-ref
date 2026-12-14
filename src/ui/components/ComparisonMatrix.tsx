@@ -40,6 +40,7 @@ function formatMetric(val: number, metric: MetricMode): string {
 
 function targetSubLabel(t: TargetProfile): string {
   const sv = t.save ? `${t.save}+` : '–';
+  if (t.isFlyer) return `${sv}/${t.invuln ?? 5}+ Jink`;
   if (t.coverSave) return `${t.coverSave}+ cov ${t.hitPenalty}`;
   if (t.invuln) return `${sv}/${t.invuln}++`;
   if (t.wounds > 1) return `${sv} ${t.wounds}W S${t.scale}`;
@@ -72,13 +73,16 @@ export function ComparisonMatrix({
     if (val <= 0.0001 || sortedVals.length === 0) {
       return { bg: undefined, cls: 'num zero-val' };
     }
-    // Percentile rank in [0, 1]
+    if (sortedVals.length === 1) {
+      return { bg: undefined, cls: 'num' };
+    }
     let countBelow = 0;
+    let countEqual = 0;
     for (const v of sortedVals) {
       if (v < val - 1e-9) countBelow++;
-      else break;
+      else if (Math.abs(v - val) <= 1e-9) countEqual++;
     }
-    const pct = sortedVals.length > 1 ? countBelow / (sortedVals.length - 1) : 1;
+    const pct = (countBelow + countEqual - 1) / (sortedVals.length - 1);
 
     if (pct >= 0.95) {
       return { bg: 'rgba(var(--signal-rgb), 0.48)', cls: 'num num-hi num-top' };
@@ -107,6 +111,9 @@ export function ComparisonMatrix({
         const va = getMetricValue(a.outputs[sortKey], metric);
         const vb = getMetricValue(b.outputs[sortKey], metric);
         cmp = va - vb;
+      }
+      if (Math.abs(cmp) < 1e-9) {
+        return a.detachment.name.localeCompare(b.detachment.name);
       }
       return sortDir === 'asc' ? cmp : -cmp;
     });
@@ -143,7 +150,7 @@ export function ComparisonMatrix({
             >
               Pts{renderCaret('points')}
             </th>
-            <th>Models</th>
+            <th className="non-sortable">Models</th>
             {targets.map((t) => (
               <th
                 key={t.id}
@@ -175,7 +182,7 @@ export function ComparisonMatrix({
                     )}
                   </div>
                   <div className="unit-meta">
-                    {detachment.faction === 'Legiones Astartes' ? 'Astartes' : 'Solar Auxilia'} ·{' '}
+                    {detachment.faction === 'Legiones Astartes' ? 'Astartes' : detachment.faction} ·{' '}
                     {detachment.role}
                     {detachment.weaponSlots.length > 0
                       ? ` · ${detachment.weaponSlots.length} slot${detachment.weaponSlots.length > 1 ? 's' : ''}`

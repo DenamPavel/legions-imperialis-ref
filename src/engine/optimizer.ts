@@ -38,30 +38,75 @@ export function computePresetLoadout(
   }
   target = target ?? targets[0];
 
-  const selection: LoadoutSelection = { ...base };
-
-  // Evaluate each slot independently against the current selection
-  for (const slot of detachment.weaponSlots) {
-    const candidates: Array<string | null> = [
+  const slotCandidates = detachment.weaponSlots.map((slot) => {
+    const opts: Array<string | null> = [
       ...(slot.min === 0 ? [null] : []),
       ...slot.options.map((o) => o.id),
     ];
+    // Put default option first so ties naturally preserve default
+    const defId = slot.defaultOptionId;
+    const ordered = [
+      ...opts.filter((id) => id === defId),
+      ...opts.filter((id) => id !== defId),
+    ];
+    return { slotId: slot.id, candidates: ordered };
+  });
 
-    let bestId: string | null = selection[slot.id] ?? candidates[0] ?? null;
-    let bestScore = -1;
+  const totalCombos = slotCandidates.reduce((acc, s) => acc * s.candidates.length, 1);
 
-    for (const candidateId of candidates) {
-      const trial: LoadoutSelection = { ...selection, [slot.id]: candidateId };
-      const res = evaluateDetachment(detachment, target, range, order, trial);
-      const score = goal === 'value' ? res.woundsPer100Pts : res.expectedWounds;
-      if (score > bestScore + 1e-9) {
-        bestScore = score;
-        bestId = candidateId;
+  let bestLoadout: LoadoutSelection = { ...base };
+  const baseRes = evaluateDetachment(detachment, target, range, order, base);
+  let bestScore = goal === 'value' ? baseRes.woundsPer100Pts : baseRes.expectedWounds;
+  let bestPoints = baseRes.totalPoints;
+
+  const isBetter = (score: number, points: number) => {
+    if (score > bestScore + 1e-9) return true;
+    if (Math.abs(score - bestScore) <= 1e-9 && points < bestPoints) return true;
+    return false;
+  };
+
+  if (totalCombos <= 256) {
+    // Exact cartesian search guarantees global optimum for value (wounds/pt)
+    const current: LoadoutSelection = { ...base };
+    const dfs = (idx: number) => {
+      if (idx === slotCandidates.length) {
+        const res = evaluateDetachment(detachment, target!, range, order, current);
+        const score = goal === 'value' ? res.woundsPer100Pts : res.expectedWounds;
+        if (isBetter(score, res.totalPoints)) {
+          bestScore = score;
+          bestPoints = res.totalPoints;
+          bestLoadout = { ...current };
+        }
+        return;
       }
-    }
-
-    selection[slot.id] = bestId;
+      const { slotId, candidates } = slotCandidates[idx];
+      for (const c of candidates) {
+        current[slotId] = c;
+        dfs(idx + 1);
+      }
+    };
+    dfs(0);
+    return bestLoadout;
   }
 
-  return selection;
+  // Fallback coordinate descent for units with >256 combinations
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    for (const { slotId, candidates } of slotCandidates) {
+      for (const c of candidates) {
+        const trial: LoadoutSelection = { ...bestLoadout, [slotId]: c };
+        const res = evaluateDetachment(detachment, target, range, order, trial);
+        const score = goal === 'value' ? res.woundsPer100Pts : res.expectedWounds;
+        if (isBetter(score, res.totalPoints)) {
+          bestScore = score;
+          bestPoints = res.totalPoints;
+          bestLoadout = trial;
+          changed = true;
+        }
+      }
+    }
+    if (!changed) break;
+  }
+
+  return bestLoadout;
 }
