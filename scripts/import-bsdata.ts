@@ -1007,8 +1007,10 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
 
     const catLinks = asArray(se?.categoryLinks?.categoryLink);
     const catNames = catLinks.map((c) => String(c['@_name'] ?? ''));
-    const primaryCat =
-      catLinks.find((c) => c['@_primary'] === 'true')?.['@_name'] ?? catNames[0] ?? 'Other';
+    const primaryCatLink = catLinks.find((c) => c['@_primary'] === 'true');
+    // Skip standalone dedicated-transport model entries (e.g. Rhino, Drop Pod, Dracosan) that lack a primary battlefield role
+    if (se['@_type'] === 'model' && !primaryCatLink) continue;
+    const primaryCat = primaryCatLink?.['@_name'] ?? catNames[0] ?? 'Other';
 
     const modelCatNames = [
       ...catNames,

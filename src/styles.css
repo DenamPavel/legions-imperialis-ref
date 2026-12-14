@@ -271,6 +271,12 @@ body {
   color: var(--ink);
 }
 
+.toggle-btn.active {
+  background: var(--surface-active);
+  color: var(--signal);
+  border-color: rgba(var(--signal-rgb), 0.45);
+}
+
 /* Comparison Matrix */
 .table-wrap {
   background: var(--surface);

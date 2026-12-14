@@ -35,6 +35,7 @@ export function App() {
   const [search, setSearch] = useState('');
   const [faction, setFaction] = useState('All');
   const [role, setRole] = useState('All');
+  const [hideAircraft, setHideAircraft] = useState(false);
   const [range, setRange] = useState<number | 'optimal'>('optimal');
   const [order, setOrder] = useState<EvalOrder>('advance');
   const [sizeMode, setSizeMode] = useState<SizeMode>('base');
@@ -70,6 +71,9 @@ export function App() {
     return ALL_UNITS.filter((u) => {
       if (faction !== 'All' && u.faction !== faction) return false;
       if (role !== 'All' && u.role !== role) return false;
+      if (hideAircraft && (u.role === 'Air Support' || u.specialRules?.includes('Flyer'))) {
+        return false;
+      }
       if (q) {
         const inName = u.name.toLowerCase().includes(q);
         const inWeapon =
@@ -81,7 +85,7 @@ export function App() {
       }
       return true;
     });
-  }, [search, faction, role]);
+  }, [search, faction, role, hideAircraft]);
 
   const effectiveLoadouts = useMemo(() => {
     const map: Record<string, LoadoutSelection> = {};
@@ -199,10 +203,11 @@ export function App() {
     ...Object.keys(manualSizes),
   ]).size;
 
-  const hasActiveFilters = search !== '' || faction !== 'All' || role !== 'All';
+  const hasActiveFilters = search !== '' || faction !== 'All' || role !== 'All' || hideAircraft;
   const activeMobileControlCount =
     (faction !== 'All' ? 1 : 0) +
     (role !== 'All' ? 1 : 0) +
+    (hideAircraft ? 1 : 0) +
     (search.trim() !== '' ? 1 : 0);
 
   return (
@@ -273,7 +278,7 @@ export function App() {
 
         {filtersOpen && isPhoneLayout && <button type="button" className="sheet-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} />}
         <div id="toolbar-filters" className="toolbar-collapsible" ref={filterSheetRef} role={filtersOpen && isPhoneLayout ? 'dialog' : undefined} aria-modal={filtersOpen && isPhoneLayout ? true : undefined} aria-label={filtersOpen && isPhoneLayout ? 'Filters and comparison controls' : undefined}>
-          <div className="sheet-header"><h2>Filters</h2><button type="button" className="btn-ghost" onClick={() => { setSearch(''); setFaction('All'); setRole('All'); }}>Reset filters</button><button type="button" className="btn-ghost" onClick={() => setFiltersOpen(false)}>Done</button></div>
+          <div className="sheet-header"><h2>Filters</h2><button type="button" className="btn-ghost" onClick={() => { setSearch(''); setFaction('All'); setRole('All'); setHideAircraft(false); }}>Reset filters</button><button type="button" className="btn-ghost" onClick={() => setFiltersOpen(false)}>Done</button></div>
           <div className="toolbar-row">
             <div className="search-wrap desktop-only-search">
               <Search size={14} className="search-icon" aria-hidden="true" />
@@ -317,7 +322,11 @@ export function App() {
               className="select-input"
               aria-label="Role"
               value={role}
-              onChange={(e) => setRole(e.target.value)}
+              onChange={(e) => {
+                const nextRole = e.target.value;
+                setRole(nextRole);
+                if (nextRole === 'Air Support') setHideAircraft(false);
+              }}
             >
               {roles.map((r) => (
                 <option key={r} value={r}>
@@ -325,6 +334,19 @@ export function App() {
                 </option>
               ))}
             </select>
+
+            <button
+              type="button"
+              className={`btn-ghost toggle-btn ${hideAircraft ? 'active' : ''}`}
+              aria-pressed={hideAircraft}
+              onClick={() => {
+                const next = !hideAircraft;
+                setHideAircraft(next);
+                if (next && role === 'Air Support') setRole('All');
+              }}
+            >
+              Hide aircraft
+            </button>
 
             <div className="control-group control-group-loadouts">
               <span className="control-label">Loadouts</span>
@@ -377,6 +399,7 @@ export function App() {
                   setSearch('');
                   setFaction('All');
                   setRole('All');
+                  setHideAircraft(false);
                 }}
               >
                 Reset filters
@@ -472,7 +495,7 @@ export function App() {
         <label>Second target <select className="select-input" aria-label="Second target" value={secondaryTargetId === (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) ? '' : secondaryTargetId ?? ''} onChange={(event) => setSecondaryTargetId(event.target.value || null)}><option value="">None</option>{STANDARD_TARGETS.filter((target) => target.id !== (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId)).map((target) => <option key={target.id} value={target.id}>{target.name}</option>)}</select></label>
         <label>Sort <select className="select-input" aria-label="Sort results" value={sortKey === 'name' ? 'name' : sortKey === 'points' ? 'points' : 'target'} onChange={(event) => event.target.value === 'target' ? handleSort(typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) : handleSort(event.target.value)}><option value="target">Target ranking</option><option value="name">Name</option><option value="points">Points</option></select></label>
       </div>
-      <RankedResults rows={rows} targets={STANDARD_TARGETS} metric={metric} primaryTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} secondaryTargetId={secondaryTargetId} sortKey={sortKey} sortDir={sortDir} rangeLabel={range === 'optimal' ? 'Optimal' : `${range}"`} orderLabel={order.replace('_', ' ')} sizeLabel={sizeMode === 'max' ? 'Default size: Max' : 'Default size: Base'} presetLabel={preset === 'default' ? 'Default loadout' : preset === 'sorted_target' ? 'Best for sorted target' : preset.replace('_', ' ')} onSelect={setSelectedId} onResetFilters={() => { setSearch(''); setFaction('All'); setRole('All'); }} />
+      <RankedResults rows={rows} targets={STANDARD_TARGETS} metric={metric} primaryTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} secondaryTargetId={secondaryTargetId} sortKey={sortKey} sortDir={sortDir} rangeLabel={range === 'optimal' ? 'Optimal' : `${range}"`} orderLabel={order.replace('_', ' ')} sizeLabel={sizeMode === 'max' ? 'Default size: Max' : 'Default size: Base'} presetLabel={preset === 'default' ? 'Default loadout' : preset === 'sorted_target' ? 'Best for sorted target' : preset.replace('_', ' ')} onSelect={setSelectedId} onResetFilters={() => { setSearch(''); setFaction('All'); setRole('All'); setHideAircraft(false); }} />
       <ComparisonMatrix
         rows={rows}
         targets={STANDARD_TARGETS}
