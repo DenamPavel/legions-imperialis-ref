@@ -87,7 +87,7 @@ function parseTraits(raw: string | undefined): string[] {
   const trimmed = raw.trim();
   if (trimmed === '-' || trimmed === '–' || trimmed === '') return [];
   return trimmed
-    .split(',')
+    .split(/,\s*|(?<=\))\s+/)
     .map((t) => {
       const clean = t.trim();
       if (clean.toLowerCase() === 'ignore cover') return 'Ignores Cover';
