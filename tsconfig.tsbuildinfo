@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/data/targets.ts","./src/engine/calculator.test.ts","./src/engine/calculator.ts","./src/engine/optimizer.ts","./src/engine/types.ts","./src/ui/app.tsx","./src/ui/components/comparisonmatrix.tsx","./src/ui/components/unitdrawer.tsx","./scripts/import-bsdata.ts"],"version":"5.9.3"}

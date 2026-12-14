@@ -1,0 +1,328 @@
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+import unitsJson from '../data/units.json';
+import { STANDARD_TARGETS } from '../data/targets';
+import {
+  evaluateDetachment,
+  RANGE_BANDS,
+  resolveDetachmentLoadout,
+} from '../engine/calculator';
+import {
+  computePresetLoadout,
+  type LoadoutPreset,
+  type OptimizeGoal,
+} from '../engine/optimizer';
+import type {
+  Detachment,
+  EvalOrder,
+  LoadoutSelection,
+  MetricMode,
+} from '../engine/types';
+import {
+  ComparisonMatrix,
+  type MatrixRow,
+  type SortKey,
+} from './components/ComparisonMatrix';
+import { UnitDrawer } from './components/UnitDrawer';
+
+const ALL_UNITS = unitsJson as Detachment[];
+
+export function App() {
+  const [search, setSearch] = useState('');
+  const [faction, setFaction] = useState('All');
+  const [role, setRole] = useState('All');
+  const [range, setRange] = useState<number | 'optimal'>('optimal');
+  const [order, setOrder] = useState<EvalOrder>('advance');
+  const [metric, setMetric] = useState<MetricMode>('wounds_per_100');
+  const [preset, setPreset] = useState<LoadoutPreset>('default');
+  const [optimizeGoal, setOptimizeGoal] = useState<OptimizeGoal>('value');
+  const [sortKey, setSortKey] = useState<SortKey>('power-armour');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [manualLoadouts, setManualLoadouts] = useState<Record<string, LoadoutSelection>>(
+    {},
+  );
+
+  const roles = useMemo(
+    () => ['All', ...Array.from(new Set(ALL_UNITS.map((u) => u.role))).sort()],
+    [],
+  );
+
+  const filteredUnits = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return ALL_UNITS.filter((u) => {
+      if (faction !== 'All' && u.faction !== faction) return false;
+      if (role !== 'All' && u.role !== role) return false;
+      if (q) {
+        const inName = u.name.toLowerCase().includes(q);
+        const inWeapon =
+          u.fixedWeapons.some((w) => w.name.toLowerCase().includes(q)) ||
+          u.weaponSlots.some((s) =>
+            s.options.some((o) => o.name.toLowerCase().includes(q)),
+          );
+        if (!inName && !inWeapon) return false;
+      }
+      return true;
+    });
+  }, [search, faction, role]);
+
+  const effectiveLoadouts = useMemo(() => {
+    const map: Record<string, LoadoutSelection> = {};
+    for (const u of ALL_UNITS) {
+      if (manualLoadouts[u.id]) {
+        map[u.id] = manualLoadouts[u.id];
+      } else {
+        map[u.id] = computePresetLoadout(
+          u,
+          preset,
+          optimizeGoal,
+          range,
+          order,
+          STANDARD_TARGETS,
+          sortKey,
+        );
+      }
+    }
+    return map;
+  }, [manualLoadouts, preset, optimizeGoal, range, order, sortKey]);
+
+  const rows: MatrixRow[] = useMemo(() => {
+    return filteredUnits.map((detachment) => {
+      const loadout = effectiveLoadouts[detachment.id];
+      const { totalPoints } = resolveDetachmentLoadout(detachment, loadout);
+      const outputs: MatrixRow['outputs'] = {};
+      for (const target of STANDARD_TARGETS) {
+        outputs[target.id] = evaluateDetachment(
+          detachment,
+          target,
+          range,
+          order,
+          loadout,
+        );
+      }
+      return {
+        detachment,
+        totalPoints,
+        isCustomized: Boolean(manualLoadouts[detachment.id]),
+        outputs,
+      };
+    });
+  }, [filteredUnits, effectiveLoadouts, manualLoadouts, range, order]);
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir(key === 'name' ? 'asc' : 'desc');
+    }
+  };
+
+  const selectedUnit = useMemo(
+    () => ALL_UNITS.find((u) => u.id === selectedId) ?? null,
+    [selectedId],
+  );
+
+  const hasActiveFilters = search !== '' || faction !== 'All' || role !== 'All';
+
+  return (
+    <div className="app-shell">
+      <header className="app-header">
+        <h1>Legions Imperialis</h1>
+        <div className="segmented" role="group" aria-label="Output metric">
+          <button
+            className={metric === 'wounds_per_100' ? 'active' : ''}
+            onClick={() => setMetric('wounds_per_100')}
+          >
+            Wounds / 100 pts
+          </button>
+          <button
+            className={metric === 'wounds' ? 'active' : ''}
+            onClick={() => setMetric('wounds')}
+          >
+            Expected wounds
+          </button>
+          <button
+            className={metric === 'pts_per_pt' ? 'active' : ''}
+            onClick={() => setMetric('pts_per_pt')}
+          >
+            Pts killed / pt
+          </button>
+        </div>
+      </header>
+
+      <div className="toolbar">
+        <div className="toolbar-row">
+          <div className="search-wrap">
+            <Search size={14} className="search-icon" />
+            <input
+              type="search"
+              className="search-input"
+              placeholder="Search unit or weapon..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="segmented" role="group" aria-label="Faction">
+            {[
+              { label: 'All', value: 'All' },
+              { label: 'Astartes', value: 'Legiones Astartes' },
+              { label: 'Solar Auxilia', value: 'Solar Auxilia' },
+            ].map((f) => (
+              <button
+                key={f.value}
+                className={faction === f.value ? 'active' : ''}
+                onClick={() => setFaction(f.value)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <select
+            className="select-input"
+            aria-label="Role"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            {roles.map((r) => (
+              <option key={r} value={r}>
+                {r === 'All' ? 'All roles' : r}
+              </option>
+            ))}
+          </select>
+
+          <div className="control-group">
+            <span className="control-label">Loadouts</span>
+            <select
+              className="select-input"
+              aria-label="Loadout preset"
+              value={preset}
+              onChange={(e) => setPreset(e.target.value as LoadoutPreset)}
+            >
+              <option value="default">Default</option>
+              <option value="anti_infantry">Anti-Infantry</option>
+              <option value="anti_tank">Anti-Tank</option>
+              <option value="sorted_target">Best for sorted target</option>
+            </select>
+            {preset !== 'default' && (
+              <div className="segmented" role="group" aria-label="Optimize goal">
+                <button
+                  className={optimizeGoal === 'value' ? 'active' : ''}
+                  onClick={() => setOptimizeGoal('value')}
+                >
+                  Value
+                </button>
+                <button
+                  className={optimizeGoal === 'output' ? 'active' : ''}
+                  onClick={() => setOptimizeGoal('output')}
+                >
+                  Raw output
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="toolbar-spacer" />
+
+          {hasActiveFilters && (
+            <button
+              className="btn-ghost"
+              onClick={() => {
+                setSearch('');
+                setFaction('All');
+                setRole('All');
+              }}
+            >
+              Reset filters
+            </button>
+          )}
+          <span className="count-pill">
+            {rows.length} / {ALL_UNITS.length}
+          </span>
+        </div>
+
+        <div className="toolbar-row">
+          <div className="control-group">
+            <span className="control-label">Range</span>
+            <div className="segmented mono" role="group" aria-label="Range band">
+              <button
+                className={range === 'optimal' ? 'active' : ''}
+                onClick={() => setRange('optimal')}
+              >
+                Opt
+              </button>
+              {RANGE_BANDS.map((r) => (
+                <button
+                  key={r}
+                  className={range === r ? 'active' : ''}
+                  onClick={() => setRange(r)}
+                >
+                  {r}&quot;
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="control-group">
+            <span className="control-label">Order</span>
+            <div className="segmented" role="group" aria-label="Order">
+              {(
+                [
+                  { value: 'advance', label: 'Advance' },
+                  { value: 'first_fire', label: 'First fire' },
+                  { value: 'overwatch', label: 'Overwatch (-2)' },
+                  { value: 'march', label: 'March (PD)' },
+                ] as const
+              ).map((o) => (
+                <button
+                  key={o.value}
+                  className={order === o.value ? 'active' : ''}
+                  onClick={() => setOrder(o.value)}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ComparisonMatrix
+        rows={rows}
+        targets={STANDARD_TARGETS}
+        metric={metric}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        selectedId={selectedId}
+        onSort={handleSort}
+        onSelect={setSelectedId}
+      />
+
+      {selectedUnit && (
+        <UnitDrawer
+          detachment={selectedUnit}
+          targets={STANDARD_TARGETS}
+          range={range}
+          order={order}
+          metric={metric}
+          loadout={effectiveLoadouts[selectedUnit.id]}
+          isCustomized={Boolean(manualLoadouts[selectedUnit.id])}
+          onChangeLoadout={(next) =>
+            setManualLoadouts((prev) => ({ ...prev, [selectedUnit.id]: next }))
+          }
+          onResetLoadout={() =>
+            setManualLoadouts((prev) => {
+              const copy = { ...prev };
+              delete copy[selectedUnit.id];
+              return copy;
+            })
+          }
+          onChangeRange={setRange}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
+    </div>
+  );
+}

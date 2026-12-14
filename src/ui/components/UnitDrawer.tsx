@@ -1,0 +1,360 @@
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import {
+  evaluateDetachment,
+  evaluateRangeBands,
+  hasTrait,
+  resolveDetachmentLoadout,
+} from '../../engine/calculator';
+import type {
+  Detachment,
+  EvalOrder,
+  LoadoutSelection,
+  MetricMode,
+  TargetProfile,
+  WeaponOutput,
+  WeaponProfile,
+} from '../../engine/types';
+
+interface UnitDrawerProps {
+  detachment: Detachment;
+  targets: TargetProfile[];
+  range: number | 'optimal';
+  order: EvalOrder;
+  metric: MetricMode;
+  loadout: LoadoutSelection;
+  isCustomized: boolean;
+  onChangeLoadout: (next: LoadoutSelection) => void;
+  onResetLoadout: () => void;
+  onChangeRange: (r: number | 'optimal') => void;
+  onClose: () => void;
+}
+
+function summarizeWeapon(w: WeaponProfile): string {
+  if (w.range === null && w.dice === null) return 'Non-ranged / melee';
+  const rng = w.range !== null ? `${w.range}"` : '–';
+  const dice = w.rawDice ?? (w.dice !== null ? `${w.dice}` : '–');
+  const hit = w.toHit !== null ? `${w.toHit}+` : w.rawToHit ?? '–';
+  const ap = w.ap === 0 ? 'AP 0' : `AP ${w.ap}`;
+  return `${rng} · ${dice}d · ${hit} · ${ap}`;
+}
+
+function getZeroReason(wb: WeaponOutput, order: EvalOrder): string {
+  if (wb.weapon.range === null || wb.weapon.dice === null) return 'Non-ranged';
+  if (!wb.inRange) return 'Out of range';
+  if (order === 'march' && !hasTrait(wb.weapon, 'point defence')) return 'March (no PD)';
+  if (order === 'overwatch' && !wb.canFire) return 'No Overwatch';
+  if (wb.canFire && wb.expectedHits === 0) return 'Light vs S2+';
+  return '–';
+}
+
+export function UnitDrawer({
+  detachment,
+  targets,
+  range,
+  order,
+  metric,
+  loadout,
+  isCustomized,
+  onChangeLoadout,
+  onResetLoadout,
+  onChangeRange,
+  onClose,
+}: UnitDrawerProps) {
+  const [selectedTargetId, setSelectedTargetId] = useState<string>(
+    targets[1]?.id ?? targets[0].id,
+  );
+  const target = targets.find((t) => t.id === selectedTargetId) ?? targets[0];
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const { totalPoints } = resolveDetachmentLoadout(detachment, loadout);
+  const activeEval = evaluateDetachment(detachment, target, range, order, loadout);
+  const rangeBands = evaluateRangeBands(detachment, target, order, loadout);
+
+  const maxBandVal = Math.max(
+    0.01,
+    ...rangeBands.map((b) =>
+      metric === 'wounds'
+        ? b.expectedWounds
+        : metric === 'wounds_per_100'
+          ? b.woundsPer100Pts
+          : b.pointsKilledPerPoint,
+    ),
+  );
+
+  const selectOption = (slotId: string, optionId: string | null) => {
+    onChangeLoadout({ ...loadout, [slotId]: optionId });
+  };
+
+  return (
+    <div className="drawer-backdrop" onClick={onClose}>
+      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="drawer-header">
+          <div>
+            <h2>{detachment.name}</h2>
+            <div className="unit-meta">
+              {detachment.faction} · {detachment.role} · Scale {detachment.scale} ·{' '}
+              {detachment.baseModels} model{detachment.baseModels > 1 ? 's' : ''}
+            </div>
+          </div>
+          <div className="drawer-actions">
+            {isCustomized && (
+              <button className="btn-ghost" onClick={onResetLoadout}>
+                Reset loadout
+              </button>
+            )}
+            <button className="btn-ghost" onClick={onClose} aria-label="Close">
+              <X size={15} />
+            </button>
+          </div>
+        </div>
+
+        <div className="stats-strip">
+          <div className="stat-cell">
+            <span className="stat-label">Points</span>
+            <span
+              className={`stat-val ${totalPoints !== detachment.basePoints ? 'accent' : ''}`}
+            >
+              {totalPoints}
+            </span>
+          </div>
+          <div className="stat-cell">
+            <span className="stat-label">Move</span>
+            <span className="stat-val">{detachment.stats.move}</span>
+          </div>
+          <div className="stat-cell">
+            <span className="stat-label">Save</span>
+            <span className="stat-val">{detachment.stats.save}</span>
+          </div>
+          <div className="stat-cell">
+            <span className="stat-label">CAF</span>
+            <span className="stat-val">{detachment.stats.caf}</span>
+          </div>
+          <div className="stat-cell">
+            <span className="stat-label">Morale</span>
+            <span className="stat-val">{detachment.stats.morale}</span>
+          </div>
+          <div className="stat-cell">
+            <span className="stat-label">Wounds</span>
+            <span className="stat-val">{detachment.stats.wounds}</span>
+          </div>
+        </div>
+
+        {detachment.weaponSlots.length > 0 && (
+          <div>
+            <div className="section-head">
+              <h3>Weapon options</h3>
+            </div>
+            {detachment.weaponSlots.map((slot) => {
+              const current =
+                slot.id in loadout ? loadout[slot.id] : slot.defaultOptionId;
+              const isSingleToggle = slot.min === 0 && slot.options.length === 1;
+
+              if (isSingleToggle) {
+                const opt = slot.options[0];
+                const isOn = current === opt.id;
+                const delta = opt.pointsPerModel * detachment.baseModels;
+                return (
+                  <div className="slot-group" key={slot.id}>
+                    <button
+                      type="button"
+                      className={`option-card ${isOn ? 'active' : ''}`}
+                      style={{ width: '100%' }}
+                      onClick={() => selectOption(slot.id, isOn ? null : opt.id)}
+                    >
+                      <div className="option-card-top">
+                        <span className="option-name">
+                          {isOn ? '✓ ' : '+ '}
+                          {opt.name}
+                        </span>
+                        <span className={`option-pts ${delta > 0 ? 'paid' : ''}`}>
+                          {delta > 0 ? `+${delta} pts` : '+0'}
+                        </span>
+                      </div>
+                      {opt.weapons[0] && (
+                        <span className="option-stats">
+                          {summarizeWeapon(opt.weapons[0])}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="slot-group" key={slot.id}>
+                  <div className="slot-title">{slot.name}</div>
+                  <div className="option-grid">
+                    {slot.min === 0 && (
+                      <button
+                        type="button"
+                        className={`option-card ${current === null ? 'active' : ''}`}
+                        onClick={() => selectOption(slot.id, null)}
+                      >
+                        <div className="option-card-top">
+                          <span className="option-name">None</span>
+                          <span className="option-pts">+0</span>
+                        </div>
+                      </button>
+                    )}
+                    {slot.options.map((opt) => {
+                      const delta = opt.pointsPerModel * detachment.baseModels;
+                      return (
+                        <button
+                          type="button"
+                          key={opt.id}
+                          className={`option-card ${current === opt.id ? 'active' : ''}`}
+                          onClick={() => selectOption(slot.id, opt.id)}
+                        >
+                          <div className="option-card-top">
+                            <span className="option-name">{opt.name}</span>
+                            <span className={`option-pts ${delta > 0 ? 'paid' : ''}`}>
+                              {delta > 0 ? `+${delta} pts` : '+0'}
+                            </span>
+                          </div>
+                          {opt.weapons[0] && (
+                            <span className="option-stats">
+                              {summarizeWeapon(opt.weapons[0])}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div>
+          <div className="section-head">
+            <h3>Output by range band</h3>
+          </div>
+
+          <div className="target-strip">
+            {targets.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`target-chip ${t.id === target.id ? 'active' : ''}`}
+                onClick={() => setSelectedTargetId(t.id)}
+              >
+                {t.shortName}
+              </button>
+            ))}
+          </div>
+
+          <div className="range-bars">
+            {rangeBands.map((b) => {
+              const primaryVal =
+                metric === 'wounds'
+                  ? b.expectedWounds
+                  : metric === 'wounds_per_100'
+                    ? b.woundsPer100Pts
+                    : b.pointsKilledPerPoint;
+              const pct = (primaryVal / maxBandVal) * 100;
+              const isActive = range === b.range;
+              return (
+                <div
+                  className={`range-bar-row ${isActive ? 'active-band' : ''}`}
+                  key={b.range}
+                  onClick={() => onChangeRange(isActive ? 'optimal' : b.range)}
+                >
+                  <span className="num">{b.range}&quot;</span>
+                  <div className="bar-track">
+                    <div className="bar-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className="num" style={{ textAlign: 'right' }}>
+                    {b.expectedWounds > 0.001 ? `${b.expectedWounds.toFixed(2)} W` : '–'}
+                  </span>
+                  <span
+                    className="num"
+                    style={{ textAlign: 'right', color: 'var(--ink-muted)' }}
+                  >
+                    {b.woundsPer100Pts > 0.001
+                      ? `${b.woundsPer100Pts.toFixed(2)}/100`
+                      : '–'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="section-head">
+            <h3>
+              Weapon breakdown ({range === 'optimal' ? 'Optimal' : `${range}"`} vs.{' '}
+              {target.shortName})
+            </h3>
+          </div>
+          <table className="weapon-table">
+            <thead>
+              <tr>
+                <th>Weapon</th>
+                <th>Rng</th>
+                <th>Dice</th>
+                <th>Hit</th>
+                <th>AP</th>
+                <th>Hits</th>
+                <th>Fail sv</th>
+                <th>Exp. W</th>
+              </tr>
+            </thead>
+            <tbody>
+              {activeEval.weaponBreakdown.map((wb, idx) => (
+                <tr key={`${wb.weapon.id}-${idx}`}>
+                  <td>
+                    <div style={{ fontWeight: 500 }}>{wb.weapon.name}</div>
+                    {wb.weapon.traits.length > 0 && (
+                      <div className="trait-list">
+                        {wb.weapon.traits.map((tr) => (
+                          <span className="trait-tag" key={tr}>
+                            {tr}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </td>
+                  <td className="num">
+                    {wb.weapon.range !== null ? `${wb.weapon.range}"` : '–'}
+                  </td>
+                  <td className="num">{wb.weapon.rawDice ?? wb.weapon.dice ?? '–'}</td>
+                  <td className="num">
+                    {wb.weapon.toHit !== null
+                      ? `${wb.weapon.toHit}+`
+                      : wb.weapon.rawToHit ?? '–'}
+                  </td>
+                  <td className="num">{wb.weapon.ap === 0 ? '0' : wb.weapon.ap}</td>
+                  <td className="num">
+                    {wb.expectedHits > 0.001 ? wb.expectedHits.toFixed(2) : '–'}
+                  </td>
+                  <td className="num">
+                    {wb.expectedHits > 0.001
+                      ? `${Math.round(wb.failSaveProb * 100)}%`
+                      : '–'}
+                  </td>
+                  <td className="num">
+                    {wb.expectedWounds > 0.001 ? (
+                      <span className="num-hi">{wb.expectedWounds.toFixed(2)}</span>
+                    ) : (
+                      <span className="status-note">{getZeroReason(wb, order)}</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
