@@ -40,6 +40,7 @@ function formatMetric(val: number, metric: MetricMode): string {
 
 function targetSubLabel(t: TargetProfile): string {
   const sv = t.save ? `${t.save}+` : '–';
+  if (t.isStructure) return `${sv} ${t.wounds}W`;
   if (t.isFlyer) return `${sv}/${t.invuln ?? 5}+ Jink`;
   if (t.coverSave) return `${t.coverSave}+ cov ${t.hitPenalty}`;
   if (t.invuln) return `${sv}/${t.invuln}++`;

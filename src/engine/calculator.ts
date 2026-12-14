@@ -143,6 +143,17 @@ export function evaluateWeapon(
     }
   }
 
+  // Structure target exclusions: only Demolisher, Bunker Buster, or Bombing Run can damage Structures
+  if (target.isStructure) {
+    const canDamageStructure =
+      hasTrait(weapon, 'demolisher') ||
+      hasTrait(weapon, 'bunker buster') ||
+      isBombingRun;
+    if (!canDamageStructure) {
+      return { ...zero, inRange: true, canFire: false };
+    }
+  }
+
   // Flyer target exclusions
   if (target.isFlyer) {
     const blockedVsFlyer = isBarrage || hasTrait(weapon, 'blast') || isBombingRun || isFirestorm;
@@ -251,6 +262,7 @@ export function evaluateWeapon(
 
   let effectiveAp = weapon.ap;
   if (hasTrait(weapon, 'burrowing') && isScale2Plus) effectiveAp -= 1;
+  if (target.isStructure && hasTrait(weapon, 'bunker buster')) effectiveAp *= 2;
   if (isAntiTank && isInfantryOrCavalry) effectiveAp = 0;
   if (isLightAT && isScale2Plus) effectiveAp = 0;
   if (isLight && target.armoured) effectiveAp = 0;

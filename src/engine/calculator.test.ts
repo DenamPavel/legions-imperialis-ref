@@ -15,6 +15,7 @@ const lightVehicle = STANDARD_TARGETS.find((t) => t.id === 'light-vehicle')!;
 const heavyVehicle = STANDARD_TARGETS.find((t) => t.id === 'heavy-vehicle')!;
 const garrisoned = STANDARD_TARGETS.find((t) => t.id === 'garrisoned-infantry')!;
 const aircraft = STANDARD_TARGETS.find((t) => t.id === 'aircraft')!;
+const building = STANDARD_TARGETS.find((t) => t.id === 'building')!;
 
 describe('evaluateWeapon', () => {
   const bolter: WeaponProfile = {
@@ -291,6 +292,32 @@ describe('evaluateWeapon', () => {
 
     // Tracking Array grants Skyfire on First Fire (e.g. Deredeo Hellfire plasma / Anvilus autocannon)
     expect(evaluateWeapon(lascannon, 1, aircraft, 12, 'first_fire', undefined, ['Tracking Array']).expectedHits).toBeCloseTo(0.5, 5);
+  });
+
+  it('applies Building (Structure) rules: Demolisher/Bunker Buster only, Bunker Buster doubles AP', () => {
+    const demolisher: WeaponProfile = {
+      id: 'demo',
+      name: 'Demolisher cannon',
+      range: 12,
+      dice: 1,
+      toHit: 4,
+      ap: -3,
+      traits: ['Demolisher'],
+    };
+    const bunkerBuster: WeaponProfile = {
+      id: 'bb',
+      name: 'Dreadhammer',
+      range: 18,
+      dice: 1,
+      toHit: 3,
+      ap: -2,
+      traits: ['Bunker Buster'],
+    };
+    expect(evaluateWeapon(bolter, 1, building, 6, 'advance').expectedWounds).toBe(0);
+    // Demolisher AP -3 vs 3+ => 6+ save (fail 5/6)
+    expect(evaluateWeapon(demolisher, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(5 / 6, 5);
+    // Bunker Buster doubles AP -2 -> -4 vs 3+ => 7+ (no save, fail 1.0)
+    expect(evaluateWeapon(bunkerBuster, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(1, 5);
   });
 
   it('applies Power Capacitor (First Fire 2x dice), Heavy Barrage Overwatch block, Burrowing (+1 AP), and minRange', () => {

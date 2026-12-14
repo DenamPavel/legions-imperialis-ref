@@ -92,6 +92,8 @@ export interface TargetProfile {
   inStructure?: boolean;
   /** Target is a Flyer / Aircraft (non-Skyfire hits on 6+, Tracking re-rolls) */
   isFlyer?: boolean;
+  /** Target is a Structure / Building (only Demolisher, Bunker Buster, Bombing Run can damage) */
+  isStructure?: boolean;
   wounds: number;
   pointsPerModel: number;
 }
