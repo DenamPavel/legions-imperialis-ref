@@ -69,8 +69,13 @@ export function computePresetLoadout(
 
   const totalCombos = slotCandidates.reduce((acc, s) => acc * s.candidates.length, 1);
 
-  let bestLoadout: LoadoutSelection = { ...base };
-  const baseRes = evaluateDetachment(detachment, target, range, order, base, DEFAULT_ASSUMPTIONS, size);
+  const initialLoadout: LoadoutSelection = {};
+  for (const { slotId, candidates } of slotCandidates) {
+    initialLoadout[slotId] = candidates[0];
+  }
+
+  let bestLoadout: LoadoutSelection = { ...initialLoadout };
+  const baseRes = evaluateDetachment(detachment, target, range, order, initialLoadout, DEFAULT_ASSUMPTIONS, size);
   let bestScore = goal === 'value' ? baseRes.woundsPer100Pts : baseRes.expectedWounds;
   let bestPoints = baseRes.totalPoints;
 
@@ -82,7 +87,7 @@ export function computePresetLoadout(
 
   if (totalCombos <= 256) {
     // Exact cartesian search guarantees global optimum for value (wounds/pt)
-    const current: LoadoutSelection = { ...base };
+    const current: LoadoutSelection = { ...initialLoadout };
     const dfs = (idx: number) => {
       if (idx === slotCandidates.length) {
         const res = evaluateDetachment(detachment, target!, range, order, current, DEFAULT_ASSUMPTIONS, size);
