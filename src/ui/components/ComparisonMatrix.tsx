@@ -1,3 +1,4 @@
+// pattern: Imperative Shell
 import { useMemo } from 'react';
 import type {
   Detachment,
@@ -24,18 +25,39 @@ interface ComparisonMatrixProps {
   selectedId: string | null;
   onSort: (key: SortKey) => void;
   onSelect: (detachmentId: string) => void;
+  isMobile?: boolean;
 }
 
-function getMetricValue(out: DetachmentOutput, metric: MetricMode): number {
+export function getMetricValue(out: DetachmentOutput, metric: MetricMode): number {
   if (metric === 'wounds') return out.expectedWounds;
   if (metric === 'wounds_per_100') return out.woundsPer100Pts;
   return out.pointsKilledPerPoint;
 }
 
-function formatMetric(val: number, metric: MetricMode): string {
+export function formatMetric(val: number, metric: MetricMode): string {
   if (val <= 0.0001) return '–';
   if (metric === 'pts_per_pt') return `${val.toFixed(2)}×`;
   return val.toFixed(2);
+}
+
+export function sortRows(
+  rows: ReadonlyArray<MatrixRow>,
+  sortKey: SortKey,
+  sortDir: 'asc' | 'desc',
+  metric: MetricMode,
+): Array<MatrixRow> {
+  return [...rows].sort((a, b) => {
+    let cmp = 0;
+    if (sortKey === 'name') {
+      cmp = a.detachment.name.localeCompare(b.detachment.name);
+    } else if (sortKey === 'points') {
+      cmp = a.totalPoints - b.totalPoints;
+    } else {
+      cmp = getMetricValue(a.outputs[sortKey], metric) - getMetricValue(b.outputs[sortKey], metric);
+    }
+    if (Math.abs(cmp) < 1e-9) return a.detachment.name.localeCompare(b.detachment.name);
+    return sortDir === 'asc' ? cmp : -cmp;
+  });
 }
 
 function targetSubLabel(t: TargetProfile): string {
@@ -100,26 +122,10 @@ export function ComparisonMatrix({
     return { bg: undefined, cls: 'num' };
   };
 
-  const sortedRows = useMemo(() => {
-    const copy = [...rows];
-    copy.sort((a, b) => {
-      let cmp = 0;
-      if (sortKey === 'name') {
-        cmp = a.detachment.name.localeCompare(b.detachment.name);
-      } else if (sortKey === 'points') {
-        cmp = a.totalPoints - b.totalPoints;
-      } else {
-        const va = getMetricValue(a.outputs[sortKey], metric);
-        const vb = getMetricValue(b.outputs[sortKey], metric);
-        cmp = va - vb;
-      }
-      if (Math.abs(cmp) < 1e-9) {
-        return a.detachment.name.localeCompare(b.detachment.name);
-      }
-      return sortDir === 'asc' ? cmp : -cmp;
-    });
-    return copy;
-  }, [rows, sortKey, sortDir, metric]);
+  const sortedRows = useMemo(
+    () => sortRows(rows, sortKey, sortDir, metric),
+    [rows, sortKey, sortDir, metric],
+  );
 
   const renderCaret = (key: SortKey) =>
     sortKey === key ? (

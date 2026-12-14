@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+// pattern: Imperative Shell
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import {
   evaluateDetachment,
@@ -19,6 +20,7 @@ import type {
 interface UnitDrawerProps {
   detachment: Detachment;
   targets: TargetProfile[];
+  selectedTargetId: string;
   range: number | 'optimal';
   order: EvalOrder;
   metric: MetricMode;
@@ -51,6 +53,7 @@ function getZeroReason(wb: WeaponOutput, order: EvalOrder): string {
 export function UnitDrawer({
   detachment,
   targets,
+  selectedTargetId,
   range,
   order,
   metric,
@@ -61,24 +64,40 @@ export function UnitDrawer({
   onChangeRange,
   onClose,
 }: UnitDrawerProps) {
-  const [selectedTargetId, setSelectedTargetId] = useState<string>(
-    targets[1]?.id ?? targets[0].id,
-  );
   const target = targets.find((t) => t.id === selectedTargetId) ?? targets[0];
-
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(document.activeElement instanceof HTMLElement ? document.activeElement : null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current();
-    };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>('button, select, input, [tabindex]:not([tabindex="-1"])'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
+      openerRef.current?.focus();
     };
   }, []);
 
@@ -105,6 +124,7 @@ export function UnitDrawer({
     <div className="drawer-backdrop" onClick={onClose}>
       <div
         className="drawer-panel"
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-unit-title"
@@ -124,7 +144,7 @@ export function UnitDrawer({
                 Reset loadout
               </button>
             )}
-            <button type="button" className="btn-ghost" onClick={onClose} aria-label="Close">
+            <button type="button" className="btn-ghost drawer-close" ref={closeRef} onClick={onClose} aria-label="Close">
               <X size={15} aria-hidden="true" />
             </button>
           </div>
@@ -159,6 +179,11 @@ export function UnitDrawer({
             <span className="stat-label">Wounds</span>
             <span className="stat-val">{detachment.stats.wounds}</span>
           </div>
+        </div>
+
+        <div className="drawer-output-summary">
+          <div className="section-head"><h3>Current output vs. {target.shortName}</h3></div>
+          <div className="stats-strip output-context"><div className="stat-cell"><span className="stat-label">{metric === 'wounds' ? 'Expected wounds' : metric === 'wounds_per_100' ? 'Wounds per 100 points' : 'Points killed per point'}</span><span className="stat-val accent">{metric === 'wounds' ? activeEval.expectedWounds.toFixed(2) : metric === 'wounds_per_100' ? activeEval.woundsPer100Pts.toFixed(2) : `${activeEval.pointsKilledPerPoint.toFixed(2)}×`}</span></div><div className="stat-cell"><span className="stat-label">Range</span><span className="stat-val">{range === 'optimal' ? 'Optimal' : `${range}"`}</span></div><div className="stat-cell"><span className="stat-label">Order</span><span className="stat-val">{order.replace('_', ' ')}</span></div></div>
         </div>
 
         {detachment.weaponSlots.length > 0 && (
@@ -253,17 +278,9 @@ export function UnitDrawer({
             <h3>Output by range band</h3>
           </div>
 
-          <div className="target-strip">
-            {targets.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={`target-chip ${t.id === target.id ? 'active' : ''}`}
-                onClick={() => setSelectedTargetId(t.id)}
-              >
-                {t.shortName}
-              </button>
-            ))}
+          <p className="shared-range-note">Changing a range updates the shared comparison setting.</p>
+          <div className="target-strip" aria-label="Selected comparison target">
+            <span className="target-chip active">{target.name}</span>
           </div>
 
           <div className="range-bars">
@@ -321,6 +338,15 @@ export function UnitDrawer({
               Weapon breakdown ({range === 'optimal' ? 'Optimal' : `${range}"`} vs.{' '}
               {target.shortName})
             </h3>
+          </div>
+          <div className="weapon-cards">
+            {activeEval.weaponBreakdown.map((wb, idx) => (
+              <article className="weapon-card" key={`${wb.weapon.id}-${idx}`}>
+                <strong>{wb.weapon.name}</strong>
+                {wb.weapon.traits.length > 0 && <div className="trait-list">{wb.weapon.traits.map((trait) => <span className="trait-tag" key={trait}>{trait}</span>)}</div>}
+                <dl><div><dt>Range</dt><dd>{wb.weapon.range !== null ? `${wb.weapon.range}"` : '–'}</dd></div><div><dt>Dice</dt><dd>{wb.weapon.rawDice ?? wb.weapon.dice ?? '–'}</dd></div><div><dt>Hit</dt><dd>{wb.weapon.toHit !== null ? `${wb.weapon.toHit}+` : wb.weapon.rawToHit ?? '–'}</dd></div><div><dt>AP</dt><dd>{wb.weapon.ap === 0 ? '0' : wb.weapon.ap}</dd></div><div><dt>Expected hits</dt><dd>{wb.expectedHits > 0.001 ? wb.expectedHits.toFixed(2) : '–'}</dd></div><div><dt>Failed saves</dt><dd>{wb.expectedHits > 0.001 ? `${Math.round(wb.failSaveProb * 100)}%` : '–'}</dd></div><div><dt>Expected wounds</dt><dd>{wb.expectedWounds > 0.001 ? wb.expectedWounds.toFixed(2) : getZeroReason(wb, order)}</dd></div></dl>
+              </article>
+            ))}
           </div>
           <div className="weapon-table-wrap">
             <table className="weapon-table">

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+// pattern: Imperative Shell
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import unitsJson from '../data/units.json';
 import { STANDARD_TARGETS } from '../data/targets';
@@ -24,6 +25,7 @@ import {
   type SortKey,
 } from './components/ComparisonMatrix';
 import { UnitDrawer } from './components/UnitDrawer';
+import { RankedResults } from './components/RankedResults';
 
 const ALL_UNITS = unitsJson as Detachment[];
 
@@ -39,8 +41,14 @@ export function App() {
   const [sortKey, setSortKey] = useState<SortKey>('power-armour');
   const [lastSortedTargetId, setLastSortedTargetId] = useState<string>('power-armour');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
+  const [secondaryTargetId, setSecondaryTargetId] = useState<string | null>(null);
+  const [searchExpanded, setSearchExpanded] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterToggleRef = useRef<HTMLButtonElement>(null);
+  const filterSheetRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [isPhoneLayout, setIsPhoneLayout] = useState(false);
   const [manualLoadouts, setManualLoadouts] = useState<Record<string, LoadoutSelection>>(
     {},
   );
@@ -114,6 +122,51 @@ export function App() {
     });
   }, [filteredUnits, effectiveLoadouts, manualLoadouts, range, order]);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 768px)');
+    const updateLayout = () => {
+      setIsPhoneLayout(mediaQuery.matches);
+      if (!mediaQuery.matches) setFiltersOpen(false);
+    };
+    updateLayout();
+    mediaQuery.addEventListener('change', updateLayout);
+    return () => mediaQuery.removeEventListener('change', updateLayout);
+  }, []);
+
+  useEffect(() => {
+    if (searchExpanded) searchInputRef.current?.focus();
+  }, [searchExpanded]);
+
+  useEffect(() => {
+    if (!filtersOpen || !isPhoneLayout) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    filterSheetRef.current?.querySelector<HTMLElement>('button, select, input')?.focus();
+    const handleSheetKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFiltersOpen(false);
+      if (event.key === 'Tab' && filterSheetRef.current) {
+        const focusable = Array.from(filterSheetRef.current.querySelectorAll<HTMLElement>('button, select, input'));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (first && last && event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (first && last && !event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener('keydown', handleSheetKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleSheetKey);
+      filterToggleRef.current?.focus();
+    };
+  }, [filtersOpen]);
+
+  const selectRankingTarget = (targetId: string) => {
+    setLastSortedTargetId(targetId);
+    setSortKey(targetId);
+    setSortDir('desc');
+    setSecondaryTargetId((current) => current === targetId ? null : current);
+  };
+
   const handleSort = (key: SortKey) => {
     if (key !== 'name' && key !== 'points') {
       setLastSortedTargetId(key);
@@ -135,30 +188,30 @@ export function App() {
   const activeMobileControlCount =
     (faction !== 'All' ? 1 : 0) +
     (role !== 'All' ? 1 : 0) +
-    (preset !== 'default' ? 1 : 0) +
-    (range !== 'optimal' ? 1 : 0) +
-    (order !== 'advance' ? 1 : 0) +
-    (Object.keys(manualLoadouts).length > 0 ? 1 : 0);
+    (search.trim() !== '' ? 1 : 0);
 
   return (
     <div className="app-shell">
       <header className="app-header">
         <h1>Legions Imperialis</h1>
-        <div className="segmented" role="group" aria-label="Output metric">
+        <div className="segmented desktop-metric-control" role="group" aria-label="Output metric">
           <button
             className={metric === 'wounds_per_100' ? 'active' : ''}
+            aria-pressed={metric === 'wounds_per_100'}
             onClick={() => setMetric('wounds_per_100')}
           >
             Wounds / 100 pts
           </button>
           <button
             className={metric === 'wounds' ? 'active' : ''}
+            aria-pressed={metric === 'wounds'}
             onClick={() => setMetric('wounds')}
           >
             Expected wounds
           </button>
           <button
             className={metric === 'pts_per_pt' ? 'active' : ''}
+            aria-pressed={metric === 'pts_per_pt'}
             onClick={() => setMetric('pts_per_pt')}
           >
             Pts killed / pt
@@ -166,12 +219,15 @@ export function App() {
         </div>
       </header>
 
-      <div className={`toolbar ${filtersOpen ? 'filters-open' : ''}`}>
+      <div className={`toolbar ${filtersOpen && isPhoneLayout ? 'filters-open' : ''}`}>
         <div className="toolbar-mobile-bar">
-          <div className="search-wrap">
+          <span className="mobile-target-context">{STANDARD_TARGETS.find((target) => target.id === (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId))?.shortName ?? 'Power Armour'}</span>
+          <button type="button" className="btn-ghost mobile-search-toggle" aria-label="Search" aria-expanded={searchExpanded} onClick={() => setSearchExpanded((open) => !open)}><Search size={16} aria-hidden="true" /></button>
+          <div className={`search-wrap ${searchExpanded ? 'search-expanded' : ''}`}>
             <Search size={14} className="search-icon" aria-hidden="true" />
             <input
               type="search"
+              ref={searchInputRef}
               className="search-input"
               aria-label="Search unit or weapon"
               placeholder="Search unit or weapon..."
@@ -184,6 +240,7 @@ export function App() {
             className={`btn-ghost filter-toggle ${filtersOpen ? 'active' : ''}`}
             aria-expanded={filtersOpen}
             aria-controls="toolbar-filters"
+            ref={filterToggleRef}
             onClick={() => setFiltersOpen((open) => !open)}
           >
             <SlidersHorizontal size={14} aria-hidden="true" />
@@ -199,7 +256,9 @@ export function App() {
           </span>
         </div>
 
-        <div id="toolbar-filters" className="toolbar-collapsible">
+        {filtersOpen && isPhoneLayout && <button type="button" className="sheet-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} />}
+        <div id="toolbar-filters" className="toolbar-collapsible" ref={filterSheetRef} role={filtersOpen && isPhoneLayout ? 'dialog' : undefined} aria-modal={filtersOpen && isPhoneLayout ? true : undefined} aria-label={filtersOpen && isPhoneLayout ? 'Filters and comparison controls' : undefined}>
+          <div className="sheet-header"><h2>Filters</h2><button type="button" className="btn-ghost" onClick={() => { setSearch(''); setFaction('All'); setRole('All'); }}>Reset filters</button><button type="button" className="btn-ghost" onClick={() => setFiltersOpen(false)}>Done</button></div>
           <div className="toolbar-row">
             <div className="search-wrap desktop-only-search">
               <Search size={14} className="search-icon" aria-hidden="true" />
@@ -316,6 +375,7 @@ export function App() {
               <div className="segmented mono segmented-range" role="group" aria-label="Range band">
                 <button
                   className={range === 'optimal' ? 'active' : ''}
+                  aria-pressed={range === 'optimal'}
                   onClick={() => setRange('optimal')}
                 >
                   Opt
@@ -324,6 +384,7 @@ export function App() {
                   <button
                     key={r}
                     className={range === r ? 'active' : ''}
+                    aria-pressed={range === r}
                     onClick={() => setRange(r)}
                   >
                     {r}&quot;
@@ -346,6 +407,7 @@ export function App() {
                   <button
                     key={o.value}
                     className={order === o.value ? 'active' : ''}
+                    aria-pressed={order === o.value}
                     onClick={() => setOrder(o.value)}
                   >
                     {o.label}
@@ -357,6 +419,15 @@ export function App() {
         </div>
       </div>
 
+      <div className="mobile-comparison-controls">
+        <label className="metric-select-label">Metric <select className="select-input" aria-label="Output metric" value={metric} onChange={(event) => setMetric(event.target.value as MetricMode)}><option value="wounds_per_100">Wounds per 100 points</option><option value="wounds">Expected wounds</option><option value="pts_per_pt">Points killed per point</option></select></label>
+        <label className="range-select-label">Range <select className="select-input" aria-label="Range" value={range} onChange={(event) => setRange(event.target.value === 'optimal' ? 'optimal' : Number(event.target.value))}><option value="optimal">Optimal</option>{RANGE_BANDS.map((band) => <option key={band} value={band}>{band}&quot;</option>)}</select></label>
+        <details className="target-picker"><summary>Target profiles</summary><div className="target-picker-list">{STANDARD_TARGETS.map((target) => <button key={target.id} type="button" title={target.description} onClick={() => selectRankingTarget(target.id)}><strong>{target.name}</strong><span>{target.description}</span></button>)}</div></details>
+        <label>Target <select className="select-input" aria-label="Primary target" value={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} onChange={(event) => selectRankingTarget(event.target.value)}>{STANDARD_TARGETS.map((target) => <option key={target.id} value={target.id}>{target.name}</option>)}</select></label>
+        <label>Second target <select className="select-input" aria-label="Second target" value={secondaryTargetId === (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) ? '' : secondaryTargetId ?? ''} onChange={(event) => setSecondaryTargetId(event.target.value || null)}><option value="">None</option>{STANDARD_TARGETS.filter((target) => target.id !== (typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId)).map((target) => <option key={target.id} value={target.id}>{target.name}</option>)}</select></label>
+        <label>Sort <select className="select-input" aria-label="Sort results" value={sortKey === 'name' ? 'name' : sortKey === 'points' ? 'points' : 'target'} onChange={(event) => event.target.value === 'target' ? handleSort(typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId) : handleSort(event.target.value)}><option value="target">Target ranking</option><option value="name">Name</option><option value="points">Points</option></select></label>
+      </div>
+      <RankedResults rows={rows} targets={STANDARD_TARGETS} metric={metric} primaryTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId} secondaryTargetId={secondaryTargetId} sortKey={sortKey} sortDir={sortDir} rangeLabel={range === 'optimal' ? 'Optimal' : `${range}"`} orderLabel={order.replace('_', ' ')} presetLabel={preset === 'default' ? 'Default loadout' : preset === 'sorted_target' ? 'Best for sorted target' : preset.replace('_', ' ')} onSelect={setSelectedId} onResetFilters={() => { setSearch(''); setFaction('All'); setRole('All'); }} />
       <ComparisonMatrix
         rows={rows}
         targets={STANDARD_TARGETS}
@@ -372,6 +443,7 @@ export function App() {
         <UnitDrawer
           detachment={selectedUnit}
           targets={STANDARD_TARGETS}
+          selectedTargetId={typeof sortKey === 'string' && sortKey !== 'name' && sortKey !== 'points' ? sortKey : lastSortedTargetId}
           range={range}
           order={order}
           metric={metric}
