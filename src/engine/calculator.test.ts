@@ -295,8 +295,8 @@ describe('evaluateDetachment & imported dataset', () => {
     expect(out.woundsPer100Pts).toBeGreaterThan(0);
 
     const bands = evaluateRangeBands(predator!, lightVehicle, 'first_fire');
-    expect(bands).toHaveLength(6);
-    // Output at 6" should be >= output at 36"
-    expect(bands[0].expectedWounds).toBeGreaterThanOrEqual(bands[4].expectedWounds);
+    expect(bands).toHaveLength(7);
+    // Output at 4" should be >= output at 30"
+    expect(bands[0].expectedWounds).toBeGreaterThanOrEqual(bands[6].expectedWounds);
   });
 });

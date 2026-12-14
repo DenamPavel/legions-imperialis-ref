@@ -14,7 +14,7 @@ export const DEFAULT_ASSUMPTIONS: EvalAssumptions = {
   blast5Hits: 3.5,
 };
 
-export const RANGE_BANDS = [6, 12, 18, 24, 36, 48] as const;
+export const RANGE_BANDS = [4, 6, 8, 12, 16, 22, 30] as const;
 
 export function hasTrait(weapon: WeaponProfile, name: string): boolean {
   const needle = name.toLowerCase();

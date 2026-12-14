@@ -198,30 +198,30 @@ export function App() {
             <select
               className="select-input"
               aria-label="Loadout preset"
-              value={preset}
-              onChange={(e) => setPreset(e.target.value as LoadoutPreset)}
+              value={preset === 'default' ? 'default' : `${preset}:${optimizeGoal}`}
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v === 'default') {
+                  setPreset('default');
+                } else {
+                  const [p, g] = v.split(':') as [LoadoutPreset, OptimizeGoal];
+                  setPreset(p);
+                  setOptimizeGoal(g);
+                }
+              }}
             >
               <option value="default">Default</option>
-              <option value="anti_infantry">Anti-Infantry</option>
-              <option value="anti_tank">Anti-Tank</option>
-              <option value="sorted_target">Best for sorted target</option>
+              <optgroup label="Maximize value (per pt)">
+                <option value="anti_infantry:value">Anti-Infantry — Value</option>
+                <option value="anti_tank:value">Anti-Tank — Value</option>
+                <option value="sorted_target:value">Best for sorted target — Value</option>
+              </optgroup>
+              <optgroup label="Maximize raw output">
+                <option value="anti_infantry:output">Anti-Infantry — Raw output</option>
+                <option value="anti_tank:output">Anti-Tank — Raw output</option>
+                <option value="sorted_target:output">Best for sorted target — Raw output</option>
+              </optgroup>
             </select>
-            {preset !== 'default' && (
-              <div className="segmented" role="group" aria-label="Optimize goal">
-                <button
-                  className={optimizeGoal === 'value' ? 'active' : ''}
-                  onClick={() => setOptimizeGoal('value')}
-                >
-                  Value
-                </button>
-                <button
-                  className={optimizeGoal === 'output' ? 'active' : ''}
-                  onClick={() => setOptimizeGoal('output')}
-                >
-                  Raw output
-                </button>
-              </div>
-            )}
           </div>
 
           <div className="toolbar-spacer" />
