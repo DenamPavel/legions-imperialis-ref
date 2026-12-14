@@ -146,7 +146,7 @@ export function UnitDrawer({
           <div className="drawer-actions">
             {isCustomized && (
               <button type="button" className="btn-ghost" onClick={onResetLoadout}>
-                Reset loadout
+                Reset customization
               </button>
             )}
             <button type="button" className="btn-ghost drawer-close" ref={closeRef} onClick={onClose} aria-label="Close">

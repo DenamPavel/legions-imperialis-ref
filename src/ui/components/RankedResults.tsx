@@ -57,7 +57,7 @@ export function RankedResults({
           <button className="ranked-row" type="button" key={row.detachment.id} onClick={() => onSelect(row.detachment.id)}>
             <span className="ranked-name-line">
               <span className="ranked-name">{row.detachment.name}</span>
-              {row.isCustomized && <span className="custom-label">Custom loadout</span>}
+              {row.isCustomized && <span className="custom-label">Customized</span>}
             </span>
             <span className="ranked-meta">{row.detachment.faction === 'Legiones Astartes' ? 'Astartes' : row.detachment.faction} · {row.detachment.role} · {row.totalPoints} pts · {row.modelCount} model{row.modelCount > 1 ? 's' : ''}</span>
             <span className="ranked-values">

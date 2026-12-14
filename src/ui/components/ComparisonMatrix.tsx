@@ -186,7 +186,7 @@ export function ComparisonMatrix({
                   <div className="unit-name-row">
                     <span className="unit-name">{detachment.name}</span>
                     {row.isCustomized && (
-                      <span className="custom-dot" title="Custom loadout" />
+                      <span className="custom-dot" title="Customized" />
                     )}
                   </div>
                   <div className="unit-meta">

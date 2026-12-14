@@ -3,6 +3,7 @@ import {
   evaluateDetachment,
   evaluateRangeBands,
   evaluateWeapon,
+  resolveDetachmentLoadout,
 } from './calculator';
 import type { Detachment, WeaponProfile } from './types';
 import { STANDARD_TARGETS } from '../data/targets';
@@ -441,5 +442,24 @@ describe('evaluateDetachment & imported dataset', () => {
     expect(maxOut.expectedWounds).toBeCloseTo(baseOut.expectedWounds * 3, 5);
     // Bulk discount (70 -> 65 pts/model) increases efficiency per 100 pts
     expect(maxOut.woundsPer100Pts).toBeGreaterThan(baseOut.woundsPer100Pts);
+
+    const costedDetachment: Detachment = {
+      ...kratos!,
+      basePoints: 100,
+      baseModels: 2,
+      sizeTiers: [{ models: 2, basePoints: 100 }, { models: 4, basePoints: 180 }],
+      weaponSlots: [{
+        id: 'paid-option',
+        name: 'Paid option',
+        min: 0,
+        max: 1,
+        defaultOptionId: null,
+        options: [{ id: 'paid', name: 'Paid weapon', pointsPerModel: 5, weapons: [kratos!.fixedWeapons[0]] }],
+      }],
+    };
+    const basePaid = resolveDetachmentLoadout(costedDetachment, { 'paid-option': 'paid' }, 'base');
+    const maxPaid = resolveDetachmentLoadout(costedDetachment, { 'paid-option': 'paid' }, 'max');
+    expect(basePaid.totalPoints).toBe(110);
+    expect(maxPaid.totalPoints).toBe(200);
   });
 });

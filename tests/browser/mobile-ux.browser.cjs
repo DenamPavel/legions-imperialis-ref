@@ -32,6 +32,7 @@ async function run() {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(BASE_URL);
   await page.getByRole('button', { name: /Filters/ }).waitFor();
+  assert.match(await page.locator('.ranked-context').innerText(), /Default size: Base/);
 
   for (const width of [375, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
@@ -72,6 +73,32 @@ async function run() {
   await page.getByRole('button', { name: /Filters/ }).click();
   await page.getByRole('combobox', { name: 'Faction' }).selectOption('All');
   await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: /Filters/ }).click();
+  await page.getByRole('group', { name: 'Detachment size' }).getByRole('button', { name: 'Max' }).click();
+  await page.getByRole('button', { name: 'Done' }).click();
+  assert.match(await page.locator('.ranked-context').innerText(), /Default size: Max/);
+  const kratos = page.locator('.ranked-results:visible .ranked-row').filter({ has: page.locator('.ranked-name', { hasText: /^Legion Kratos Squadron$/ }) });
+  await kratos.click();
+  const sizeDrawer = page.getByRole('dialog');
+  await sizeDrawer.waitFor();
+  await sizeDrawer.getByRole('button', { name: '4 (270)' }).click();
+  assert.equal(await kratos.locator('.custom-label').innerText(), 'Customized');
+  await sizeDrawer.getByRole('button', { name: 'Reset customization' }).click();
+  assert.equal(await sizeDrawer.locator('.size-tier-picker button.active').innerText(), '6 (390)');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: /Filters/ }).click();
+  await page.getByRole('group', { name: 'Detachment size' }).getByRole('button', { name: 'Base' }).click();
+  await page.getByRole('button', { name: 'Done' }).click();
+  assert.match(await page.locator('.ranked-context').innerText(), /Default size: Base/);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const kratosMatrixRow = page.locator('.table-wrap:visible table.matrix tbody tr').filter({ has: page.locator('.unit-name', { hasText: /^Legion Kratos Squadron$/ }) });
+  await kratosMatrixRow.click();
+  await page.getByRole('dialog').getByRole('button', { name: '4 (270)' }).click();
+  assert.equal(await kratosMatrixRow.locator('.custom-dot').getAttribute('title'), 'Customized');
+  await page.getByRole('dialog').getByRole('button', { name: 'Reset customization' }).click();
+  assert.equal(await page.getByRole('dialog').locator('.size-tier-picker button.active').innerText(), '2 (140)');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
   const landRaider = page.locator('.ranked-results:visible .ranked-row').filter({ has: page.locator('.ranked-name', { hasText: /^Land Raider$/ }) });
   await landRaider.click();
   const drawer = page.getByRole('dialog');
@@ -83,6 +110,7 @@ async function run() {
   assert.match(await drawer.locator('.drawer-output-summary').innerText(), /12"/);
   await page.getByRole('button', { name: 'Close' }).click();
   assert.equal(await page.locator('.ranked-results:visible .ranked-row').filter({ hasText: 'Land Raider' }).locator('.custom-label').count(), 1);
+  assert.equal(await page.locator('.ranked-results:visible .ranked-row').filter({ hasText: 'Legion Kratos Squadron' }).locator('.custom-label').count(), 0);
   await page.setViewportSize({ width: 1280, height: 800 });
   assert.equal(await page.locator('table.matrix').isVisible(), true);
   assert.equal(await page.locator('.ranked-results').isVisible(), false);
