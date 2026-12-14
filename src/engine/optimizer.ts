@@ -38,10 +38,23 @@ export function computePresetLoadout(
   }
   target = target ?? targets[0];
 
+  const isRangedOption = (opt: Detachment['weaponSlots'][number]['options'][number]) =>
+    opt.weapons.some(
+      (w) =>
+        w.range !== null ||
+        w.dice !== null ||
+        w.traits.some((t) => {
+          const l = t.toLowerCase();
+          return l.startsWith('firestorm') || l.startsWith('bombing run');
+        }),
+    );
+
   const slotCandidates = detachment.weaponSlots.map((slot) => {
+    const rangedOpts = slot.options.filter(isRangedOption);
+    const usableOpts = rangedOpts.length > 0 ? rangedOpts : slot.options;
     const opts: Array<string | null> = [
       ...(slot.min === 0 ? [null] : []),
-      ...slot.options.map((o) => o.id),
+      ...usableOpts.map((o) => o.id),
     ];
     // Put default option first so ties naturally preserve default
     const defId = slot.defaultOptionId;
