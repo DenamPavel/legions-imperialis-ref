@@ -11510,7 +11510,11 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::8a23-a8e1-7d43-3bc1",
@@ -11553,7 +11557,11 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::af8c-96ee-119d-3a58",
@@ -11611,7 +11619,11 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::0201-32ed-f09c-06d0",
@@ -11694,7 +11706,11 @@
         "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::ec82-1c8f-b4ae-6744",
@@ -11769,7 +11785,11 @@
         "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::2bf3-65af-d5ee-9757",
@@ -11891,6 +11911,10 @@
           }
         ]
       }
+    ],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
     ]
   },
   {
@@ -11977,7 +12001,11 @@
         "rawAp": "-2"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::cc8e-6ce4-71bb-aa7e",
@@ -12085,6 +12113,10 @@
           }
         ]
       }
+    ],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
     ]
   },
   {
@@ -12228,7 +12260,11 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::e1cf-74e0-fc01-6c93",
@@ -12300,7 +12336,11 @@
         "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::f7a7-95d6-d7f2-18ee",
@@ -12371,7 +12411,11 @@
         "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::0fa8-1d01-f64a-6bc5",
@@ -12513,6 +12557,10 @@
           }
         ]
       }
+    ],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
     ]
   },
   {
@@ -12618,7 +12666,11 @@
         "rawAp": "-2"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::7c4d-f3ca-eba6-36f3",
@@ -12690,7 +12742,11 @@
         "rawAp": "-"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::d1c0-6f40-691e-d7be",
@@ -12780,7 +12836,11 @@
         "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
+    ]
   },
   {
     "id": "mechanicum-taghmata::3aa7-977a-ffc6-e08c",
@@ -12856,436 +12916,10 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::cfac-ce06-cbf6-cf7a",
-    "name": "Adsecularis Tech-thrall Covenant",
-    "faction": "Dark Mechanicum",
-    "role": "Core",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 40,
-    "baseModels": 5,
-    "sizeTiers": [
-      {
-        "models": 5,
-        "basePoints": 40
-      },
-      {
-        "models": 10,
-        "basePoints": 75
-      },
-      {
-        "models": 15,
-        "basePoints": 110
-      }
-    ],
-    "stats": {
-      "move": "5\"",
-      "save": "6+",
-      "caf": "1",
-      "morale": "-",
-      "wounds": 1
-    },
-    "fixedWeapons": [
-      {
-        "id": "2d5d-48eb-5c77-5cb0",
-        "name": "Las-locks",
-        "range": 6,
-        "dice": 1,
-        "toHit": 6,
-        "ap": 0,
-        "traits": [
-          "Light"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "1",
-        "rawToHit": "6+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::8a23-a8e1-7d43-3bc1",
-    "name": "Archmagos Prime",
-    "faction": "Dark Mechanicum",
-    "role": "HQ",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 25,
-    "baseModels": 1,
-    "stats": {
-      "move": "5\"",
-      "save": "4+",
-      "caf": "3",
-      "morale": "2+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Battlesmith",
-      "Commander",
-      "Cortex Controller",
-      "Invulnerable Save (X)",
-      "Masters of Machines"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "dea3-bf5b-5381-6435",
-        "name": "Volkite serpenta",
-        "range": 6,
-        "dice": 1,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Deflagrate",
-          "Light"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "1",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::af8c-96ee-119d-3a58",
-    "name": "Archmagos Prime on Abeyant",
-    "faction": "Dark Mechanicum",
-    "role": "HQ",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 45,
-    "baseModels": 1,
-    "stats": {
-      "move": "6\"",
-      "save": "4+",
-      "caf": "4",
-      "morale": "2+",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Battlesmith",
-      "Commander",
-      "Cortex Controller",
-      "Invulnerable Save (X)",
-      "Masters of Machines"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "f484-65d4-1fc9-0dfb",
-        "name": "Meltagun",
-        "range": 6,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -3,
-        "traits": [
-          "Anti-tank"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-3"
-      },
-      {
-        "id": "dea3-bf5b-5381-6435",
-        "name": "Volkite serpenta",
-        "range": 6,
-        "dice": 1,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Deflagrate",
-          "Light"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "1",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::0201-32ed-f09c-06d0",
-    "name": "Arlatax Battle-Automata Maniple",
-    "faction": "Dark Mechanicum",
-    "role": "Support",
-    "scale": 1,
-    "unitType": "walker",
-    "basePoints": 40,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 40
-      },
-      {
-        "models": 2,
-        "basePoints": 75
-      },
-      {
-        "models": 3,
-        "basePoints": 105
-      },
-      {
-        "models": 4,
-        "basePoints": 140
-      },
-      {
-        "models": 5,
-        "basePoints": 150
-      },
-      {
-        "models": 6,
-        "basePoints": 185
-      }
-    ],
-    "stats": {
-      "move": "7\"",
-      "save": "4+",
-      "caf": "6",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Armoured",
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Invulnerable Save (X)",
-      "Jump Packs"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "cb46-8408-eb93-bcbb",
-        "name": "Autocannon",
-        "range": 16,
-        "dice": 2,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "16\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "70ef-ef38-bfaa-521b",
-        "name": "Plasma cannon",
-        "range": 12,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::ec82-1c8f-b4ae-6744",
-    "name": "Castellax Battle-Automata Maniple",
-    "faction": "Dark Mechanicum",
-    "role": "Support",
-    "scale": 1,
-    "unitType": "walker",
-    "basePoints": 70,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 70
-      },
-      {
-        "models": 4,
-        "basePoints": 135
-      },
-      {
-        "models": 6,
-        "basePoints": 200
-      },
-      {
-        "models": 8,
-        "basePoints": 250
-      }
-    ],
-    "stats": {
-      "move": "5\"",
-      "save": "4+",
-      "caf": "4",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Armoured",
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Invulnerable Save (X)"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "70a6-1c7d-7e8d-07b8",
-        "name": "In-built bolters",
-        "range": 8,
-        "dice": 1,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Assault",
-          "Light"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "1",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      },
-      {
-        "id": "064f-1b46-1114-0c89",
-        "name": "Mauler bolt cannon",
-        "range": 8,
-        "dice": 3,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "3",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::2bf3-65af-d5ee-9757",
-    "name": "Domitar Battle-Automata Maniple",
-    "faction": "Dark Mechanicum",
-    "role": "Support",
-    "scale": 1,
-    "unitType": "walker",
-    "basePoints": 35,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 35
-      },
-      {
-        "models": 2,
-        "basePoints": 65
-      },
-      {
-        "models": 3,
-        "basePoints": 90
-      },
-      {
-        "models": 4,
-        "basePoints": 120
-      },
-      {
-        "models": 5,
-        "basePoints": 140
-      },
-      {
-        "models": 6,
-        "basePoints": 170
-      }
-    ],
-    "stats": {
-      "move": "5\"",
-      "save": "4+",
-      "caf": "4",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Armoured",
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Invulnerable Save (X)"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "32b9-e811-c6ef-fa8f",
-        "name": "Graviton hammers",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": -2,
-        "traits": [
-          "Wrecker (1)"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-2"
-      }
-    ],
-    "weaponSlots": [
-      {
-        "id": "mode-domitar-missile-launcher",
-        "name": "Domitar missile launcher mode",
-        "min": 1,
-        "max": 1,
-        "defaultOptionId": "14b3-8c10-2c51-ea9b",
-        "options": [
-          {
-            "id": "14b3-8c10-2c51-ea9b",
-            "name": "frag",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "14b3-8c10-2c51-ea9b",
-                "name": "Domitar missile launcher - frag",
-                "range": 20,
-                "dice": 1,
-                "toHit": 4,
-                "ap": 0,
-                "traits": [
-                  "Light",
-                  "Ignores Cover"
-                ],
-                "rawRange": "20\"",
-                "rawDice": "1",
-                "rawToHit": "4+",
-                "rawAp": "0"
-              }
-            ]
-          },
-          {
-            "id": "cfa5-dddb-6bec-ed34",
-            "name": "krak",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "cfa5-dddb-6bec-ed34",
-                "name": "Domitar missile launcher - krak",
-                "range": 20,
-                "dice": 1,
-                "toHit": 4,
-                "ap": -1,
-                "traits": [
-                  "Anti-tank"
-                ],
-                "rawRange": "20\"",
-                "rawDice": "1",
-                "rawToHit": "4+",
-                "rawAp": "-1"
-              }
-            ]
-          }
-        ]
-      }
+    "weaponSlots": [],
+    "factions": [
+      "Mechanicum Taghmata",
+      "Dark Mechanicum"
     ]
   },
   {
@@ -13527,343 +13161,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "dark-mechanicum::29ba-2b50-94bd-d82c",
-    "name": "Karacnos Assault Tank Squadron",
-    "faction": "Dark Mechanicum",
-    "role": "Battle Tank",
-    "scale": 2,
-    "unitType": "vehicle",
-    "basePoints": 40,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 40
-      },
-      {
-        "models": 2,
-        "basePoints": 75
-      },
-      {
-        "models": 3,
-        "basePoints": 110
-      },
-      {
-        "models": 4,
-        "basePoints": 140
-      }
-    ],
-    "stats": {
-      "move": "8\"",
-      "save": "3+",
-      "caf": "0",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "fixedWeapons": [
-      {
-        "id": "6de4-ec80-2ceb-f368",
-        "name": "Lightning locks",
-        "range": 12,
-        "dice": 2,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Point Defence"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "1"
-      },
-      {
-        "id": "e58f-785d-350a-2d1c",
-        "name": "Karacnos mortar battery",
-        "range": 30,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Barrage",
-          "Ignores Cover"
-        ],
-        "rawRange": "30\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "c55d-7de9-9bcf-4187",
-        "name": "Shock ram",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": -2,
-        "traits": [
-          "Wrecker (2)"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-2"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::cc8e-6ce4-71bb-aa7e",
-    "name": "Krios Battle Tank Squadron",
-    "faction": "Dark Mechanicum",
-    "role": "Battle Tank",
-    "scale": 2,
-    "unitType": "vehicle",
-    "basePoints": 100,
-    "baseModels": 3,
-    "sizeTiers": [
-      {
-        "models": 3,
-        "basePoints": 100
-      },
-      {
-        "models": 6,
-        "basePoints": 190
-      },
-      {
-        "models": 9,
-        "basePoints": 270
-      }
-    ],
-    "stats": {
-      "move": "8\"",
-      "save": "3+",
-      "caf": "0",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "fixedWeapons": [
-      {
-        "id": "c5f7-a005-5a5f-a13d",
-        "name": "Volkite caliver sponsons",
-        "range": 12,
-        "dice": 1,
-        "toHit": 4,
-        "ap": 0,
-        "traits": [
-          "Accurate",
-          "Deflagrate",
-          "Light",
-          "Point Defence"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": [
-      {
-        "id": "74a6-be02-b438-021e",
-        "name": "Turret Weapon",
-        "min": 1,
-        "max": 1,
-        "defaultOptionId": "2c42-5b80-531c-578d",
-        "options": [
-          {
-            "id": "2c42-5b80-531c-578d",
-            "name": "Krios lightning cannon",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "7451-ac3c-ff87-9146",
-                "name": "Krios lightning cannon",
-                "range": 22,
-                "dice": 2,
-                "toHit": 5,
-                "ap": -2,
-                "traits": [
-                  "Arc (Front)"
-                ],
-                "rawRange": "22\"",
-                "rawDice": "2",
-                "rawToHit": "5+",
-                "rawAp": "-2"
-              }
-            ]
-          },
-          {
-            "id": "736c-61ec-4eb4-c69c",
-            "name": "Irad scourer",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "cc7f-d209-8c49-1eb0",
-                "name": "Irad scourer",
-                "range": 16,
-                "dice": 2,
-                "toHit": 4,
-                "ap": -2,
-                "traits": [
-                  "Arc (Front)",
-                  "Light AT",
-                  "Ignores Cover"
-                ],
-                "rawRange": "16\"",
-                "rawDice": "2",
-                "rawToHit": "4+",
-                "rawAp": "-2"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dark-mechanicum::f907-408a-8d70-f5f4",
-    "name": "Myrmidon Destructor Host",
-    "faction": "Dark Mechanicum",
-    "role": "Support",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 30,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 30
-      },
-      {
-        "models": 4,
-        "basePoints": 55
-      },
-      {
-        "models": 6,
-        "basePoints": 80
-      },
-      {
-        "models": 8,
-        "basePoints": 105
-      }
-    ],
-    "stats": {
-      "move": "5\"",
-      "save": "4+",
-      "caf": "3",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Implacable"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "9b24-5d13-5e23-09bc",
-        "name": "Conversion beamers",
-        "minRange": 4,
-        "range": 22,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -2,
-        "traits": [],
-        "rawRange": "4-22\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-2"
-      },
-      {
-        "id": "00b5-ba25-ad2f-b8ec",
-        "name": "Myrmidon volkites",
-        "range": 12,
-        "dice": 2,
-        "toHit": 4,
-        "ap": 0,
-        "traits": [
-          "Deflagrate",
-          "Light"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::e1cf-74e0-fc01-6c93",
-    "name": "Myrmidon Secutor Host",
-    "faction": "Dark Mechanicum",
-    "role": "Support",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 30,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 30
-      },
-      {
-        "models": 4,
-        "basePoints": 55
-      },
-      {
-        "models": 6,
-        "basePoints": 80
-      },
-      {
-        "models": 8,
-        "basePoints": 105
-      }
-    ],
-    "stats": {
-      "move": "5\"",
-      "save": "4+",
-      "caf": "6",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Implacable"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "130b-1fd8-de99-ce13",
-        "name": "Maxima bolters",
-        "range": 8,
-        "dice": 2,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Assault",
-          "Light"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      },
-      {
-        "id": "2134-804d-1066-fc44",
-        "name": "Myrmidon plasma-fusil",
-        "range": 10,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "10\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": []
   },
   {
     "id": "dark-mechanicum::86f2-eb96-d700-b06b",
@@ -14314,562 +13611,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "dark-mechanicum::f7a7-95d6-d7f2-18ee",
-    "name": "Thallax Cohort",
-    "faction": "Dark Mechanicum",
-    "role": "Core",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 25,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 25
-      },
-      {
-        "models": 4,
-        "basePoints": 45
-      },
-      {
-        "models": 6,
-        "basePoints": 65
-      },
-      {
-        "models": 8,
-        "basePoints": 85
-      }
-    ],
-    "stats": {
-      "move": "7\"",
-      "save": "5+",
-      "caf": "1",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Jump Packs"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "5469-e299-ae66-84d4",
-        "name": "Multi-melta",
-        "range": 6,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -3,
-        "traits": [
-          "Anti-tank"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-3"
-      },
-      {
-        "id": "82f2-f14d-b894-a6d4",
-        "name": "Lightning guns",
-        "range": 8,
-        "dice": 2,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::0fa8-1d01-f64a-6bc5",
-    "name": "Thanatar Siege-Automata Maniple",
-    "faction": "Dark Mechanicum",
-    "role": "Bastion",
-    "scale": 1,
-    "unitType": "walker",
-    "basePoints": 110,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 110
-      },
-      {
-        "models": 3,
-        "basePoints": 160
-      },
-      {
-        "models": 4,
-        "basePoints": 210
-      },
-      {
-        "models": 5,
-        "basePoints": 260
-      },
-      {
-        "models": 6,
-        "basePoints": 295
-      },
-      {
-        "models": 7,
-        "basePoints": 345
-      },
-      {
-        "models": 8,
-        "basePoints": 395
-      }
-    ],
-    "stats": {
-      "move": "4\"",
-      "save": "4+",
-      "caf": "4",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Armoured",
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Invulnerable Save (X)"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "064f-1b46-1114-0c89",
-        "name": "Mauler bolt cannon",
-        "range": 8,
-        "dice": 3,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "3",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": [
-      {
-        "id": "c2c4-ce3b-3c46-cb36",
-        "name": "Main Weapon",
-        "min": 1,
-        "max": 1,
-        "defaultOptionId": "216d-866c-e92b-0b50",
-        "options": [
-          {
-            "id": "216d-866c-e92b-0b50",
-            "name": "Sollex heavy-las and graviton ram",
-            "pointsPerModel": 5,
-            "weapons": [
-              {
-                "id": "9e20-215f-721a-3fea",
-                "name": "Sollex heavy-las",
-                "range": 22,
-                "dice": 1,
-                "toHit": 4,
-                "ap": -1,
-                "traits": [
-                  "Armourbane"
-                ],
-                "rawRange": "22\"",
-                "rawDice": "1",
-                "rawToHit": "4+",
-                "rawAp": "-1"
-              },
-              {
-                "id": "2003-98b2-d9d5-fe5b",
-                "name": "Graviton ram",
-                "range": null,
-                "dice": null,
-                "toHit": null,
-                "ap": 0,
-                "traits": [
-                  "Wrecker (2)"
-                ],
-                "rawRange": "-",
-                "rawDice": "-",
-                "rawToHit": "-",
-                "rawAp": "-"
-              }
-            ]
-          },
-          {
-            "id": "1ffe-6e39-2c9a-9cf8",
-            "name": "Plasma mortar",
-            "pointsPerModel": 0,
-            "weapons": [
-              {
-                "id": "4403-e74a-b01c-e7f8",
-                "name": "Plasma mortar",
-                "range": 18,
-                "dice": 1,
-                "toHit": 3,
-                "ap": -3,
-                "traits": [
-                  "Barrage",
-                  "Demolisher",
-                  "Ignores Cover"
-                ],
-                "rawRange": "18\"",
-                "rawDice": "1",
-                "rawToHit": "3+",
-                "rawAp": "-3"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dark-mechanicum::079e-ed76-42fa-cae9",
-    "name": "Triaros Armoured Conveyor",
-    "faction": "Dark Mechanicum",
-    "role": "Transport",
-    "scale": 2,
-    "unitType": "vehicle",
-    "basePoints": 22,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 22
-      },
-      {
-        "models": 2,
-        "basePoints": 44
-      },
-      {
-        "models": 3,
-        "basePoints": 66
-      },
-      {
-        "models": 4,
-        "basePoints": 88
-      },
-      {
-        "models": 5,
-        "basePoints": 110
-      },
-      {
-        "models": 6,
-        "basePoints": 132
-      },
-      {
-        "models": 7,
-        "basePoints": 154
-      },
-      {
-        "models": 8,
-        "basePoints": 176
-      }
-    ],
-    "stats": {
-      "move": "8\"",
-      "save": "3+",
-      "caf": "0",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Transport (X)"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "eee1-b8e0-436d-4d3d",
-        "name": "Twin-linked volkite calivers",
-        "range": 12,
-        "dice": 1,
-        "toHit": 4,
-        "ap": 0,
-        "traits": [
-          "Accurate",
-          "Deflagrate",
-          "Light"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "0"
-      },
-      {
-        "id": "2388-649f-23ca-f84c",
-        "name": "Twin-linked mauler bolt cannon",
-        "range": 8,
-        "dice": 3,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Light AT"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "3",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "c55d-7de9-9bcf-4187",
-        "name": "Shock ram",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": -2,
-        "traits": [
-          "Wrecker (2)"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-2"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::7c4d-f3ca-eba6-36f3",
-    "name": "Ursarax Cohort",
-    "faction": "Dark Mechanicum",
-    "role": "Vanguard",
-    "scale": 1,
-    "unitType": "infantry",
-    "basePoints": 30,
-    "baseModels": 2,
-    "sizeTiers": [
-      {
-        "models": 2,
-        "basePoints": 30
-      },
-      {
-        "models": 4,
-        "basePoints": 55
-      },
-      {
-        "models": 6,
-        "basePoints": 80
-      },
-      {
-        "models": 8,
-        "basePoints": 105
-      }
-    ],
-    "stats": {
-      "move": "7\"",
-      "save": "5+",
-      "caf": "3",
-      "morale": "3+",
-      "wounds": 1
-    },
-    "specialRules": [
-      "Jump Packs"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "f173-cfe0-f232-2223",
-        "name": "Volkite incinerators",
-        "range": 6,
-        "dice": 2,
-        "toHit": 5,
-        "ap": 0,
-        "traits": [
-          "Deflagrate",
-          "Light"
-        ],
-        "rawRange": "6\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "0"
-      },
-      {
-        "id": "7d0c-2c3e-d68a-2d74",
-        "name": "Ursarax claws",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": 0,
-        "traits": [
-          "Rend"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::d1c0-6f40-691e-d7be",
-    "name": "Vorax Battle-Automata Maniple",
-    "faction": "Dark Mechanicum",
-    "role": "Vanguard",
-    "scale": 1,
-    "unitType": "walker",
-    "basePoints": 40,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 40
-      },
-      {
-        "models": 2,
-        "basePoints": 75
-      },
-      {
-        "models": 3,
-        "basePoints": 110
-      },
-      {
-        "models": 4,
-        "basePoints": 145
-      }
-    ],
-    "stats": {
-      "move": "7\"",
-      "save": "4+",
-      "caf": "3",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Forward Deployment",
-      "Invulnerable Save (X)"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "0637-cc9c-2081-6418",
-        "name": "Rotor cannon",
-        "range": 12,
-        "dice": 3,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light",
-          "Rapid Fire"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "3",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "a3f0-089d-0aa0-e341",
-        "name": "Power blade arrays",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": 0,
-        "traits": [
-          "Rend"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-"
-      },
-      {
-        "id": "82f2-f14d-b894-a6d4",
-        "name": "Lightning guns",
-        "range": 8,
-        "dice": 2,
-        "toHit": 5,
-        "ap": -1,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "2",
-        "rawToHit": "5+",
-        "rawAp": "-1"
-      }
-    ],
-    "weaponSlots": []
-  },
-  {
-    "id": "dark-mechanicum::3aa7-977a-ffc6-e08c",
-    "name": "Vultarax Stratos-Automata Squadron",
-    "faction": "Dark Mechanicum",
-    "role": "Vanguard",
-    "scale": 1,
-    "unitType": "cavalry",
-    "basePoints": 35,
-    "baseModels": 1,
-    "sizeTiers": [
-      {
-        "models": 1,
-        "basePoints": 35
-      },
-      {
-        "models": 2,
-        "basePoints": 65
-      },
-      {
-        "models": 3,
-        "basePoints": 95
-      },
-      {
-        "models": 4,
-        "basePoints": 120
-      }
-    ],
-    "stats": {
-      "move": "9\"",
-      "save": "4+",
-      "caf": "2",
-      "morale": "-",
-      "wounds": 2
-    },
-    "specialRules": [
-      "Armoured",
-      "Cybernetica Cortex (X)",
-      "Dread Aura (X)",
-      "Invulnerable Save (X)",
-      "Outflank",
-      "Skimmer"
-    ],
-    "fixedWeapons": [
-      {
-        "id": "c1cd-2b40-8642-687c",
-        "name": "Arc blasters",
-        "range": 10,
-        "dice": 2,
-        "toHit": 4,
-        "ap": 0,
-        "traits": [
-          "Neutron-flux"
-        ],
-        "rawRange": "10\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "0"
-      },
-      {
-        "id": "8ea7-49a8-d1e3-e017",
-        "name": "Vultarax missile launcher",
-        "range": 15,
-        "dice": 2,
-        "toHit": 4,
-        "ap": 0,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "15\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "0"
-      }
-    ],
-    "weaponSlots": []
   },
   {
     "id": "knight-household::46d4-5713-3d1d-e943",

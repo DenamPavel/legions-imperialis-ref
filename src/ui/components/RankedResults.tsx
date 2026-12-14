@@ -59,7 +59,7 @@ export function RankedResults({
               <span className="ranked-name">{row.detachment.name}</span>
               {row.isCustomized && <span className="custom-label">Customized</span>}
             </span>
-            <span className="ranked-meta">{row.detachment.faction === 'Legiones Astartes' ? 'Astartes' : row.detachment.faction} · {row.detachment.role} · {row.totalPoints} pts · {row.modelCount} model{row.modelCount > 1 ? 's' : ''}</span>
+            <span className="ranked-meta">{row.detachment.factions && row.detachment.factions.length > 1 ? row.detachment.factions.map((f) => f === 'Mechanicum Taghmata' ? 'Mechanicum' : f === 'Dark Mechanicum' ? 'Dark Mech' : f).join(' / ') : row.detachment.faction === 'Legiones Astartes' ? 'Astartes' : row.detachment.faction} · {row.detachment.role} · {row.totalPoints} pts · {row.modelCount} model{row.modelCount > 1 ? 's' : ''}</span>
             <span className="ranked-values">
               <span className="ranked-value"><span className="ranked-target">{primaryTarget.shortName} · {metricLabel}</span><strong>{formatMetric(primaryValue, metric)}</strong></span>
               {secondaryTarget && <span className="ranked-value secondary"><span className="ranked-target">{secondaryTarget.shortName}</span><strong>{formatMetric(secondaryValue ?? 0, metric)}</strong></span>}

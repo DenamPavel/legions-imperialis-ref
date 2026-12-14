@@ -31,6 +31,11 @@ import { RankedResults } from './components/RankedResults';
 
 const ALL_UNITS = unitsJson as Detachment[];
 
+function matchesFaction(u: Detachment, faction: string): boolean {
+  if (faction === 'All') return true;
+  return u.factions ? u.factions.includes(faction) : u.faction === faction;
+}
+
 export function App() {
   const [search, setSearch] = useState('');
   const [faction, setFaction] = useState('All');
@@ -62,14 +67,14 @@ export function App() {
     const scoped =
       faction === 'All'
         ? ALL_UNITS
-        : ALL_UNITS.filter((u) => u.faction === faction);
+        : ALL_UNITS.filter((u) => matchesFaction(u, faction));
     return ['All', ...Array.from(new Set(scoped.map((u) => u.role))).sort()];
   }, [faction]);
 
   const filteredUnits = useMemo(() => {
     const q = search.trim().toLowerCase();
     return ALL_UNITS.filter((u) => {
-      if (faction !== 'All' && u.faction !== faction) return false;
+      if (!matchesFaction(u, faction)) return false;
       if (role !== 'All' && u.role !== role) return false;
       if (hideAircraft && (u.role === 'Air Support' || u.specialRules?.includes('Flyer'))) {
         return false;
@@ -301,9 +306,7 @@ export function App() {
                 setFaction(nextFaction);
                 if (role !== 'All') {
                   const hasRole = ALL_UNITS.some(
-                    (u) =>
-                      (nextFaction === 'All' || u.faction === nextFaction) &&
-                      u.role === role,
+                    (u) => matchesFaction(u, nextFaction) && u.role === role,
                   );
                   if (!hasRole) setRole('All');
                 }

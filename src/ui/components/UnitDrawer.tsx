@@ -139,8 +139,11 @@ export function UnitDrawer({
           <div>
             <h2 id="drawer-unit-title">{detachment.name}</h2>
             <div className="unit-meta">
-              {detachment.faction} · {detachment.role} · Scale {detachment.scale} ·{' '}
-              {modelCount} model{modelCount > 1 ? 's' : ''}
+              {detachment.factions && detachment.factions.length > 1
+                ? detachment.factions.join(' / ')
+                : detachment.faction}{' '}
+              · {detachment.role} · Scale {detachment.scale} · {modelCount} model
+              {modelCount > 1 ? 's' : ''}
             </div>
           </div>
           <div className="drawer-actions">

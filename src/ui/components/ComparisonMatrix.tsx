@@ -61,6 +61,23 @@ export function sortRows(
   });
 }
 
+function formatFactionShort(detachment: Detachment): string {
+  if (detachment.factions && detachment.factions.length > 1) {
+    return detachment.factions
+      .map((f) =>
+        f === 'Legiones Astartes'
+          ? 'Astartes'
+          : f === 'Mechanicum Taghmata'
+            ? 'Mechanicum'
+            : f === 'Dark Mechanicum'
+              ? 'Dark Mech'
+              : f,
+      )
+      .join(' / ');
+  }
+  return detachment.faction === 'Legiones Astartes' ? 'Astartes' : detachment.faction;
+}
+
 function targetSubLabel(t: TargetProfile): string {
   const sv = t.save ? `${t.save}+` : '–';
   if (t.isStructure) return `${sv} ${t.wounds}W`;
@@ -190,8 +207,7 @@ export function ComparisonMatrix({
                     )}
                   </div>
                   <div className="unit-meta">
-                    {detachment.faction === 'Legiones Astartes' ? 'Astartes' : detachment.faction} ·{' '}
-                    {detachment.role}
+                    {formatFactionShort(detachment)} · {detachment.role}
                     {detachment.weaponSlots.length > 0
                       ? ` · ${detachment.weaponSlots.length} slot${detachment.weaponSlots.length > 1 ? 's' : ''}`
                       : ''}

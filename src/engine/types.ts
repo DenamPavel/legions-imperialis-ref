@@ -65,6 +65,8 @@ export interface Detachment {
   id: string;
   name: string;
   faction: string;
+  /** All factions that share this exact detachment profile (present when > 1) */
+  factions?: string[];
   role: string;
   scale: Scale;
   unitType: UnitType;

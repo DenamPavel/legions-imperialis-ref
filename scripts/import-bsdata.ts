@@ -1145,6 +1145,33 @@ function extractCatalogue(catPath: string, faction: string, libPaths: string[] =
   return detachments.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+function signatureForDedup(d: Detachment): string {
+  const { id: _id, faction: _faction, factions: _factions, ...rest } = d;
+  return JSON.stringify(rest);
+}
+
+function collapseSharedDetachments(detachments: Detachment[]): Detachment[] {
+  const merged: Detachment[] = [];
+  const byKey = new Map<string, Detachment>();
+
+  for (const d of detachments) {
+    const key = `${d.name}::${signatureForDedup(d)}`;
+    const existing = byKey.get(key);
+    if (existing) {
+      const list = existing.factions ?? [existing.faction];
+      if (!list.includes(d.faction)) {
+        list.push(d.faction);
+      }
+      existing.factions = list;
+    } else {
+      const copy: Detachment = { ...d };
+      byKey.set(key, copy);
+      merged.push(copy);
+    }
+  }
+  return merged;
+}
+
 function main() {
   const bsdataDir = path.resolve(process.cwd(), 'data-source/bsdata');
   const allDetachments: Detachment[] = [];
@@ -1161,11 +1188,14 @@ function main() {
     allDetachments.push(...parsed);
   }
 
+  const collapsed = collapseSharedDetachments(allDetachments);
   const outDir = path.resolve(process.cwd(), 'src/data');
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, 'units.json');
-  fs.writeFileSync(outPath, JSON.stringify(allDetachments, null, 2), 'utf-8');
-  console.log(`Wrote ${allDetachments.length} total detachments to ${outPath}`);
+  fs.writeFileSync(outPath, JSON.stringify(collapsed, null, 2), 'utf-8');
+  console.log(
+    `Wrote ${collapsed.length} total detachments (collapsed ${allDetachments.length - collapsed.length} shared) to ${outPath}`,
+  );
 }
 
 main();

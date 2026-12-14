@@ -168,11 +168,13 @@ export function evaluateWeapon(
     }
   }
 
-  // Structure target exclusions: only Demolisher, Bunker Buster, or Bombing Run can damage Structures
+  // Structure target exclusions: only Demolisher, Bunker Buster, Heavy Barrage, Heavy Beam, or Bombing Run can damage Structures
   if (target.isStructure) {
     const canDamageStructure =
       hasTrait(weapon, 'demolisher') ||
       hasTrait(weapon, 'bunker buster') ||
+      hasTrait(weapon, 'heavy barrage') ||
+      hasTrait(weapon, 'heavy beam') ||
       isBombingRun;
     if (!canDamageStructure) {
       return { ...zero, inRange: true, canFire: false };
