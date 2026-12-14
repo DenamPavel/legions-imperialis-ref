@@ -104,7 +104,7 @@ export function evaluateWeapon(
   const isBombingRun = hasTrait(weapon, 'bombing run');
   const isBarrage = hasTrait(weapon, 'barrage') || hasTrait(weapon, 'heavy barrage');
 
-  const effectiveMaxRange = isFirestorm ? 8 : isBombingRun ? 30 : weapon.range;
+  const effectiveMaxRange = isFirestorm ? 8 : isBombingRun ? 0 : weapon.range;
   const baseDice = isFirestorm ? assumptions.flameHits : weapon.dice;
   const baseToHit = isGraviton ? (target.save ?? 6) : weapon.toHit;
 
@@ -114,7 +114,9 @@ export function evaluateWeapon(
 
   const minRange = weapon.minRange ?? 0;
   const inRange =
-    range === 'optimal' ? true : range <= effectiveMaxRange && range >= minRange;
+    range === 'optimal'
+      ? true
+      : !isBombingRun && range <= effectiveMaxRange && range >= minRange;
   if (!inRange) {
     return { ...zero, inRange: false };
   }

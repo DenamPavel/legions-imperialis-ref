@@ -329,6 +329,19 @@ describe('evaluateWeapon', () => {
     expect(evaluateWeapon(bunkerBuster, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(1, 5);
     // Graviton Pulse + Demolisher hits on 3+ (2/3), passed 5+ save (1/3) deals D3+1 (avg 3) => (2/3)*(1/3)*3 = 2/3
     expect(evaluateWeapon(gravDemo, 1, building, 12, 'advance').expectedWounds).toBeCloseTo(2 / 3, 5);
+
+    // Bombing Run only fires at Optimal range (not fixed range bands)
+    const bombs: WeaponProfile = {
+      id: 'bomb',
+      name: 'Marauder bomb bay',
+      range: null,
+      dice: 4,
+      toHit: 4,
+      ap: -1,
+      traits: ['Bombing Run', 'Demolisher'],
+    };
+    expect(evaluateWeapon(bombs, 1, building, 'optimal', 'advance').expectedWounds).toBeGreaterThan(0);
+    expect(evaluateWeapon(bombs, 1, building, 12, 'advance').inRange).toBe(false);
   });
 
   it('applies Power Capacitor (First Fire 2x dice), Heavy Barrage Overwatch block, Burrowing (+1 AP), and minRange', () => {
