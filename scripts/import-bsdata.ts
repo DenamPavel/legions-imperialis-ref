@@ -369,10 +369,12 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
   }
 
   /**
-   * Resolve the primary model node, base model count, and total base points for a unit.
+   * Resolve the primary model node, base model count, total base points, and any sibling model variants for a unit.
    */
   function resolveUnitCore(unitNode: XmlNode): {
     primaryModel: XmlNode;
+    siblingModels: XmlNode[];
+    siblingGroupName?: string;
     baseModels: number;
     basePoints: number;
     stats: DetachmentStats | null;
@@ -388,7 +390,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       const count = Math.max(1, getConstraint(m, 'min') ?? 1);
       const pts = unitCost + count * getPointsCost(m);
       const stats = findDetachmentProfile(m) ?? findDetachmentProfile(unitNode);
-      return { primaryModel: m, baseModels: count, basePoints: pts, stats };
+      return { primaryModel: m, siblingModels: [], baseModels: count, basePoints: pts, stats };
     }
 
     // Case 2: Direct entryLink to a shared model
@@ -400,23 +402,56 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         const perModelCost = getPointsCost(el) || getPointsCost(target);
         const pts = unitCost + count * perModelCost;
         const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
-        return { primaryModel: target, baseModels: count, basePoints: pts, stats };
+        return { primaryModel: target, siblingModels: [], baseModels: count, basePoints: pts, stats };
       }
     }
 
-    // Case 3: selectionEntryGroup (e.g., "Models" group with bundled infantry upgrades)
-    const groups = [
+    // Case 3: selectionEntryGroup (e.g., "Models" group with bundled infantry upgrades or model variants)
+    const rawGroups = [
       ...asArray(unitNode?.selectionEntryGroups?.selectionEntryGroup),
       ...asArray(unitNode?.entryLinks?.entryLink)
         .filter((el) => el['@_type'] === 'selectionEntryGroup')
         .map((el) => sharedGroups.get(el['@_targetId']))
         .filter(Boolean),
     ];
+    // Also include 1-level nested selectionEntryGroups (e.g. Models -> Contemptor Dreadnoughts)
+    const groups: XmlNode[] = [];
+    for (const g of rawGroups) {
+      groups.push(g);
+      for (const nested of asArray(g?.selectionEntryGroups?.selectionEntryGroup)) {
+        groups.push(nested);
+      }
+    }
 
     for (const g of groups) {
-      const entries = asArray(g?.selectionEntries?.selectionEntry);
-      const links = asArray(g?.entryLinks?.entryLink);
+      const entries = asArray(g?.selectionEntries?.selectionEntry).filter(
+        (e) => e['@_hidden'] !== 'true',
+      );
+      const links = asArray(g?.entryLinks?.entryLink).filter(
+        (l) => l['@_hidden'] !== 'true',
+      );
       const defaultId = g['@_defaultSelectionEntryId'];
+
+      // Check if this group is a list of sibling model variants (e.g. Deredeo w/ Hellfire vs w/ Anvilus)
+      const directModelVariants = entries.filter((e) => e['@_type'] === 'model');
+      if (directModelVariants.length > 1) {
+        const primary =
+          directModelVariants.find((e) => e['@_id'] === defaultId) ?? directModelVariants[0];
+        const stats = findDetachmentProfile(primary) ?? findDetachmentProfile(unitNode);
+        if (stats) {
+          const groupMin = getConstraint(g, 'min') ?? 1;
+          const baseModels = Math.max(1, groupMin);
+          const basePoints = unitCost + baseModels * getPointsCost(primary);
+          return {
+            primaryModel: primary,
+            siblingModels: directModelVariants,
+            siblingGroupName: String(g['@_name'] ?? 'Model loadout'),
+            baseModels,
+            basePoints,
+            stats,
+          };
+        }
+      }
 
       // Find default or first entry in the group
       let bundle: XmlNode | undefined =
@@ -449,6 +484,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
         if (stats) {
           return {
             primaryModel: nestedModel,
+            siblingModels: [],
             baseModels: bundleCount * perBundle,
             basePoints: unitCost + bundleCount * bundleCost,
             stats,
@@ -464,6 +500,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
           const perBundle = Math.max(1, getConstraint(el, 'min') ?? 1);
           return {
             primaryModel: target,
+            siblingModels: [],
             baseModels: bundleCount * perBundle,
             basePoints: unitCost + bundleCount * bundleCost,
             stats,
@@ -476,6 +513,7 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       if (bundleStats) {
         return {
           primaryModel: bundle,
+          siblingModels: [],
           baseModels: bundleCount,
           basePoints: unitCost + bundleCount * bundleCost,
           stats: bundleStats,
@@ -486,7 +524,13 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
     // Case 4: Detachment profile directly on the unit node
     const directStats = findDetachmentProfile(unitNode);
     if (directStats) {
-      return { primaryModel: unitNode, baseModels: 1, basePoints: unitCost, stats: directStats };
+      return {
+        primaryModel: unitNode,
+        siblingModels: [],
+        baseModels: 1,
+        basePoints: unitCost,
+        stats: directStats,
+      };
     }
 
     return null;
@@ -505,7 +549,8 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
     const resolved = resolveUnitCore(se);
     if (!resolved || !resolved.stats || resolved.basePoints <= 0) continue;
 
-    const { primaryModel, baseModels, basePoints, stats } = resolved;
+    const { primaryModel, siblingModels, siblingGroupName, baseModels, basePoints, stats } =
+      resolved;
 
     const catLinks = asArray(se?.categoryLinks?.categoryLink);
     const catNames = catLinks.map((c) => String(c['@_name'] ?? ''));
@@ -518,7 +563,54 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
     ];
     const { scale, unitType } = inferScaleAndType(modelCatNames);
 
-    const { fixedWeapons, weaponSlots } = extractWeaponSlots(primaryModel);
+    let { fixedWeapons, weaponSlots } = extractWeaponSlots(primaryModel);
+
+    // If the unit has sibling model variants (e.g. Deredeo w/ Hellfire vs w/ Anvilus),
+    // split shared weapons into fixedWeapons and variant-specific weapons into a WeaponSlot.
+    if (siblingModels.length > 1) {
+      const variantWeaponLists = siblingModels.map((m) => ({
+        model: m,
+        weapons: extractWeaponSlots(m).fixedWeapons,
+      }));
+      const commonNames = new Set(
+        variantWeaponLists[0].weapons
+          .map((w) => w.name)
+          .filter((wName) =>
+            variantWeaponLists.every((v) => v.weapons.some((w) => w.name === wName)),
+          ),
+      );
+      const baseModelCost = getPointsCost(primaryModel);
+      const variantOptions: WeaponOption[] = variantWeaponLists
+        .map((v) => {
+          const uniqueWeapons = v.weapons.filter((w) => !commonNames.has(w.name));
+          const rawName = String(v.model['@_name'] ?? '');
+          const shortName = rawName.includes('w/')
+            ? rawName.split('w/')[1].trim()
+            : uniqueWeapons.map((w) => w.name).join(' + ') || rawName;
+          return {
+            id: String(v.model['@_id']),
+            name: shortName,
+            pointsPerModel: Math.max(0, getPointsCost(v.model) - baseModelCost),
+            weapons: uniqueWeapons,
+          };
+        })
+        .filter((o) => o.weapons.length > 0);
+
+      if (variantOptions.length > 1) {
+        fixedWeapons = variantWeaponLists[0].weapons.filter((w) => commonNames.has(w.name));
+        weaponSlots = [
+          {
+            id: `variants-${String(se['@_id'])}`,
+            name: siblingGroupName ?? 'Weapon loadout',
+            min: 1,
+            max: 1,
+            defaultOptionId: variantOptions[0].id,
+            options: variantOptions,
+          },
+          ...weaponSlots,
+        ];
+      }
+    }
     if (primaryModel !== se) {
       for (const w of collectWeaponsFromNode(se)) {
         if (!fixedWeapons.some((fw) => fw.name === w.name)) {

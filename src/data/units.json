@@ -306,6 +306,93 @@
     ]
   },
   {
+    "id": "54f9-7ac-7b98-a2c6",
+    "name": "Legion Assault Detachment",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 156,
+    "baseModels": 1,
+    "stats": {
+      "move": "20\"",
+      "save": "2+",
+      "caf": "+0",
+      "morale": "-",
+      "wounds": 2
+    },
+    "fixedWeapons": [
+      {
+        "id": "a11b-6317-4ac3-7ac2",
+        "name": "Hellstrike missiles",
+        "range": 30,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Armourbane"
+        ],
+        "rawRange": "30\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "7fe8-bdd0-b44-ad1b",
+        "name": "Turbo-laser destructor",
+        "range": 40,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Accurate"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      },
+      {
+        "id": "f37a-52d9-6a0b-d766",
+        "name": "Thunderhawk heavy bolters",
+        "range": 12,
+        "dice": 3,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Point Defence",
+          "Skyfire"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      },
+      {
+        "id": "8d08-4524-7227-3d3a",
+        "name": "Thunderhawk lascannon",
+        "range": 22,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank",
+          "Skyfire"
+        ],
+        "rawRange": "22\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": []
+  },
+  {
     "id": "278a-9576-d538-aa69",
     "name": "Legion Cerberus Squadron",
     "faction": "Legiones Astartes",
@@ -537,6 +624,99 @@
     "weaponSlots": []
   },
   {
+    "id": "54ab-4c5e-2a18-3b49",
+    "name": "Legion Contemptor Dreadnought Talon",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "walker",
+    "basePoints": 70,
+    "baseModels": 4,
+    "stats": {
+      "move": "5\"",
+      "save": "4+",
+      "caf": "5",
+      "morale": "3+",
+      "wounds": 1
+    },
+    "fixedWeapons": [
+      {
+        "id": "5c9e-3b87-d24d-29af",
+        "name": "In-built twin-linked bolter",
+        "range": 8,
+        "dice": 1,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Assault",
+          "Light",
+          "Point Defence"
+        ],
+        "rawRange": "8\"",
+        "rawDice": "1",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "variants-54ab-4c5e-2a18-3b49",
+        "name": "Contemptor Dreadnoughts",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "dbff-8f5a-f33c-69b2",
+        "options": [
+          {
+            "id": "dbff-8f5a-f33c-69b2",
+            "name": "Twin-linked lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "266f-a94b-e7c9-7c4e",
+                "name": "Twin-linked lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "c81a-4b70-d2fe-4fb0",
+            "name": "Kheres assault cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "8ed0-292e-b5cd-5edb",
+                "name": "Kheres assault cannon",
+                "range": 10,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Light AT",
+                  "Rapid Fire"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "679a-2a4d-7ca0-175e",
     "name": "Legion Deredeo Dreadnought Detachment",
     "faction": "Legiones Astartes",
@@ -553,21 +733,6 @@
       "wounds": 1
     },
     "fixedWeapons": [
-      {
-        "id": "e3b3-1202-39d9-b9ab",
-        "name": "Hellfire plasma cannonade",
-        "range": 14,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -2,
-        "traits": [
-          "Light AT"
-        ],
-        "rawRange": "14\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-2"
-      },
       {
         "id": "1f37-68b4-9460-ebe7",
         "name": "Aiolos missile launcher",
@@ -601,7 +766,62 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [
+      {
+        "id": "variants-679a-2a4d-7ca0-175e",
+        "name": "Deredeo Dreadnoughts",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "e776-8a38-620a-df4",
+        "options": [
+          {
+            "id": "e776-8a38-620a-df4",
+            "name": "Hellfire plasma cannonade",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e3b3-1202-39d9-b9ab",
+                "name": "Hellfire plasma cannonade",
+                "range": 14,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Light AT"
+                ],
+                "rawRange": "14\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "affe-fabb-4872-eac1",
+            "name": "Anvilus autocannon battery",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "c592-d3f5-9f11-5a9b",
+                "name": "Anvilus autocannon battery",
+                "range": 16,
+                "dice": 2,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "4204-8b2-1b11-e02d",
@@ -1433,25 +1653,66 @@
         "rawDice": "1",
         "rawToHit": "4+",
         "rawAp": "0"
-      },
-      {
-        "id": "6356-89a7-058c-e446",
-        "name": "Sponson Mounted lascannon",
-        "range": 22,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Anti-tank"
-        ],
-        "rawRange": "22\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [
+      {
+        "id": "variants-c5ad-fc33-bff2-152b",
+        "name": "Javelins",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "fe53-2635-efc5-fc1c",
+        "options": [
+          {
+            "id": "fe53-2635-efc5-fc1c",
+            "name": "cyclone missile launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2d35-7876-20fb-dd6d",
+                "name": "Cyclone missile launcher",
+                "range": 20,
+                "dice": 2,
+                "toHit": 4,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light",
+                  "Ignores Cover"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "3e5b-4213-da5e-2f67",
+            "name": "lascannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "6356-89a7-058c-e446",
+                "name": "Sponson Mounted lascannon",
+                "range": 22,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "15fe-6700-ee50-d6f8",
@@ -2108,6 +2369,180 @@
     ]
   },
   {
+    "id": "3b49-8984-4980-b530",
+    "name": "Legion Missile Launcher Support Detachment",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 160,
+    "baseModels": 1,
+    "stats": {
+      "move": "20\"",
+      "save": "2+",
+      "caf": "+0",
+      "morale": "-",
+      "wounds": 2
+    },
+    "fixedWeapons": [
+      {
+        "id": "a11b-6317-4ac3-7ac2",
+        "name": "Hellstrike missiles",
+        "range": 30,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Armourbane"
+        ],
+        "rawRange": "30\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "7fe8-bdd0-b44-ad1b",
+        "name": "Turbo-laser destructor",
+        "range": 40,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Accurate"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      },
+      {
+        "id": "f37a-52d9-6a0b-d766",
+        "name": "Thunderhawk heavy bolters",
+        "range": 12,
+        "dice": 3,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Point Defence",
+          "Skyfire"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      },
+      {
+        "id": "8d08-4524-7227-3d3a",
+        "name": "Thunderhawk lascannon",
+        "range": 22,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank",
+          "Skyfire"
+        ],
+        "rawRange": "22\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": []
+  },
+  {
+    "id": "d1a3-392a-d335-6aa4",
+    "name": "Legion Plasma Gun Support Detachment",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 155,
+    "baseModels": 1,
+    "stats": {
+      "move": "20\"",
+      "save": "2+",
+      "caf": "+0",
+      "morale": "-",
+      "wounds": 2
+    },
+    "fixedWeapons": [
+      {
+        "id": "a11b-6317-4ac3-7ac2",
+        "name": "Hellstrike missiles",
+        "range": 30,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Armourbane"
+        ],
+        "rawRange": "30\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "7fe8-bdd0-b44-ad1b",
+        "name": "Turbo-laser destructor",
+        "range": 40,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Accurate"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      },
+      {
+        "id": "f37a-52d9-6a0b-d766",
+        "name": "Thunderhawk heavy bolters",
+        "range": 12,
+        "dice": 3,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Point Defence",
+          "Skyfire"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      },
+      {
+        "id": "8d08-4524-7227-3d3a",
+        "name": "Thunderhawk lascannon",
+        "range": 22,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank",
+          "Skyfire"
+        ],
+        "rawRange": "22\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      }
+    ],
+    "weaponSlots": []
+  },
+  {
     "id": "7195-e990-7a20-16f4",
     "name": "Legion Predator Commander",
     "faction": "Legiones Astartes",
@@ -2337,41 +2772,79 @@
       "morale": "3+",
       "wounds": 1
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "55b1-8b2b-19e8-bc57",
-        "name": "Quad launcher - thunderfire",
-        "range": 30,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Barrage",
-          "Light"
-        ],
-        "rawRange": "6\"-30\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "ec5a-3dae-2a48-e97c",
-        "name": "Quad launcher - shatter",
-        "range": 16,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Demolisher",
-          "Light AT"
-        ],
-        "rawRange": "16\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
+        "id": "variants-2f76-7819-c75c-926c",
+        "name": "Legion Rapiers",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "1162-11b1-4465-f639",
+        "options": [
+          {
+            "id": "1162-11b1-4465-f639",
+            "name": "Quad launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "55b1-8b2b-19e8-bc57",
+                "name": "Quad launcher - thunderfire",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Barrage",
+                  "Light"
+                ],
+                "rawRange": "6\"-30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "ec5a-3dae-2a48-e97c",
+                "name": "Quad launcher - shatter",
+                "range": 16,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Demolisher",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "fa5e-f67a-9c1c-778c",
+            "name": "Laser destroyer array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "5f13-36a8-5baf-4ddc",
+                "name": "Laser destroyer array",
+                "range": 15,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Anti-tank"
+                ],
+                "rawRange": "15\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "33c2-d97e-da81-b743",
@@ -2681,50 +3154,104 @@
       "morale": "3+",
       "wounds": 2
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "7d41-f506-14a1-45a9",
-        "name": "Graviton pulveriser",
-        "range": 8,
-        "dice": 1,
-        "toHit": null,
-        "ap": -2,
-        "traits": [
-          "Graviton Pulse"
-        ],
-        "rawRange": "8\"",
-        "rawDice": "1",
-        "rawToHit": "-",
-        "rawAp": "-2"
-      },
-      {
-        "id": "a819-5295-b3e4-962d",
-        "name": "Inversion beamer - short range",
-        "range": 8,
-        "dice": 1,
-        "toHit": 3,
-        "ap": -2,
-        "traits": [],
-        "rawRange": "8\"",
-        "rawDice": "1",
-        "rawToHit": "3+",
-        "rawAp": "-2"
-      },
-      {
-        "id": "795e-b671-e000-4acf",
-        "name": "Inversion beamer - long range",
-        "range": 16,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [],
-        "rawRange": "16\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
+        "id": "variants-bd73-2553-92f7-a505",
+        "name": "Saturnine Dreadnoughts",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "e2bb-303b-d055-a96a",
+        "options": [
+          {
+            "id": "e2bb-303b-d055-a96a",
+            "name": "Graviton pulveriser",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7d41-f506-14a1-45a9",
+                "name": "Graviton pulveriser",
+                "range": 8,
+                "dice": 1,
+                "toHit": null,
+                "ap": -2,
+                "traits": [
+                  "Graviton Pulse"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "-",
+                "rawAp": "-2"
+              },
+              {
+                "id": "a819-5295-b3e4-962d",
+                "name": "Inversion beamer - short range",
+                "range": 8,
+                "dice": 1,
+                "toHit": 3,
+                "ap": -2,
+                "traits": [],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "3+",
+                "rawAp": "-2"
+              },
+              {
+                "id": "795e-b671-e000-4acf",
+                "name": "Inversion beamer - long range",
+                "range": 16,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [],
+                "rawRange": "16\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "b97b-59a6-b8f0-f573",
+            "name": "Heavy plasma bombard",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "1662-b6a9-dea0-fb25",
+                "name": "Heavy plasma bombard",
+                "range": 16,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Barrage",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "dc35-bea1-d6e3-585f",
+                "name": "Disintegrator cannon",
+                "range": 10,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Power Capacitor"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "7237-4410-4b13-3972",
@@ -2742,40 +3269,178 @@
       "morale": "3+",
       "wounds": 2
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "2deb-a08e-e60a-4dbc",
-        "name": "Plasma bombards",
-        "range": 12,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Barrage",
-          "Light AT"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "7c04-9155-56b5-85e4",
-        "name": "Disruption fists",
-        "range": null,
-        "dice": null,
-        "toHit": null,
-        "ap": 0,
-        "traits": [
-          "Disruptive"
-        ],
-        "rawRange": "-",
-        "rawDice": "-",
-        "rawToHit": "-",
-        "rawAp": "-"
+        "id": "variants-7237-4410-4b13-3972",
+        "name": "Saturnine Terminators",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "2603-ad21-7c90-860e",
+        "options": [
+          {
+            "id": "2603-ad21-7c90-860e",
+            "name": "Plasma bombards and disruption fists",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "2deb-a08e-e60a-4dbc",
+                "name": "Plasma bombards",
+                "range": 12,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Barrage",
+                  "Light AT"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "7c04-9155-56b5-85e4",
+                "name": "Disruption fists",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Disruptive"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          },
+          {
+            "id": "66b7-e426-229d-2655",
+            "name": "Twin heavy disintegrators and disruption fists",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "59f5-9422-6701-6198",
+                "name": "Twin heavy disintegrators",
+                "range": 8,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Power Capacitor"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              },
+              {
+                "id": "7c04-9155-56b5-85e4",
+                "name": "Disruption fists",
+                "range": null,
+                "dice": null,
+                "toHit": null,
+                "ap": 0,
+                "traits": [
+                  "Disruptive"
+                ],
+                "rawRange": "-",
+                "rawDice": "-",
+                "rawToHit": "-",
+                "rawAp": "-"
+              }
+            ]
+          },
+          {
+            "id": "aced-ab98-496d-1d48",
+            "name": "Paired plasma bombards",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "7304-1e25-8562-f4f6",
+                "name": "Paired plasma bombards",
+                "range": 12,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Barrage",
+                  "Light AT"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "64f1-43d4-6289-86a5",
+            "name": "Paired twin heavy disintegrators",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "178a-a1c7-0157-b4b6",
+                "name": "Paired twin heavy disintegrators",
+                "range": 8,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Accurate",
+                  "Power Capacitor"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "a68a-f26d-b043-baaa",
+            "name": "Plasma bombards and twin heavy disintegrators",
+            "pointsPerModel": 10,
+            "weapons": [
+              {
+                "id": "2deb-a08e-e60a-4dbc",
+                "name": "Plasma bombards",
+                "range": 12,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Barrage",
+                  "Light AT"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "59f5-9422-6701-6198",
+                "name": "Twin heavy disintegrators",
+                "range": 8,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Power Capacitor"
+                ],
+                "rawRange": "8\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "a201-f2f5-16bb-18bf",
@@ -3767,20 +4432,146 @@
       "morale": "-",
       "wounds": 1
     },
+    "fixedWeapons": [],
+    "weaponSlots": [
+      {
+        "id": "variants-a067-454b-abd1-746a",
+        "name": "Legion Tarantulas",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "2bd6-2096-d55c-7930",
+        "options": [
+          {
+            "id": "2bd6-2096-d55c-7930",
+            "name": "Hyperios air-defence missile launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "e6b0-758e-4d83-7698",
+                "name": "Hyperios air-defence missile launcher",
+                "range": 25,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "cb14-e3fe-b5-1e6e",
+            "name": "Tarantula lascannon battery",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "be3e-c65a-314a-1da",
+                "name": "Tarantula lascannon battery",
+                "range": 22,
+                "dice": 1,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b616-3ee9-825e-2b17",
+    "name": "Legion Terminator Detachment",
+    "faction": "Legiones Astartes",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 160,
+    "baseModels": 1,
+    "stats": {
+      "move": "20\"",
+      "save": "2+",
+      "caf": "+0",
+      "morale": "-",
+      "wounds": 2
+    },
     "fixedWeapons": [
       {
-        "id": "e6b0-758e-4d83-7698",
-        "name": "Hyperios air-defence missile launcher",
-        "range": 25,
-        "dice": 1,
+        "id": "a11b-6317-4ac3-7ac2",
+        "name": "Hellstrike missiles",
+        "range": 30,
+        "dice": 2,
         "toHit": 4,
         "ap": -1,
         "traits": [
-          "Skyfire",
-          "Tracking"
+          "Arc (Front)",
+          "Armourbane"
         ],
-        "rawRange": "25\"",
-        "rawDice": "1",
+        "rawRange": "30\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-1"
+      },
+      {
+        "id": "7fe8-bdd0-b44-ad1b",
+        "name": "Turbo-laser destructor",
+        "range": 40,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Accurate"
+        ],
+        "rawRange": "40\"",
+        "rawDice": "2",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      },
+      {
+        "id": "f37a-52d9-6a0b-d766",
+        "name": "Thunderhawk heavy bolters",
+        "range": 12,
+        "dice": 3,
+        "toHit": 5,
+        "ap": 0,
+        "traits": [
+          "Arc (Front)",
+          "Light AT",
+          "Point Defence",
+          "Skyfire"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "3",
+        "rawToHit": "5+",
+        "rawAp": "0"
+      },
+      {
+        "id": "8d08-4524-7227-3d3a",
+        "name": "Thunderhawk lascannon",
+        "range": 22,
+        "dice": 2,
+        "toHit": 4,
+        "ap": -1,
+        "traits": [
+          "Arc (Front)",
+          "Anti-tank",
+          "Skyfire"
+        ],
+        "rawRange": "22\"",
+        "rawDice": "2",
         "rawToHit": "4+",
         "rawAp": "-1"
       }
@@ -4273,22 +5064,6 @@
     },
     "fixedWeapons": [
       {
-        "id": "45bb-fb78-a0a9-ea44",
-        "name": "Leviathan storm cannon",
-        "range": 10,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Light AT",
-          "Rapid Fire"
-        ],
-        "rawRange": "10\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
         "id": "6be4-e58f-2af7-da5b",
         "name": "Leviathan siege claw",
         "range": null,
@@ -4322,7 +5097,63 @@
         "rawAp": "0"
       }
     ],
-    "weaponSlots": []
+    "weaponSlots": [
+      {
+        "id": "variants-2e62-aab4-b35b-75dc",
+        "name": "Leviathan Dreadnoughts",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "cfd1-805d-837a-a26",
+        "options": [
+          {
+            "id": "cfd1-805d-837a-a26",
+            "name": "Storm cannon",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "45bb-fb78-a0a9-ea44",
+                "name": "Leviathan storm cannon",
+                "range": 10,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Light AT",
+                  "Rapid Fire"
+                ],
+                "rawRange": "10\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "9262-b11e-8b2c-1422",
+            "name": "Cyclonic melta lance",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d541-3613-ab2e-f28c",
+                "name": "Cyclonic melta lance",
+                "range": 6,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -3,
+                "traits": [
+                  "Anti-tank",
+                  "Demolisher"
+                ],
+                "rawRange": "6\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-3"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "8e73-a5ce-8c16-2f55",
@@ -5411,60 +6242,255 @@
       "morale": "-",
       "wounds": 2
     },
-    "fixedWeapons": [
-      {
-        "id": "baa2-a2b9-aec9-55ec",
-        "name": "Nose Mounted lascannon",
-        "range": 22,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Arc (Front)",
-          "Anti-tank",
-          "Skyfire"
-        ],
-        "rawRange": "22\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-1"
-      },
-      {
-        "id": "3311-bc04-c7ae-52b0",
-        "name": "Marauder bomb bay",
-        "range": null,
-        "dice": 3,
-        "toHit": 4,
-        "ap": -2,
-        "traits": [
-          "Arc (Rear)",
-          "Bombing Run"
-        ],
-        "rawRange": "-",
-        "rawDice": "3",
-        "rawToHit": "4+",
-        "rawAp": "-2"
-      },
-      {
-        "id": "2987-5344-3702-6b70",
-        "name": "Marauder heavy bolter turrets",
-        "range": 12,
-        "dice": 3,
-        "toHit": 6,
-        "ap": 0,
-        "traits": [
-          "Arc (Rear)",
-          "Light AT",
-          "Point Defence",
-          "Skyfire"
-        ],
-        "rawRange": "12\"",
-        "rawDice": "3",
-        "rawToHit": "6+",
-        "rawAp": "0"
-      }
-    ],
+    "fixedWeapons": [],
     "weaponSlots": [
+      {
+        "id": "variants-243f-dbf7-f57c-0a2e",
+        "name": "Models",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "15b4-c14-35b1-e40",
+        "options": [
+          {
+            "id": "15b4-c14-35b1-e40",
+            "name": "Nose Mounted lascannon + Marauder bomb bay + Marauder heavy bolter turrets",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "baa2-a2b9-aec9-55ec",
+                "name": "Nose Mounted lascannon",
+                "range": 22,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Anti-tank",
+                  "Skyfire"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "3311-bc04-c7ae-52b0",
+                "name": "Marauder bomb bay",
+                "range": null,
+                "dice": 3,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Rear)",
+                  "Bombing Run"
+                ],
+                "rawRange": "-",
+                "rawDice": "3",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              },
+              {
+                "id": "2987-5344-3702-6b70",
+                "name": "Marauder heavy bolter turrets",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Rear)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "c8bf-eefc-f20d-55c7",
+            "name": "Colossus bomb + Rear Mounted heavy bolter + Nose Mounted heavy bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "b9fa-b632-f03b-466c",
+                "name": "Colossus bomb",
+                "range": null,
+                "dice": 6,
+                "toHit": 3,
+                "ap": -4,
+                "traits": [
+                  "Arc (Rear)",
+                  "Bombing Run",
+                  "Bunker Buster",
+                  "Limited (1)"
+                ],
+                "rawRange": "-",
+                "rawDice": "6",
+                "rawToHit": "3+",
+                "rawAp": "-4"
+              },
+              {
+                "id": "690a-7227-ec04-217e",
+                "name": "Rear Mounted heavy bolter",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Rear)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              },
+              {
+                "id": "99fb-5bc3-5581-db7d",
+                "name": "Nose Mounted heavy bolter",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "73c4-7a7d-d6db-5c4b",
+            "name": "Marauder assault cannon + Nose Mounted autocannon array + Destroyer bomb bay + Marauder heavy bolter turrets",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "9097-89f8-1ae4-5984",
+                "name": "Marauder assault cannon",
+                "range": 12,
+                "dice": 3,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Rear)",
+                  "Light AT",
+                  "Rapid Fire",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "7ba7-4f01-8121-b543",
+                "name": "Nose Mounted autocannon array",
+                "range": 16,
+                "dice": 6,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Skyfire"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "6",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "3a17-60b2-54d7-3e0e",
+                "name": "Destroyer bomb bay",
+                "range": null,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Arc (Rear)",
+                  "Bombing Run"
+                ],
+                "rawRange": "-",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              },
+              {
+                "id": "2987-5344-3702-6b70",
+                "name": "Marauder heavy bolter turrets",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Rear)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              }
+            ]
+          },
+          {
+            "id": "21a3-655-2f35-3c52",
+            "name": "Nose Mounted heavy bolter + Rear Mounted heavy bolter",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "99fb-5bc3-5581-db7d",
+                "name": "Nose Mounted heavy bolter",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Front)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              },
+              {
+                "id": "690a-7227-ec04-217e",
+                "name": "Rear Mounted heavy bolter",
+                "range": 12,
+                "dice": 3,
+                "toHit": 6,
+                "ap": 0,
+                "traits": [
+                  "Arc (Rear)",
+                  "Light AT",
+                  "Point Defence",
+                  "Skyfire"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "3",
+                "rawToHit": "6+",
+                "rawAp": "0"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "3696-d350-a953-2d55",
         "name": "Wing Weapons",
@@ -5548,6 +6574,76 @@
     ]
   },
   {
+    "id": "ac35-4985-5633-eaee",
+    "name": "Auxilia Ogryn Charonite Section",
+    "faction": "Solar Auxilia",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 57,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "2",
+      "morale": "4+",
+      "wounds": 2
+    },
+    "fixedWeapons": [
+      {
+        "id": "5ccb-b1e8-5bfb-339c",
+        "name": "Hull Mounted demolisher cannon",
+        "range": 12,
+        "dice": 1,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Demolisher",
+          "Ignores Cover"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "opt-eef5-66cf-d1eb-27b2",
+        "name": "Pintle Mounted multi-laser",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "eef5-66cf-d1eb-27b2",
+            "name": "Pintle Mounted multi-laser",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "54ec-5d62-4404-db62",
+                "name": "Pintle Mounted multi-laser",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Light AT",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
+                "rawAp": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "a002-4a05-0cce-8a84",
     "name": "Auxilia Rapier Battery",
     "faction": "Solar Auxilia",
@@ -5563,24 +6659,101 @@
       "morale": "4+",
       "wounds": 1
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "d1c4-9d8e-6680-91fd",
-        "name": "Laser destroyer array",
-        "range": 15,
-        "dice": 2,
-        "toHit": 4,
-        "ap": -2,
-        "traits": [
-          "Anti-tank"
-        ],
-        "rawRange": "15\"",
-        "rawDice": "2",
-        "rawToHit": "4+",
-        "rawAp": "-2"
+        "id": "variants-a002-4a05-0cce-8a84",
+        "name": "Models",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "9131-e170-3b31-c767",
+        "options": [
+          {
+            "id": "9131-e170-3b31-c767",
+            "name": "Laser destroyer array",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "d1c4-9d8e-6680-91fd",
+                "name": "Laser destroyer array",
+                "range": 15,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -2,
+                "traits": [
+                  "Anti-tank"
+                ],
+                "rawRange": "15\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-2"
+              }
+            ]
+          },
+          {
+            "id": "f3fc-509b-1aa1-f400",
+            "name": "Mole mortar",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "bb5c-6f99-a4c9-8adc",
+                "name": "Mole mortar",
+                "range": 20,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Burrowing"
+                ],
+                "rawRange": "20\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "d9a7-679a-4fe2-5a31",
+            "name": "Quad launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "f17d-0897-487b-eab6",
+                "name": "Quad launcher - thunderfire",
+                "range": 30,
+                "dice": 2,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Barrage",
+                  "Light"
+                ],
+                "rawRange": "6\"-30\"",
+                "rawDice": "2",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              },
+              {
+                "id": "e41d-1240-79be-0f14",
+                "name": "Quad launcher - shatter",
+                "range": 16,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Demolisher",
+                  "Light AT"
+                ],
+                "rawRange": "16\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "b5e2-3aa4-7813-114f",
@@ -6154,25 +7327,64 @@
       "morale": "-",
       "wounds": 1
     },
-    "fixedWeapons": [
+    "fixedWeapons": [],
+    "weaponSlots": [
       {
-        "id": "fc87-a727-68e-8b01",
-        "name": "Hyperios air-defence missile launcher",
-        "range": 25,
-        "dice": 1,
-        "toHit": 4,
-        "ap": -1,
-        "traits": [
-          "Skyfire",
-          "Tracking"
-        ],
-        "rawRange": "25\"",
-        "rawDice": "1",
-        "rawToHit": "4+",
-        "rawAp": "-1"
+        "id": "variants-576c-f56c-d7cf-cfd8",
+        "name": "Models",
+        "min": 1,
+        "max": 1,
+        "defaultOptionId": "d62d-c2c1-d4ba-f453",
+        "options": [
+          {
+            "id": "d62d-c2c1-d4ba-f453",
+            "name": "Hyperios launcher",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "fc87-a727-68e-8b01",
+                "name": "Hyperios air-defence missile launcher",
+                "range": 25,
+                "dice": 1,
+                "toHit": 4,
+                "ap": -1,
+                "traits": [
+                  "Skyfire",
+                  "Tracking"
+                ],
+                "rawRange": "25\"",
+                "rawDice": "1",
+                "rawToHit": "4+",
+                "rawAp": "-1"
+              }
+            ]
+          },
+          {
+            "id": "8fa5-525b-6ce5-cd13",
+            "name": "lascannon battery",
+            "pointsPerModel": 0,
+            "weapons": [
+              {
+                "id": "3cf5-f9f8-3a71-6fa5",
+                "name": "Tarantula lascannon battery",
+                "range": 22,
+                "dice": 1,
+                "toHit": 5,
+                "ap": -1,
+                "traits": [
+                  "Accurate",
+                  "Anti-tank"
+                ],
+                "rawRange": "22\"",
+                "rawDice": "1",
+                "rawToHit": "5+",
+                "rawAp": "-1"
+              }
+            ]
+          }
+        ]
       }
-    ],
-    "weaponSlots": []
+    ]
   },
   {
     "id": "79d5-a8be-5766-ccc7",
@@ -6464,6 +7676,76 @@
                 "rawRange": "14\"",
                 "rawDice": "2",
                 "rawToHit": "6+",
+                "rawAp": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b01-eaa2-1eac-52d4",
+    "name": "Auxilia Veletaris Storm Section",
+    "faction": "Solar Auxilia",
+    "role": "Support",
+    "scale": 1,
+    "unitType": "infantry",
+    "basePoints": 57,
+    "baseModels": 1,
+    "stats": {
+      "move": "8\"",
+      "save": "2+",
+      "caf": "2",
+      "morale": "4+",
+      "wounds": 2
+    },
+    "fixedWeapons": [
+      {
+        "id": "5ccb-b1e8-5bfb-339c",
+        "name": "Hull Mounted demolisher cannon",
+        "range": 12,
+        "dice": 1,
+        "toHit": 4,
+        "ap": -3,
+        "traits": [
+          "Arc (Front)",
+          "Demolisher",
+          "Ignores Cover"
+        ],
+        "rawRange": "12\"",
+        "rawDice": "1",
+        "rawToHit": "4+",
+        "rawAp": "-3"
+      }
+    ],
+    "weaponSlots": [
+      {
+        "id": "opt-eef5-66cf-d1eb-27b2",
+        "name": "Pintle Mounted multi-laser",
+        "min": 0,
+        "max": 1,
+        "defaultOptionId": null,
+        "options": [
+          {
+            "id": "eef5-66cf-d1eb-27b2",
+            "name": "Pintle Mounted multi-laser",
+            "pointsPerModel": 5,
+            "weapons": [
+              {
+                "id": "54ec-5d62-4404-db62",
+                "name": "Pintle Mounted multi-laser",
+                "range": 12,
+                "dice": 2,
+                "toHit": 5,
+                "ap": 0,
+                "traits": [
+                  "Light AT",
+                  "Point Defence"
+                ],
+                "rawRange": "12\"",
+                "rawDice": "2",
+                "rawToHit": "5+",
                 "rawAp": "0"
               }
             ]
