@@ -324,12 +324,14 @@ describe('evaluateWeapon', () => {
       traits: ['Graviton Pulse', 'Demolisher'],
     };
     expect(evaluateWeapon(bolter, 1, building, 6, 'advance').expectedWounds).toBe(0);
-    // Demolisher AP -1 vs 5+ => 6+ save (fail 5/6)
-    expect(evaluateWeapon(demolisher, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(5 / 6, 5);
-    // Bunker Buster doubles AP -1 -> -2 vs 5+ => 7+ (no save, fail 1.0)
-    expect(evaluateWeapon(bunkerBuster, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(1, 5);
-    // Graviton Pulse + Demolisher hits on 3+ (2/3), passed 5+ save (1/3) deals D3+1 (avg 3) => (2/3)*(1/3)*3 = 2/3
-    expect(evaluateWeapon(gravDemo, 1, building, 12, 'advance').expectedWounds).toBeCloseTo(2 / 3, 5);
+    // +1 to hit vs Structures: 4+ becomes 3+ (2/3); Demolisher AP -1 vs 5+ on 2D6 => 6+ (pass 26/36, fail 10/36)
+    const demoRes = evaluateWeapon(demolisher, 1, building, 12, 'advance');
+    expect(demoRes.expectedHits).toBeCloseTo(2 / 3, 5);
+    expect(demoRes.failSaveProb).toBeCloseTo(10 / 36, 5);
+    // Bunker Buster doubles AP -1 -> -2 vs 5+ on 2D6 => 7+ (pass 21/36, fail 15/36)
+    expect(evaluateWeapon(bunkerBuster, 1, building, 12, 'advance').failSaveProb).toBeCloseTo(15 / 36, 5);
+    // Graviton Pulse + Demolisher (AP -3) hits on 3+ (2/3), 5+ -> 8+ on 2D6 (pass 15/36) deals D3+1 (avg 3) => (2/3)*(15/36)*3 = 5/6
+    expect(evaluateWeapon(gravDemo, 1, building, 12, 'advance').expectedWounds).toBeCloseTo(5 / 6, 5);
 
     // Bombing Run only fires at Optimal range (not fixed range bands)
     const bombs: WeaponProfile = {

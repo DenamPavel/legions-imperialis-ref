@@ -103,6 +103,18 @@ export function resolveDetachmentLoadout(
   };
 }
 
+function prob2d6AtLeast(target: number): number {
+  if (target <= 2) return 1;
+  if (target > 12) return 0;
+  let pass = 0;
+  for (let d1 = 1; d1 <= 6; d1++) {
+    for (let d2 = 1; d2 <= 6; d2++) {
+      if (d1 + d2 >= target) pass++;
+    }
+  }
+  return pass / 36;
+}
+
 export function evaluateWeapon(
   weapon: WeaponProfile,
   modelCount: number,
@@ -224,8 +236,9 @@ export function evaluateWeapon(
     // Non-Skyfire weapons only hit Flyers on natural 6s
     effectiveToHit = 6;
   } else {
-    // Penalties are negative (e.g. -2 turns 4+ into 6+); natural 6 always hits
-    effectiveToHit = baseToHit - coverPenalty - overwatchPenalty;
+    // Penalties are negative (e.g. -2 turns 4+ into 6+); Structures grant +1 to hit; natural 6 always hits
+    const structureHitBonus = target.isStructure ? 1 : 0;
+    effectiveToHit = baseToHit - structureHitBonus - coverPenalty - overwatchPenalty;
   }
 
   const clampedToHit = Math.min(6, Math.max(2, effectiveToHit));
@@ -320,7 +333,17 @@ export function evaluateWeapon(
   if (validCoverSave !== null) candidates.push({ value: validCoverSave, kind: 'cover' });
 
   let failSaveProb = 1;
-  if (candidates.length > 0) {
+  if (target.isStructure) {
+    // Structure Save rolls use 2D6 with AP modifiers applied
+    if (target.save !== null) {
+      const needed = target.save - effectiveAp;
+      let pSave = prob2d6AtLeast(needed);
+      if (hasTrait(weapon, 'armourbane')) {
+        pSave = pSave * pSave;
+      }
+      failSaveProb = 1 - pSave;
+    }
+  } else if (candidates.length > 0) {
     const forcesArmourReroll =
       (hasTrait(weapon, 'armourbane') && isScale2Plus) ||
       (hasTrait(weapon, 'shred') && !isScale2Plus);
@@ -341,9 +364,8 @@ export function evaluateWeapon(
 
   let expectedWounds: number;
   if (isGraviton && target.isStructure) {
-    // Graviton Pulse vs Structure: unmodified Structure save roll; passed save deals D3+1 (avg 3) wounds
-    const passSaveProb =
-      target.save !== null ? (7 - Math.min(6, Math.max(2, target.save))) / 6 : 0;
+    // Graviton Pulse vs Structure: passed 2D6 save deals D3+1 (avg 3) wounds; failed save deals 0
+    const passSaveProb = 1 - failSaveProb;
     expectedWounds = expectedHits * passSaveProb * 3;
   } else {
     expectedWounds = expectedHits * failSaveProb;
@@ -354,9 +376,9 @@ export function evaluateWeapon(
     expectedWounds += expectedWounds * expectedHitsPerDie * failSaveProb;
   }
 
-  // Engine Killer (X): +X unsaved wounds per unsaved hit vs Scale 2+ (no spillover beyond target.wounds)
+  // Engine Killer (X): +X unsaved wounds per unsaved hit vs Scale 2+ models (not Structures)
   const engineKiller = getTraitNumber(weapon, 'engine killer');
-  if (engineKiller !== null && isScale2Plus) {
+  if (engineKiller !== null && isScale2Plus && !target.isStructure) {
     const woundsPerUnsavedHit = Math.min(target.wounds, 1 + engineKiller);
     expectedWounds *= woundsPerUnsavedHit;
   }
