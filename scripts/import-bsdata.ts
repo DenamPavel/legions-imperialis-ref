@@ -393,27 +393,58 @@ function extractCatalogue(catPath: string, faction: string): Detachment[] {
       return { primaryModel: m, siblingModels: [], baseModels: count, basePoints: pts, stats };
     }
 
-    // Case 2: Direct entryLink to a shared model
+    // Case 1b: Direct child upgrade bundle (e.g. "2 Support Legionaries" min=2 -> entryLink "Support Legionaries" min=2)
+    const childUpgrades = asArray(unitNode?.selectionEntries?.selectionEntry).filter(
+      (c) => c['@_type'] === 'upgrade' && c['@_hidden'] !== 'true',
+    );
+    for (const bundle of childUpgrades) {
+      const bundleMin = getConstraint(bundle, 'min') ?? 0;
+      if (bundleMin < 1) continue;
+      const bundleCost = getPointsCost(bundle);
+      for (const el of asArray(bundle?.entryLinks?.entryLink)) {
+        const target = sharedEntries.get(el['@_targetId']);
+        if (!target) continue;
+        const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
+        if (stats) {
+          const perBundle = Math.max(1, getConstraint(el, 'min') ?? 1);
+          return {
+            primaryModel: target,
+            siblingModels: [],
+            baseModels: bundleMin * perBundle,
+            basePoints: unitCost + bundleMin * bundleCost,
+            stats,
+          };
+        }
+      }
+    }
+
+    // Case 2: Mandatory direct entryLink to a shared model (skip optional dedicated transports)
     for (const el of asArray(unitNode?.entryLinks?.entryLink)) {
       if (el['@_type'] !== 'selectionEntry') continue;
       const target = sharedEntries.get(el['@_targetId']);
       if (target && target['@_type'] === 'model') {
-        const count = Math.max(1, getConstraint(el, 'min') ?? getConstraint(target, 'min') ?? 1);
+        const min = getConstraint(el, 'min') ?? getConstraint(target, 'min') ?? 0;
+        if (min < 1) continue;
         const perModelCost = getPointsCost(el) || getPointsCost(target);
-        const pts = unitCost + count * perModelCost;
+        const pts = unitCost + min * perModelCost;
         const stats = findDetachmentProfile(target) ?? findDetachmentProfile(unitNode);
-        return { primaryModel: target, siblingModels: [], baseModels: count, basePoints: pts, stats };
+        return { primaryModel: target, siblingModels: [], baseModels: min, basePoints: pts, stats };
       }
     }
 
     // Case 3: selectionEntryGroup (e.g., "Models" group with bundled infantry upgrades or model variants)
+    // Skip Dedicated Transport / Drop Pod groups so infantry units don't inherit transport stats
+    const isTransportGroup = (g: XmlNode) => {
+      const n = String(g?.['@_name'] ?? '').toLowerCase();
+      return n.includes('transport') || n.includes('drop pod');
+    };
     const rawGroups = [
       ...asArray(unitNode?.selectionEntryGroups?.selectionEntryGroup),
       ...asArray(unitNode?.entryLinks?.entryLink)
         .filter((el) => el['@_type'] === 'selectionEntryGroup')
         .map((el) => sharedGroups.get(el['@_targetId']))
         .filter(Boolean),
-    ];
+    ].filter((g) => !isTransportGroup(g));
     // Also include 1-level nested selectionEntryGroups (e.g. Models -> Contemptor Dreadnoughts)
     const groups: XmlNode[] = [];
     for (const g of rawGroups) {
