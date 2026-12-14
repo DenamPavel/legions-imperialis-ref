@@ -316,11 +316,11 @@ describe('evaluateWeapon', () => {
     };
     const gravDemo: WeaponProfile = {
       id: 'gd',
-      name: 'Graviton pulveriser',
-      range: 18,
+      name: 'Graviton obliterator',
+      range: 30,
       dice: 1,
       toHit: null,
-      ap: 0,
+      ap: -3,
       traits: ['Graviton Pulse', 'Demolisher'],
     };
     expect(evaluateWeapon(bolter, 1, building, 6, 'advance').expectedWounds).toBe(0);

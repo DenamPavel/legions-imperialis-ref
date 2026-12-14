@@ -341,8 +341,9 @@ export function evaluateWeapon(
 
   let expectedWounds: number;
   if (isGraviton && target.isStructure) {
-    // Graviton Pulse vs Structure: passed save deals D3+1 (avg 3) wounds; failed save deals 0
-    const passSaveProb = 1 - failSaveProb;
+    // Graviton Pulse vs Structure: unmodified Structure save roll; passed save deals D3+1 (avg 3) wounds
+    const passSaveProb =
+      target.save !== null ? (7 - Math.min(6, Math.max(2, target.save))) / 6 : 0;
     expectedWounds = expectedHits * passSaveProb * 3;
   } else {
     expectedWounds = expectedHits * failSaveProb;
